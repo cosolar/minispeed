@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  在线体验（国内访问）：<a href="https://speed.minims.cn/"><b>https://speed.minims.cn</b></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/cosolar/minispeed"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-cosolar%2Fminispeed-181717?logo=github" /></a>
   <img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0-1a8683" />
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" />
