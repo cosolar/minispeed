@@ -1,0 +1,96 @@
+name: 🐛 Bug 反馈
+description: 报告一个可复现的问题
+title: '[Bug] '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先搜索是否已有相同 Issue。
+        如果是安全问题，请按 [SECURITY.md](https://github.com/cosolar/minispeed/blob/main/SECURITY.md) 私密报告，不要在这里公开。
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过现有 Issue，没有重复
+          required: true
+        - label: 我已升级到最新版本（`minimscn/minispeed:latest`）重试过
+          required: true
+
+  - type: dropdown
+    id: deploy
+    attributes:
+      label: 部署方式
+      options:
+        - Docker 镜像（docker compose pull）
+        - 源码构建（docker compose up --build）
+        - 手动部署（Python + 静态文件）
+        - 本地开发环境（npm run dev）
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 镜像标签
+      description: 后台「关于项目」页可见，或填写镜像 digest
+      placeholder: 例如 2027.1.1 或 sha256:xxxx
+    validations:
+      required: true
+
+  - type: dropdown
+    id: database
+    attributes:
+      label: 数据库
+      options:
+        - SQLite（默认）
+        - MySQL
+        - 不确定
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 系统、浏览器、反向代理等
+      placeholder: 例如 Ubuntu 24.04 / Chrome 131 / Nginx 1.26
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 尽量写出可稳定复现的步骤
+      placeholder: |
+        1. 打开…
+        2. 点击…
+        3. 出现…
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 有报错时请粘贴关键日志或浏览器控制台信息
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图 / 补充信息
+      description: 可直接拖拽图片；请隐去密钥、提取码与文件内容
+    validations:
+      required: false
