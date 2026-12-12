@@ -36,9 +36,12 @@ http.interceptors.response.use(
         ? detail
         : Array.isArray(detail)
           ? validationMessage(detail)
-          : error.message || '请求失败，请稍后重试'
+          : detail && typeof detail.message === 'string'
+            ? detail.message
+            : error.message || '请求失败，请稍后重试'
     const wrapped = new Error(message)
     wrapped.status = status
+    wrapped.detail = detail
     wrapped.raw = error
     return Promise.reject(wrapped)
   }
@@ -71,6 +74,10 @@ export const downloadUrl = (ticket, inline = false) =>
 export const sendEmailCode = (payload) => http.post('/auth/email/code', payload)
 export const userRegister = (payload) => http.post('/auth/register', payload)
 export const userLogin = (payload) => http.post('/auth/login', payload)
+export const userLoginEmailCode = (payload) => http.post('/auth/login/email/code', payload)
+export const userLoginByEmail = (payload) => http.post('/auth/login/email', payload)
+export const userResetPassword = (payload) => http.post('/auth/password/reset', payload)
+export const userForgotPassword = (payload) => http.post('/auth/password/forgot', payload)
 export const userMe = () => http.get('/auth/me')
 export const userChangePassword = (payload) => http.post('/auth/password', payload)
 export const userShares = (params) => http.get('/user/shares', { params })

@@ -22,13 +22,17 @@
         </button>
       </div>
 
+      <p v-if="share?.access_level === 'link'" class="mode-note">
+        当前为「仅链接」模式：单独输入提取码无效，请分享下方链接或二维码。
+      </p>
+
       <div class="meta">
-        <span>{{ share?.kind === 'text' ? '文本分享' : share?.filename }}</span>
-        <span class="dot">·</span>
-        <span>{{ formatBytes(share?.size) }}</span>
-        <span class="dot">·</span>
+        <span class="name">{{ share?.kind === 'text' ? '文本分享' : share?.filename }}</span>
+        <span class="sep"></span>
+        <span class="size">{{ formatBytes(share?.size) }}</span>
+        <span class="sep"></span>
         <span>{{ expiryText }}</span>
-        <span class="dot">·</span>
+        <span class="sep"></span>
         <span>{{ accessText }}</span>
       </div>
 
@@ -193,14 +197,63 @@ h3 {
   box-shadow: var(--shadow-soft);
 }
 
+.mode-note {
+  max-width: 380px;
+  margin: -2px auto 12px;
+  padding: 6px 10px;
+  border: 1px solid rgb(var(--brand-rgb) / 0.2);
+  border-radius: 9px;
+  background: rgb(var(--brand-rgb) / 0.07);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--brand-700);
+}
+
 .meta {
   display: flex;
+  align-items: baseline;
   justify-content: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 7px;
   font-size: 12.5px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-500);
   margin-bottom: 18px;
+  white-space: nowrap;
+}
+
+.meta .name {
+  max-width: 42%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta .size {
+  color: var(--ink-700);
+  font-weight: 500;
+}
+
+.meta .sep::before {
+  content: '·';
+  color: var(--ink-300);
+}
+
+@media (max-width: 520px) {
+  .meta {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    white-space: normal;
+  }
+
+  .meta .sep {
+    display: none;
+  }
+
+  .meta .name {
+    flex-basis: 100%;
+    max-width: 100%;
+    text-align: center;
+  }
 }
 
 .qr-wrap {

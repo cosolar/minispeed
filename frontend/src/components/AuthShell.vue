@@ -118,6 +118,14 @@ html.dark .auth-page::after {
   box-shadow: 0 40px 80px -50px rgba(8, 70, 65, 0.8);
 }
 
+/* 暗色下品牌色阶会反向变浅，此处固定深色底，保证白色文案可读 */
+html.dark .auth-aside {
+  background:
+    radial-gradient(520px 320px at 100% 0%, rgba(116, 201, 197, 0.2), transparent 64%),
+    linear-gradient(148deg, #08211f 0%, #0d3b39 48%, #12605c 100%);
+  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.9);
+}
+
 .kicker {
   display: inline-flex;
   align-items: center;

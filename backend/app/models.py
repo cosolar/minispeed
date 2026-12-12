@@ -64,6 +64,22 @@ class EmailCode(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
 
+class PasswordResetTicket(Base):
+    """邮箱验证码登录后签发的一次性改密凭证：无需原密码即可重置密码。"""
+
+    __tablename__ = "password_reset_ticket"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("portal_user.id"), nullable=False, index=True
+    )
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False, index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    used: Mapped[bool] = mapped_column(Boolean, default=False)
+    ip: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
 class Blob(Base):
     """内容寻址的加密文件实体，多个分享可复用同一份密文。"""
 

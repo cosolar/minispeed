@@ -2,8 +2,10 @@ import { defineStore } from 'pinia'
 import {
   userChangePassword,
   userLogin,
+  userLoginByEmail,
   userMe,
-  userRegister
+  userRegister,
+  userResetPassword
 } from '@/api'
 
 const TOKEN_KEY = 'minispeed_user_token'
@@ -42,6 +44,14 @@ export const useUserStore = defineStore('portalUser', {
       const data = await userLogin(payload)
       this.persist(data)
       return data
+    },
+    async loginByEmail(payload) {
+      const data = await userLoginByEmail(payload)
+      this.persist(data)
+      return data
+    },
+    async resetPassword(payload) {
+      return userResetPassword(payload)
     },
     async register(payload) {
       const data = await userRegister(payload)

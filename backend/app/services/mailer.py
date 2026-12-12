@@ -264,6 +264,37 @@ def send_email_bind_code(db: Session, to_email: str, code: str) -> None:
     _send(cfg, to_email, subject, text, html, logo=_logo_bytes())
 
 
+def send_login_code(db: Session, to_email: str, code: str) -> None:
+    """密码多次错误后，改用邮箱验证码登录时下发的验证码。"""
+    cfg = get_settings(db)
+    minutes = int(cfg.get("email_code_ttl_minutes") or 10)
+    site = str(cfg.get("site_name") or "极简快传")
+    subject = f"【{site}】登录验证码：{code}"
+    text = (
+        f"你正在使用邮箱验证码登录 {site}，验证码为：{code}\n\n"
+        f"验证码 {minutes} 分钟内有效，请勿转发给他人。\n"
+        "如果这不是你的操作，请忽略此邮件，并尽快修改密码。"
+    )
+    html = _render_email(
+        site=site,
+        tagline=str(cfg.get("site_subtitle") or ""),
+        kicker=f"{site} · 账号验证",
+        title="登录验证码",
+        intro=(
+            f"你正在登录「{escape(site)}」账号 {_highlight(to_email)}。"
+            "把下面这 6 位数字填回登录页面，即可直接进入平台。"
+        ),
+        body=_code_body(code),
+        notes=(
+            f'<strong style="color:#3f5654;">验证码 {minutes} 分钟内有效</strong>，验证通过后立即失效。<br />'
+            "验证通过后，你可以直接在页面里重置密码，无需输入原密码。<br />"
+            "如果这不是你的本人操作，请忽略本邮件，并尽快修改账号密码。"
+        ),
+        preheader=f"你的 {site} 登录验证码是 {code}，{minutes} 分钟内有效。",
+    )
+    _send(cfg, to_email, subject, text, html, logo=_logo_bytes())
+
+
 def send_test_email(db: Session, to_email: str) -> None:
     cfg = get_settings(db)
     site = str(cfg.get("site_name") or "极简快传")

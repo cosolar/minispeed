@@ -19,6 +19,7 @@ DEFAULTS: dict[str, Any] = {
     "site_description": "无需注册，输入提取码即可取件。文件加密落盘，到期自动销毁。",
     "announcement": "",
     "max_file_size_mb": max(1, app_config.max_upload_bytes // (1024 * 1024)),
+    "folder_max_files": 100,
     "default_expire_hours": 24,
     "max_expire_hours": 720,
     "allow_permanent": True,
@@ -162,6 +163,8 @@ def _coerce(key: str, value: Any) -> Any:
             return max(960, min(1920, number))
         if key == "smtp_port":
             return max(1, min(65535, number))
+        if key == "folder_max_files":
+            return max(0, min(2000, number))
         return number
     return "" if value is None else str(value)
 
@@ -178,6 +181,7 @@ def public_settings(db: Session) -> dict[str, Any]:
         "site_description": cfg["site_description"],
         "announcement": cfg["announcement"],
         "max_file_size_mb": cfg["max_file_size_mb"],
+        "folder_max_files": int(cfg.get("folder_max_files") or 0),
         "default_expire_hours": cfg["default_expire_hours"],
         "max_expire_hours": cfg["max_expire_hours"],
         "allow_permanent": cfg["allow_permanent"],

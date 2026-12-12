@@ -38,6 +38,15 @@
         </section>
       </div>
 
+      <section class="surface card account">
+        <h2 class="card-title"><span class="bar"></span>登录与账号</h2>
+        <ul class="list">
+          <li>不登录也能上传和取件，只是不会生成个人历史记录，提取码照常可以分享。</li>
+          <li>管理员与普通用户使用同一个登录入口，管理员登录后右上角会多出「后台管理」。</li>
+          <li>忘记密码时，在登录页点「忘记密码？」，用邮箱验证码即可重设；密码连续输错 3 次也会自动切换为验证码登录。</li>
+        </ul>
+      </section>
+
       <section class="surface tip">
         <div class="tip-icon"><el-icon :size="22"><Lock /></el-icon></div>
         <div>
@@ -131,6 +140,10 @@ html.dark .no {
 
 .card {
   padding: 26px 28px;
+}
+
+.account {
+  margin-top: 18px;
 }
 
 .list {

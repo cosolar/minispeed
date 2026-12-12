@@ -467,7 +467,7 @@
     </div>
 
     <!-- 编辑分享 -->
-    <el-dialog v-model="editVisible" title="编辑分享" width="480px" align-center>
+    <el-dialog v-model="editVisible" title="编辑分享" width="520px" align-center>
       <div v-if="editing" class="edit-target">
         <FileTypeIcon :kind="editing.kind === 'text' ? 'doc' : fileKind(editing.filename)" :size="36" />
         <div>
@@ -476,36 +476,58 @@
         </div>
       </div>
       <el-form label-position="top" class="edit-form">
-        <el-form-item label="有效期">
-          <el-select v-model="editForm.expire_hours" style="width: 100%">
-            <el-option label="永久有效" :value="0" />
-            <el-option label="1 小时" :value="1" />
-            <el-option label="6 小时" :value="6" />
-            <el-option label="24 小时" :value="24" />
-            <el-option label="3 天" :value="72" />
-            <el-option label="7 天" :value="168" />
-            <el-option label="30 天" :value="720" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="最大取件次数（0 为不限）">
-          <el-input-number v-model="editForm.max_downloads" :min="0" :max="1000" style="width: 100%" controls-position="right" />
-        </el-form-item>
-        <el-form-item label="访问方式">
-          <el-radio-group v-model="editForm.access_level" size="small">
-            <el-radio-button value="code">提取码</el-radio-button>
-            <el-radio-button value="link">仅链接</el-radio-button>
-            <el-radio-button value="password">提取码 + 密码</el-radio-button>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item
-          v-if="editForm.access_level === 'password'"
-          :label="editing?.has_password ? '访问密码（留空表示不修改）' : '访问密码'"
-        >
-          <el-input v-model="editForm.access_password" type="password" show-password maxlength="64" />
-        </el-form-item>
-        <el-form-item label="备注（仅自己可见）">
-          <el-input v-model="editForm.note" maxlength="60" placeholder="比如：给设计组的素材" />
-        </el-form-item>
+        <section class="form-section">
+          <div class="form-section__head"><span>基础设置</span><em>有效期与取件次数</em></div>
+          <div class="form-grid-2">
+            <el-form-item label="有效期">
+              <el-select v-model="editForm.expire_hours" style="width: 100%">
+                <el-option label="永久有效" :value="0" />
+                <el-option label="1 小时" :value="1" />
+                <el-option label="6 小时" :value="6" />
+                <el-option label="24 小时" :value="24" />
+                <el-option label="3 天" :value="72" />
+                <el-option label="7 天" :value="168" />
+                <el-option label="30 天" :value="720" />
+              </el-select>
+            </el-form-item>
+            <el-form-item label="最大取件次数">
+              <el-input-number v-model="editForm.max_downloads" :min="0" :max="1000" style="width: 100%" controls-position="right" />
+            </el-form-item>
+          </div>
+          <el-form-item label="备注">
+            <el-input v-model="editForm.note" maxlength="60" placeholder="仅自己可见，如：给设计组的素材" />
+          </el-form-item>
+        </section>
+
+        <section class="form-section">
+          <div class="form-section__head"><span>访问方式</span><em>决定对方如何取件</em></div>
+          <div class="access-cards access-cards--row">
+            <label
+              v-for="item in accessOptions"
+              :key="item.value"
+              class="access-card"
+              :class="{ 'is-active': editForm.access_level === item.value }"
+            >
+              <input v-model="editForm.access_level" type="radio" :value="item.value" />
+              <span class="access-card__icon"><el-icon><component :is="item.icon" /></el-icon></span>
+              <span class="access-card__body">
+                <strong>{{ item.title }}</strong>
+                <small>{{ item.desc }}</small>
+              </span>
+              <span class="access-card__check"><el-icon><Check /></el-icon></span>
+            </label>
+          </div>
+          <p class="access-hint">{{ editAccessHint }}</p>
+          <div v-if="editForm.access_level === 'password'" class="access-extra">
+            <el-input
+              v-model="editForm.access_password"
+              type="password"
+              show-password
+              maxlength="64"
+              :placeholder="editing?.has_password ? '留空表示不修改现有密码' : '设置访问密码，取件时需额外输入'"
+            />
+          </div>
+        </section>
       </el-form>
       <template #footer>
         <el-button @click="editVisible = false">取消</el-button>
@@ -568,7 +590,10 @@ import {
   Download,
   EditPen,
   Files,
+  Key,
+  Link,
   Location,
+  Lock,
   Medal,
   Monitor,
   Promotion,
@@ -679,6 +704,16 @@ const editForm = reactive({
   access_password: '',
   note: ''
 })
+
+const accessOptions = [
+  { value: 'code', title: '提取码', desc: '对方可只凭 6 位码取件，也可直接打开链接', icon: Key },
+  { value: 'link', title: '仅链接', desc: '只能通过完整链接取件，单独输入提取码无效', icon: Link },
+  { value: 'password', title: '提取码 + 密码', desc: '对方需同时输入 6 位码与访问密码', icon: Lock }
+]
+
+const editAccessHint = computed(
+  () => accessOptions.find((item) => item.value === editForm.access_level)?.desc || ''
+)
 
 const detailVisible = ref(false)
 const detailLoading = ref(false)

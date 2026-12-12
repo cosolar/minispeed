@@ -213,6 +213,10 @@
           <el-form-item label="单文件上限（MB）">
             <el-input-number v-model="form.max_file_size_mb" :min="1" :max="1048576" :step="1024" controls-position="right" style="width: 100%" />
           </el-form-item>
+          <el-form-item label="文件夹内文件数量上限（0 为不限制）">
+            <el-input-number v-model="form.folder_max_files" :min="0" :max="2000" controls-position="right" style="width: 100%" />
+            <span class="field-tip">上传整个文件夹时，其中的文件总数不能超过该值。</span>
+          </el-form-item>
           <el-form-item label="单 IP 每小时上传次数（0 为不限制）">
             <el-input-number v-model="form.upload_rate_limit" :min="0" :max="10000" controls-position="right" style="width: 100%" />
           </el-form-item>
@@ -413,6 +417,7 @@ const defaults = {
   site_description: '',
   announcement: '',
   max_file_size_mb: 10240,
+  folder_max_files: 100,
   default_expire_hours: 24,
   max_expire_hours: 720,
   allow_permanent: true,

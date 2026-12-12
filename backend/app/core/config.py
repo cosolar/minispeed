@@ -12,7 +12,7 @@ BLOB_DIR = DATA_DIR / "blobs"
 TMP_DIR = DATA_DIR / "tmp"
 AVATAR_DIR = DATA_DIR / "avatars"
 
-VERSION = "2027.1.2-beta.1"
+VERSION = "2027.1.2"
 
 
 def _bool(name: str, default: bool = False) -> bool:

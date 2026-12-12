@@ -80,6 +80,29 @@ class UserPasswordChangeRequest(BaseModel):
     new_password: str = Field(min_length=8, max_length=128)
 
 
+class LoginEmailCodeRequest(BaseModel):
+    # 密码连续错误后改用邮箱验证码登录：账号可填邮箱或用户名
+    account: str = Field(min_length=2, max_length=255)
+
+
+class LoginEmailRequest(BaseModel):
+    account: str = Field(min_length=2, max_length=255)
+    code: str = Field(min_length=6, max_length=6)
+
+
+class PasswordResetRequest(BaseModel):
+    # 邮箱验证码登录后拿到的一次性凭证，免原密码重置
+    ticket: str = Field(min_length=16, max_length=128)
+    new_password: str = Field(min_length=8, max_length=128)
+
+
+class ForgotPasswordRequest(BaseModel):
+    # 忘记密码：邮箱验证码校验通过后直接重设
+    account: str = Field(min_length=2, max_length=255)
+    code: str = Field(min_length=6, max_length=6)
+    new_password: str = Field(min_length=8, max_length=128)
+
+
 class UserStatusRequest(BaseModel):
     status: Literal["active", "disabled"]
 
@@ -98,6 +121,7 @@ class SettingsUpdateRequest(BaseModel):
     site_description: str | None = Field(default=None, max_length=500)
     announcement: str | None = Field(default=None, max_length=500)
     max_file_size_mb: int | None = Field(default=None, ge=1, le=1024 * 1024)
+    folder_max_files: int | None = Field(default=None, ge=0, le=2000)
     default_expire_hours: int | None = Field(default=None, ge=0, le=8760)
     max_expire_hours: int | None = Field(default=None, ge=1, le=8760)
     allow_permanent: bool | None = None

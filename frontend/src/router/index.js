@@ -8,6 +8,7 @@ const routes = [
       { path: '', name: 'home', component: () => import('@/views/Home.vue'), meta: { title: '极简快传' } },
       { path: 'login', name: 'login', component: () => import('@/views/Login.vue'), meta: { title: '登录' } },
       { path: 'register', name: 'register', component: () => import('@/views/Register.vue'), meta: { title: '注册' } },
+      { path: 'forgot-password', name: 'forgot', component: () => import('@/views/ForgotPassword.vue'), meta: { title: '找回密码' } },
       {
         path: 'account',
         name: 'account',

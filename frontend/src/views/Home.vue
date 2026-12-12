@@ -219,7 +219,7 @@
     <el-dialog
       v-model="uploadDialog"
       title="分享设置"
-      width="480px"
+      width="520px"
       align-center
       :close-on-click-modal="false"
       :before-close="beforeUploadDialogClose"
@@ -245,44 +245,65 @@
       </div>
 
       <el-form label-position="top" class="settings-form">
-        <el-form-item label="有效期">
-          <el-radio-group v-model="options.expire_hours" size="small">
-            <el-radio-button v-for="item in expireOptions" :key="item.value" :value="item.value">
-              {{ item.label }}
-            </el-radio-button>
-          </el-radio-group>
-        </el-form-item>
-        <div class="two-cols">
-          <el-form-item label="取件次数">
-            <el-select v-model="options.max_downloads" size="default" style="width: 100%">
-              <el-option v-for="item in downloadOptions" :key="item.value" :label="item.label" :value="item.value" />
-            </el-select>
+        <section class="form-section">
+          <div class="form-section__head"><span>基础设置</span><em>决定分享何时失效、能取几次</em></div>
+          <el-form-item label="有效期">
+            <el-radio-group
+              v-model="options.expire_hours"
+              class="seg-group"
+              :style="{ '--seg-cols': expireOptions.length }"
+            >
+              <el-radio-button v-for="item in expireOptions" :key="item.value" :value="item.value">
+                {{ item.label }}
+              </el-radio-button>
+            </el-radio-group>
           </el-form-item>
-          <el-form-item label="备注（仅自己可见）">
-            <el-input v-model="options.note" maxlength="60" placeholder="例如：交付设计稿" />
-          </el-form-item>
-        </div>
-        <el-form-item label="访问方式">
-          <el-radio-group v-model="options.access_level" size="small">
-            <el-radio-button value="code">提取码</el-radio-button>
-            <el-radio-button value="link">仅分享链接</el-radio-button>
-            <el-radio-button value="password">提取码 + 密码</el-radio-button>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item v-if="options.access_level !== 'code'" :label="options.access_level === 'password' ? '访问密码' : '链接保护'">
-          <el-input
-            v-if="options.access_level === 'password'"
-            v-model="options.access_password"
-            type="password"
-            show-password
-            maxlength="64"
-            placeholder="取件时需要额外输入该密码"
-          />
-          <p v-else class="field-tip">开启后，只有拿到你分享的完整链接才能取件，手动输入提取码会被拒绝。</p>
-        </el-form-item>
-        <el-form-item v-if="settings.upload_need_password" label="上传口令">
-          <el-input v-model="options.password" type="password" show-password placeholder="本站已开启上传口令" />
-        </el-form-item>
+          <div class="two-cols">
+            <el-form-item label="取件次数">
+              <el-select v-model="options.max_downloads" size="default" style="width: 100%">
+                <el-option v-for="item in downloadOptions" :key="item.value" :label="item.label" :value="item.value" />
+              </el-select>
+            </el-form-item>
+            <el-form-item label="备注">
+              <el-input v-model="options.note" maxlength="60" placeholder="仅自己可见，如：交付设计稿" />
+            </el-form-item>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="form-section__head"><span>访问方式</span><em>决定对方如何取走文件</em></div>
+          <div class="access-cards access-cards--row">
+            <label
+              v-for="item in accessOptions"
+              :key="item.value"
+              class="access-card"
+              :class="{ 'is-active': options.access_level === item.value }"
+            >
+              <input v-model="options.access_level" type="radio" :value="item.value" />
+              <span class="access-card__icon"><el-icon><component :is="item.icon" /></el-icon></span>
+              <span class="access-card__body">
+                <strong>{{ item.title }}</strong>
+                <small>{{ item.desc }}</small>
+              </span>
+              <span class="access-card__check"><el-icon><Check /></el-icon></span>
+            </label>
+          </div>
+          <p class="access-hint">{{ uploadAccessHint }}</p>
+          <div v-if="options.access_level === 'password'" class="access-extra">
+            <el-input
+              v-model="options.access_password"
+              type="password"
+              show-password
+              maxlength="64"
+              placeholder="设置访问密码，取件时需额外输入"
+            />
+          </div>
+        </section>
+
+        <section v-if="settings.upload_need_password" class="form-section">
+          <div class="form-section__head"><span>上传口令</span><em>本站限制了匿名上传</em></div>
+          <el-input v-model="options.password" type="password" show-password placeholder="请输入本站上传口令" />
+        </section>
       </el-form>
 
       <div v-if="uploading || resume || packaging" class="progress-box">
@@ -307,7 +328,8 @@
     <!-- 文本分享 -->
     <el-dialog v-model="textDialog" title="文本分享" width="520px" align-center :close-on-click-modal="false">
       <el-form label-position="top">
-        <el-form-item label="文本内容">
+        <section class="form-section">
+          <div class="form-section__head"><span>文本内容</span><em>支持 Markdown、配置、SQL 等纯文本</em></div>
           <el-input
             v-model="textForm.content"
             type="textarea"
@@ -316,27 +338,49 @@
             show-word-limit
             placeholder="粘贴需要分享的文本…"
           />
-        </el-form-item>
-        <el-form-item label="有效期">
-          <el-radio-group v-model="textForm.expire_hours" size="small">
-            <el-radio-button v-for="item in expireOptions" :key="item.value" :value="item.value">
-              {{ item.label }}
-            </el-radio-button>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item label="访问方式">
-          <el-radio-group v-model="textForm.access_level" size="small">
-            <el-radio-button value="code">提取码</el-radio-button>
-            <el-radio-button value="link">仅分享链接</el-radio-button>
-            <el-radio-button value="password">提取码 + 密码</el-radio-button>
-          </el-radio-group>
-        </el-form-item>
-        <el-form-item v-if="textForm.access_level === 'password'" label="访问密码">
-          <el-input v-model="textForm.access_password" type="password" show-password maxlength="64" placeholder="取件时需要额外输入该密码" />
-        </el-form-item>
-        <el-form-item v-if="settings.upload_need_password" label="上传口令">
-          <el-input v-model="textForm.password" type="password" show-password placeholder="本站已开启上传口令" />
-        </el-form-item>
+        </section>
+
+        <section class="form-section">
+          <div class="form-section__head"><span>分享设置</span><em>有效期与访问方式</em></div>
+          <el-form-item label="有效期">
+            <el-radio-group
+              v-model="textForm.expire_hours"
+              class="seg-group"
+              :style="{ '--seg-cols': expireOptions.length }"
+            >
+              <el-radio-button v-for="item in expireOptions" :key="item.value" :value="item.value">
+                {{ item.label }}
+              </el-radio-button>
+            </el-radio-group>
+          </el-form-item>
+          <el-form-item label="访问方式">
+            <div class="access-cards access-cards--row">
+              <label
+                v-for="item in accessOptions"
+                :key="item.value"
+                class="access-card"
+                :class="{ 'is-active': textForm.access_level === item.value }"
+              >
+                <input v-model="textForm.access_level" type="radio" :value="item.value" />
+                <span class="access-card__icon"><el-icon><component :is="item.icon" /></el-icon></span>
+                <span class="access-card__body">
+                  <strong>{{ item.title }}</strong>
+                  <small>{{ item.desc }}</small>
+                </span>
+                <span class="access-card__check"><el-icon><Check /></el-icon></span>
+              </label>
+            </div>
+          </el-form-item>
+          <p class="access-hint">{{ textAccessHint }}</p>
+          <div v-if="textForm.access_level === 'password'" class="access-extra">
+            <el-input v-model="textForm.access_password" type="password" show-password maxlength="64" placeholder="设置访问密码，取件时需额外输入" />
+          </div>
+        </section>
+
+        <section v-if="settings.upload_need_password" class="form-section">
+          <div class="form-section__head"><span>上传口令</span><em>本站限制了匿名上传</em></div>
+          <el-input v-model="textForm.password" type="password" show-password placeholder="请输入本站上传口令" />
+        </section>
       </el-form>
       <template #footer>
         <el-button @click="textDialog = false">取消</el-button>
@@ -537,6 +581,7 @@ const bundleTitle = computed(() => {
   if (!bundleMode.value) return selectedFile.value?.name || ''
   return `${folderName.value || '文件包'} · ${pendingFiles.value.length} 个文件`
 })
+const folderFileLimit = computed(() => Number(settings.value.folder_max_files || 0))
 
 const expireOptions = computed(() => {
   const max = Number(settings.value.max_expire_hours || 720)
@@ -570,6 +615,20 @@ const downloadOptions = computed(() => {
   if (!limit) return list
   return list.filter((item) => item.value === 0 || item.value <= limit)
 })
+
+const accessOptions = [
+  { value: 'code', title: '提取码', desc: '对方可只凭 6 位码取件，也可直接打开链接', icon: Key },
+  { value: 'link', title: '仅链接', desc: '只能通过完整链接取件，单独输入提取码无效', icon: Link },
+  { value: 'password', title: '提取码 + 密码', desc: '对方需同时输入 6 位码与访问密码', icon: Lock }
+]
+
+const uploadAccessHint = computed(
+  () => accessOptions.find((item) => item.value === options.access_level)?.desc || ''
+)
+
+const textAccessHint = computed(
+  () => accessOptions.find((item) => item.value === textForm.access_level)?.desc || ''
+)
 
 function pickFile() {
   resultVisible.value = false
@@ -690,6 +749,12 @@ function acceptFiles(entries) {
     valid.push({ file, path: entry.path || file.name })
   }
   if (!valid.length) return
+  if (folderFileLimit.value > 0 && valid.length > folderFileLimit.value) {
+    ElMessage.error(
+      `一次最多上传 ${folderFileLimit.value} 个文件，本次选择了 ${valid.length} 个`
+    )
+    return
+  }
   const total = valid.reduce((sum, item) => sum + item.file.size, 0)
   if (total > app.maxFileMb * 1024 * 1024) {
     ElMessage.error(`本次合计 ${formatBytes(total)}，超过单次上限 ${maxSizeText.value}`)
@@ -942,6 +1007,10 @@ async function submitPickup() {
     passwordDialog.value = false
     accessPassword.value = ''
     codeError.value = false
+    // 取件成功后清掉地址栏里的提取码与链接密钥：刷新页面回到首页，不会重复触发取件
+    if (route.params.code) {
+      router.replace({ path: '/', query: {} })
+    }
   } catch (error) {
     if (error.status === 403 && String(error.message).includes('密码')) {
       passwordDialog.value = true
@@ -1211,24 +1280,34 @@ html.dark .card-wrap::before {
   opacity: 0.8;
 }
 
+/* 跟随指针的反光只铺在玻璃表面，压到内容层下面，避免按钮被光晕冲白 */
 .transfer-card::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 1;
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
     520px circle at var(--tilt-x, 50%) var(--tilt-y, 0%),
-    rgba(255, 255, 255, 0.52),
-    rgba(255, 255, 255, 0.08) 42%,
+    rgba(255, 255, 255, 0.34),
+    rgba(255, 255, 255, 0.05) 42%,
     transparent 68%
   );
   transition: opacity 0.25s ease;
 }
 
 .transfer-card:hover::after {
-  opacity: 0.85;
+  opacity: 0.7;
+}
+
+html.dark .transfer-card::after {
+  background: radial-gradient(
+    520px circle at var(--tilt-x, 50%) var(--tilt-y, 0%),
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.03) 42%,
+    transparent 68%
+  );
 }
 
 .transfer-card:hover {
@@ -1923,13 +2002,6 @@ html.dark .drop-mask {
   background: var(--brand-50);
 }
 
-.field-tip {
-  margin: 0;
-  font-size: 11.5px;
-  line-height: 1.7;
-  color: var(--ink-400);
-}
-
 .password-tip {
   margin-bottom: 12px;
   font-size: 12.5px;
@@ -1965,7 +2037,11 @@ html.dark .drop-mask {
 }
 
 .settings-form :deep(.el-form-item) {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+}
+
+.settings-form :deep(.el-form-item:last-child) {
+  margin-bottom: 0;
 }
 
 .two-cols {
@@ -2016,8 +2092,8 @@ html.dark .drop-mask {
 
 .dialog-footer {
   display: flex;
-  justify-content: flex-end;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
 }
 
 .pickup-result .result-head {

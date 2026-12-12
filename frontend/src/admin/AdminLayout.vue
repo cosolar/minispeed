@@ -471,24 +471,51 @@ html.dark .menu-item.router-link-exact-active {
   padding: 0;
 }
 
+/* 侧栏折叠：去掉了原来那块实心白底，改成描边玻璃圆钮，和顶栏图标按钮同一套语言 */
 .collapse-btn {
+  position: relative;
   flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
-  border-radius: 9px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--ink-400);
+  border-radius: 999px;
+  border: 1px solid rgb(var(--brand-rgb) / 0.22);
+  background: transparent;
+  color: var(--ink-500);
   cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    transform 0.16s ease;
 }
 
 .collapse-btn:hover {
   color: var(--brand-600);
-  border-color: var(--brand-200);
-  background: var(--brand-50);
+  border-color: rgb(var(--brand-rgb) / 0.45);
+  background: rgb(var(--brand-rgb) / 0.1);
+  transform: scale(1.06);
+}
+
+.collapse-btn:active {
+  transform: scale(0.93);
+}
+
+.collapse-btn:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 2px;
+}
+
+html.dark .collapse-btn {
+  border-color: rgba(116, 201, 197, 0.24);
+  color: var(--ink-400);
+}
+
+html.dark .collapse-btn:hover {
+  color: var(--brand-300);
+  border-color: rgba(116, 201, 197, 0.48);
+  background: rgba(116, 201, 197, 0.14);
 }
 
 /* ---------------- 主区 ---------------- */

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import io
 import secrets
 from datetime import timedelta
@@ -22,10 +23,22 @@ from app.core.security import (
     hash_password,
     verify_password,
 )
-from app.models import AuditLog, EmailCode, PickupLog, PortalUser, Share, utcnow
+from app.models import (
+    AuditLog,
+    EmailCode,
+    PasswordResetTicket,
+    PickupLog,
+    PortalUser,
+    Share,
+    utcnow,
+)
 from app.schemas import (
     EmailBindRequest,
     EmailCodeRequest,
+    ForgotPasswordRequest,
+    LoginEmailCodeRequest,
+    LoginEmailRequest,
+    PasswordResetRequest,
     ProfileUpdateRequest,
     ShareBatchRequest,
     ShareUpdateRequest,
@@ -37,6 +50,7 @@ from app.services import audit, share as share_service
 from app.services.mailer import (
     MailError,
     send_email_bind_code,
+    send_login_code,
     send_verification_code,
     smtp_configured,
 )
@@ -45,9 +59,37 @@ from app.services.settings import get_settings
 auth_router = APIRouter(prefix="/api/v1/auth", tags=["portal-auth"])
 user_router = APIRouter(prefix="/api/v1/user", tags=["portal-user"])
 
+# 同一账号连续 3 次密码错误后，登录页切换为邮箱验证码登录
+LOGIN_FAIL_LIMIT = 3
+LOGIN_FAIL_WINDOW = 900
+RESET_TICKET_TTL_MINUTES = 10
+
 
 def _normalize_email(email: str) -> str:
     return (email or "").strip().lower()
+
+
+def _mask_email(email: str) -> str:
+    name, _, domain = (email or "").partition("@")
+    if not domain:
+        return "***"
+    if len(name) <= 2:
+        masked = name[:1] + "*"
+    else:
+        masked = name[:2] + "*" * min(6, len(name) - 2)
+    return f"{masked}@{domain}"
+
+
+def _find_user(db: Session, account: str) -> PortalUser | None:
+    account = (account or "").strip()
+    if not account:
+        return None
+    email = _normalize_email(account)
+    return db.scalar(
+        select(PortalUser).where(
+            or_(PortalUser.email == email, PortalUser.username == account)
+        )
+    )
 
 
 def _user_payload(user: PortalUser) -> dict:
@@ -197,28 +239,237 @@ def login(payload: UserLoginRequest, request: Request, db: Session = Depends(get
         )
     account = (payload.email or "").strip()
     email = _normalize_email(account)
-    user = db.scalar(
-        select(PortalUser).where(
-            or_(PortalUser.email == email, PortalUser.username == account)
-        )
-    )
+    user = _find_user(db, account)
     if user is None or not verify_password(payload.password, user.password_hash):
+        # 按账号累计密码错误次数，第 3 次起引导改用邮箱验证码登录
+        fail_key = f"portal-login-fail:{email or account.lower()}"
+        login_limiter.allow(fail_key, LOGIN_FAIL_LIMIT, LOGIN_FAIL_WINDOW)
+        fails = login_limiter.count(fail_key, LOGIN_FAIL_WINDOW)
         audit.log_action(
             db, "user_login_fail", target=account, detail="前台用户登录失败",
             ip=ip, user_agent=request.headers.get("user-agent", ""), success=False,
         )
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "账号或密码错误")
+        detail: dict = {"message": "账号或密码错误", "fail_count": fails}
+        if fails >= LOGIN_FAIL_LIMIT:
+            cfg = get_settings(db)
+            detail.update(
+                {
+                    "message": f"密码已连续错误 {fails} 次，请改用邮箱验证码登录",
+                    "email_login_required": True,
+                    "email_login_ready": bool(user is not None and smtp_configured(cfg)),
+                    "email_hint": _mask_email(user.email) if user is not None else None,
+                    "account": account,
+                }
+            )
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail)
     if user.status != "active":
         raise HTTPException(status.HTTP_403_FORBIDDEN, "账号已被禁用，请联系管理员")
     user.last_login_at = utcnow()
     user.last_login_ip = ip
     db.commit()
     login_limiter.reset(f"portal-login:{ip}")
+    login_limiter.reset(f"portal-login-fail:{email or account.lower()}")
     audit.log_action(
         db, "user_login", target=user.email, detail=f"前台用户登录（账号 {account}）", ip=ip,
         user_agent=request.headers.get("user-agent", ""),
     )
     return _token_response(user)
+
+
+@auth_router.post("/login/email/code")
+def send_login_email_code(
+    payload: LoginEmailCodeRequest, request: Request, db: Session = Depends(get_db)
+):
+    """密码多次错误后，向账号绑定邮箱下发登录验证码。"""
+    cfg = get_settings(db)
+    ip = client_ip(request)
+    user = _find_user(db, payload.account)
+    if user is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "账号不存在，请检查邮箱或用户名")
+    if user.status != "active":
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "账号已被禁用，请联系管理员")
+    if not smtp_configured(cfg):
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "邮件服务尚未配置，请联系管理员")
+    email = _normalize_email(user.email)
+
+    if not login_limiter.allow(f"login-code-ip:{ip}", 10, 3600):
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "请求过于频繁，请稍后再试")
+    if not login_limiter.allow(f"login-code:{email}", 1, 60):
+        retry = login_limiter.retry_after(f"login-code:{email}", 1, 60)
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            f"验证码发送过于频繁，请 {max(1, retry)} 秒后再试",
+        )
+
+    ttl = int(cfg.get("email_code_ttl_minutes") or 10)
+    code = f"{secrets.randbelow(1_000_000):06d}"
+    db.execute(
+        update(EmailCode)
+        .where(
+            EmailCode.email == email,
+            EmailCode.purpose == "login",
+            EmailCode.consumed.is_(False),
+        )
+        .values(consumed=True)
+    )
+    record = EmailCode(
+        email=email,
+        code_hash=email_code_hash(email, code),
+        purpose="login",
+        expires_at=utcnow() + timedelta(minutes=ttl),
+        ip=ip,
+    )
+    db.add(record)
+    db.commit()
+
+    try:
+        send_login_code(db, email, code)
+    except MailError as exc:
+        record.consumed = True
+        db.commit()
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
+
+    audit.log_action(
+        db, "login_code", target=email, detail="发送登录验证码",
+        ip=ip, user_agent=request.headers.get("user-agent", ""),
+    )
+    return {"sent": True, "expires_in": ttl * 60, "email_hint": _mask_email(email)}
+
+
+def _issue_reset_ticket(db: Session, user_id: int, ip: str) -> tuple[str, int]:
+    """签发一次性改密凭证，之前未使用的凭证立即失效。"""
+    ticket = secrets.token_urlsafe(32)
+    db.execute(
+        update(PasswordResetTicket)
+        .where(
+            PasswordResetTicket.user_id == user_id,
+            PasswordResetTicket.used.is_(False),
+        )
+        .values(used=True)
+    )
+    db.add(
+        PasswordResetTicket(
+            user_id=user_id,
+            token_hash=hashlib.sha256(ticket.encode()).hexdigest(),
+            expires_at=utcnow() + timedelta(minutes=RESET_TICKET_TTL_MINUTES),
+            ip=ip,
+        )
+    )
+    db.commit()
+    return ticket, RESET_TICKET_TTL_MINUTES * 60
+
+
+def _consume_login_code(db: Session, user: PortalUser, code: str) -> str:
+    """校验并消费登录验证码，成功时返回规范化邮箱。"""
+    email = _normalize_email(user.email)
+    record = db.scalar(
+        select(EmailCode)
+        .where(
+            EmailCode.email == email,
+            EmailCode.purpose == "login",
+            EmailCode.consumed.is_(False),
+        )
+        .order_by(EmailCode.created_at.desc())
+    )
+    if record is None or record.expires_at <= utcnow():
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "验证码已过期，请重新获取")
+    if record.attempts >= 5:
+        record.consumed = True
+        db.commit()
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "验证码错误次数过多，请重新获取")
+    if email_code_hash(email, code) != record.code_hash:
+        record.attempts += 1
+        if record.attempts >= 5:
+            record.consumed = True
+        db.commit()
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "验证码不正确")
+    record.consumed = True
+    return email
+
+
+@auth_router.post("/login/email")
+def login_by_email(payload: LoginEmailRequest, request: Request, db: Session = Depends(get_db)):
+    """邮箱验证码登录：验证通过直接进入平台，并下发免原密码改密凭证。"""
+    ip = client_ip(request)
+    user = _find_user(db, payload.account)
+    if user is None:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "验证码不正确")
+    if user.status != "active":
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "账号已被禁用，请联系管理员")
+    if not login_limiter.allow(f"login-code-verify:{ip}", 20, 900):
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "尝试过于频繁，请稍后再试")
+
+    email = _consume_login_code(db, user, payload.code)
+    user.last_login_at = utcnow()
+    user.last_login_ip = ip
+    db.commit()
+    login_limiter.reset(f"portal-login-fail:{email}")
+    login_limiter.reset(f"portal-login:{ip}")
+
+    ticket, ticket_ttl = _issue_reset_ticket(db, user.id, ip)
+    audit.log_action(
+        db, "user_login", target=email, detail="邮箱验证码登录",
+        ip=ip, user_agent=request.headers.get("user-agent", ""),
+    )
+    data = _token_response(user)
+    data["password_reset_ticket"] = ticket
+    data["password_reset_expires_in"] = ticket_ttl
+    return data
+
+
+@auth_router.post("/password/reset")
+def reset_password(payload: PasswordResetRequest, request: Request, db: Session = Depends(get_db)):
+    """凭邮箱验证码登录后的一次性凭证重置密码，无需原密码。"""
+    token_hash = hashlib.sha256(payload.ticket.strip().encode()).hexdigest()
+    record = db.scalar(
+        select(PasswordResetTicket).where(PasswordResetTicket.token_hash == token_hash)
+    )
+    if record is None or record.used or record.expires_at <= utcnow():
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST, "改密凭证已失效，请重新用邮箱验证码登录"
+        )
+    user = db.get(PortalUser, record.user_id)
+    if user is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "账号不存在")
+    if verify_password(payload.new_password, user.password_hash):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "新密码不能与原密码相同")
+    user.password_hash = hash_password(payload.new_password)
+    user.must_change_password = False
+    record.used = True
+    db.commit()
+    audit.log_action(
+        db, "user_password", target=user.email, detail="邮箱验证码登录后重置密码",
+        ip=client_ip(request), user_agent=request.headers.get("user-agent", ""),
+    )
+    return {"updated": True}
+
+
+@auth_router.post("/password/forgot")
+def forgot_password(
+    payload: ForgotPasswordRequest, request: Request, db: Session = Depends(get_db)
+):
+    """忘记密码：邮箱验证码校验通过后直接重设密码，无需原密码、不登录。"""
+    ip = client_ip(request)
+    user = _find_user(db, payload.account)
+    if user is None:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "验证码不正确")
+    if user.status != "active":
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "账号已被禁用，请联系管理员")
+    if not login_limiter.allow(f"login-code-verify:{ip}", 20, 900):
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "尝试过于频繁，请稍后再试")
+
+    email = _consume_login_code(db, user, payload.code)
+    if verify_password(payload.new_password, user.password_hash):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "新密码不能与原密码相同")
+    user.password_hash = hash_password(payload.new_password)
+    user.must_change_password = False
+    db.commit()
+    login_limiter.reset(f"portal-login-fail:{email}")
+    audit.log_action(
+        db, "user_password", target=email, detail="通过邮箱验证码找回密码",
+        ip=ip, user_agent=request.headers.get("user-agent", ""),
+    )
+    return {"updated": True}
 
 
 @auth_router.get("/me")
