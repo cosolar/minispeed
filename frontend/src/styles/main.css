@@ -668,21 +668,21 @@ img {
 }
 
 /* ---------- Element Plus 视觉统一 ---------- */
-.el-button {
+html .el-button {
   font-weight: 500;
 }
 
-.el-button--primary {
+html .el-button--primary {
   --el-button-bg-color: var(--el-color-primary);
   --el-button-border-color: var(--el-color-primary);
   --el-button-hover-bg-color: var(--brand-600);
   --el-button-hover-border-color: var(--brand-600);
 }
 
-.el-card,
-.el-dialog,
-.el-drawer,
-.el-message-box {
+html .el-card,
+html .el-dialog,
+html .el-drawer,
+html .el-message-box {
   --el-bg-color: var(--glass-strong);
   --el-bg-color-overlay: var(--glass-strong);
   border: 1px solid var(--glass-border);
@@ -691,28 +691,28 @@ img {
 }
 
 /* 弹层：统一毛玻璃、柔光与描边 */
-.el-dialog,
-.el-message-box,
-.el-drawer {
+html .el-dialog,
+html .el-message-box,
+html .el-drawer {
   --card: rgba(255, 255, 255, 0.52);
   --bg-soft: rgba(255, 255, 255, 0.34);
   --line: rgb(var(--brand-rgb) / 0.14);
 }
 
-.el-overlay {
+html .el-overlay {
   background-color: rgba(8, 38, 35, 0.24);
   backdrop-filter: blur(4px) saturate(118%);
   -webkit-backdrop-filter: blur(4px) saturate(118%);
 }
 
-.el-overlay-dialog {
+html .el-overlay-dialog {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px 0;
 }
 
-.el-dialog {
+html .el-dialog {
   position: relative;
   align-self: center;
   max-width: calc(100vw - 40px);
@@ -746,7 +746,7 @@ img {
   }
 }
 
-.el-dialog::before {
+html .el-dialog::before {
   content: '';
   position: absolute;
   top: 0;
@@ -757,7 +757,7 @@ img {
   pointer-events: none;
 }
 
-.el-dialog::after {
+html .el-dialog::after {
   content: '';
   position: absolute;
   top: -95px;
@@ -769,14 +769,14 @@ img {
   pointer-events: none;
 }
 
-.el-dialog__header {
+html .el-dialog__header {
   position: relative;
   z-index: 1;
   margin: 0;
   padding: 24px 64px 8px 28px;
 }
 
-.el-dialog__title {
+html .el-dialog__title {
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.2px;
@@ -865,7 +865,7 @@ img {
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 
-.el-dialog__body {
+html .el-dialog__body {
   position: relative;
   z-index: 1;
   max-height: calc(100vh - 220px);
@@ -874,13 +874,13 @@ img {
   color: var(--ink-700);
 }
 
-.el-dialog__footer {
+html .el-dialog__footer {
   position: relative;
   z-index: 1;
   padding: 0 28px 24px;
 }
 
-.el-message-box {
+html .el-message-box {
   position: relative;
   width: min(432px, calc(100vw - 36px));
   padding: 0;
@@ -900,7 +900,7 @@ img {
   animation: glass-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.el-message-box::before {
+html .el-message-box::before {
   content: '';
   position: absolute;
   top: 0;
@@ -911,18 +911,18 @@ img {
   pointer-events: none;
 }
 
-.el-message-box__header {
+html .el-message-box__header {
   padding: 24px 26px 12px;
 }
 
-.el-message-box__title {
+html .el-message-box__title {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.2px;
   color: var(--ink-900);
 }
 
-.el-message-box__headerbtn {
+html .el-message-box__headerbtn {
   top: 18px;
   right: 18px;
   width: 28px;
@@ -930,17 +930,17 @@ img {
   border-radius: 50%;
 }
 
-.el-message-box__content {
+html .el-message-box__content {
   padding: 0 26px 6px;
   color: var(--ink-700);
 }
 
-.el-message-box__container {
+html .el-message-box__container {
   align-items: flex-start;
   gap: 12px;
 }
 
-.el-message-box__status {
+html .el-message-box__status {
   margin-top: 2px;
   width: 22px;
   height: 22px;
@@ -950,32 +950,32 @@ img {
   background: rgb(var(--brand-rgb) / 0.1);
 }
 
-.el-message-box__status.el-message-box-icon--warning {
+html .el-message-box__status.el-message-box-icon--warning {
   color: #b78120;
   background: rgba(207, 150, 55, 0.12);
 }
 
-.el-message-box__status.el-message-box-icon--error {
+html .el-message-box__status.el-message-box-icon--error {
   color: #cf6262;
   background: rgba(214, 100, 100, 0.12);
 }
 
-.el-message-box__status.el-message-box-icon--success {
+html .el-message-box__status.el-message-box-icon--success {
   color: var(--brand-600);
   background: rgb(var(--brand-rgb) / 0.12);
 }
 
-.el-message-box__message {
+html .el-message-box__message {
   font-size: 14px;
   line-height: 1.7;
   color: var(--ink-700);
 }
 
-.el-message-box__btns {
+html .el-message-box__btns {
   padding: 18px 26px 24px;
 }
 
-.el-drawer {
+html .el-drawer {
   border-left: 1px solid rgba(255, 255, 255, 0.78);
   background:
     radial-gradient(100% 70% at 100% 0%, rgb(var(--brand-rgb) / 0.12), transparent 58%),
@@ -986,7 +986,7 @@ img {
 }
 
 /* 消息提示：轻量玻璃胶囊，不再像调试报错 */
-.el-message {
+html .el-message {
   --el-message-bg-color: transparent;
   --el-message-border-color: rgba(255, 255, 255, 0.92);
   --el-message-text-color: var(--ink-800);
@@ -1005,7 +1005,7 @@ img {
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
 
-.el-message__icon {
+html .el-message__icon {
   width: 26px;
   height: 26px;
   margin-right: 10px;
@@ -1015,7 +1015,7 @@ img {
   flex: 0 0 auto;
 }
 
-.el-message__content {
+html .el-message__content {
   color: var(--el-message-text-color);
   font-size: 14px;
   line-height: 1.55;
@@ -1023,11 +1023,11 @@ img {
   letter-spacing: 0.1px;
 }
 
-.el-message__closeBtn {
+html .el-message__closeBtn {
   color: var(--ink-400);
 }
 
-.el-message--success {
+html .el-message--success {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(236, 251, 248, 0.8));
   box-shadow:
     0 26px 64px -32px rgba(5, 47, 44, 0.44),
@@ -1035,12 +1035,12 @@ img {
     0 1px 0 rgba(255, 255, 255, 1) inset;
 }
 
-.el-message--success .el-message__icon {
+html .el-message--success .el-message__icon {
   color: var(--brand-600);
   background: rgb(var(--brand-rgb) / 0.12);
 }
 
-.el-message--error {
+html .el-message--error {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(254, 246, 245, 0.8));
   box-shadow:
     0 26px 64px -32px rgba(5, 47, 44, 0.44),
@@ -1048,12 +1048,12 @@ img {
     0 1px 0 rgba(255, 255, 255, 1) inset;
 }
 
-.el-message--error .el-message__icon {
+html .el-message--error .el-message__icon {
   color: #cf6262;
   background: rgba(214, 100, 100, 0.12);
 }
 
-.el-message--warning {
+html .el-message--warning {
   background: linear-gradient(135deg, rgba(255, 254, 250, 0.95), rgba(255, 247, 229, 0.8));
   box-shadow:
     0 26px 64px -32px rgba(5, 47, 44, 0.42),
@@ -1061,12 +1061,12 @@ img {
     0 1px 0 rgba(255, 255, 255, 1) inset;
 }
 
-.el-message--warning .el-message__icon {
+html .el-message--warning .el-message__icon {
   color: #b78120;
   background: rgba(207, 150, 55, 0.12);
 }
 
-.el-message--info {
+html .el-message--info {
   background: linear-gradient(135deg, rgba(252, 255, 254, 0.92), rgba(237, 249, 248, 0.74));
   box-shadow:
     0 26px 64px -32px rgba(5, 47, 44, 0.46),
@@ -1074,7 +1074,7 @@ img {
     0 1px 0 rgba(255, 255, 255, 1) inset;
 }
 
-.el-message--info .el-message__icon {
+html .el-message--info .el-message__icon {
   color: var(--brand-600);
   background: rgb(var(--brand-rgb) / 0.1);
 }
@@ -1137,12 +1137,12 @@ html.dark .el-message-box .el-message-box__headerbtn:hover {
     width: 40px;
     height: 40px;
   }
-  .el-dialog__header {
+  html .el-dialog__header {
     padding: 22px 58px 6px 20px;
   }
 }
 
-.el-table {
+html .el-table {
   --el-table-border-color: var(--line);
   --el-table-header-bg-color: transparent;
   --el-table-tr-bg-color: transparent;
@@ -1160,48 +1160,48 @@ html.dark .el-table {
   --el-table-expanded-cell-bg-color: transparent;
 }
 
-.el-table th.el-table__cell {
+html .el-table th.el-table__cell {
   font-weight: 500;
   padding: 10px 0;
 }
 
-.el-table .cell {
+html .el-table .cell {
   line-height: 1.5;
 }
 
 /* 操作列统一单行：空间不足时让表格横向滚动，而不是把按钮压成两行 */
-.el-table .cell .cell-actions {
+html .el-table .cell .cell-actions {
   display: flex;
   align-items: center;
   gap: 8px;
   white-space: nowrap;
 }
 
-.el-table .cell .cell-actions .el-button + .el-button {
+html .el-table .cell .cell-actions .el-button + .el-button {
   margin-left: 0;
 }
 
-.el-pagination {
+html .el-pagination {
   --el-pagination-bg-color: transparent;
   --el-pagination-button-bg-color: transparent;
 }
 
-.el-drawer__header {
+html .el-drawer__header {
   margin-bottom: 8px;
   color: var(--ink-900);
   font-weight: 600;
 }
 
-.el-input__wrapper,
-.el-textarea__inner {
+html .el-input__wrapper,
+html .el-textarea__inner {
   border-radius: 10px;
 }
 
 /* 弹窗/抽屉内的输入控件也走玻璃质感，避免内部出现纯白硬块 */
-.el-dialog .el-input__wrapper,
-.el-drawer .el-input__wrapper,
-.el-message-box .el-input__wrapper,
-.el-select__wrapper {
+html .el-dialog .el-input__wrapper,
+html .el-drawer .el-input__wrapper,
+html .el-message-box .el-input__wrapper,
+html .el-select__wrapper {
   background: rgba(255, 255, 255, 0.62);
   box-shadow:
     0 0 0 1px rgb(var(--brand-rgb) / 0.1) inset,
@@ -1209,26 +1209,26 @@ html.dark .el-table {
   transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
-.el-dialog .el-input__wrapper:hover,
-.el-drawer .el-input__wrapper:hover,
-.el-message-box .el-input__wrapper:hover,
-.el-select__wrapper:hover {
+html .el-dialog .el-input__wrapper:hover,
+html .el-drawer .el-input__wrapper:hover,
+html .el-message-box .el-input__wrapper:hover,
+html .el-select__wrapper:hover {
   background: rgba(255, 255, 255, 0.72);
   box-shadow: 0 0 0 1px rgb(var(--brand-rgb) / 0.18) inset;
 }
 
-.el-dialog .el-input__wrapper.is-focus,
-.el-drawer .el-input__wrapper.is-focus,
-.el-message-box .el-input__wrapper.is-focus,
-.el-select__wrapper.is-focused {
+html .el-dialog .el-input__wrapper.is-focus,
+html .el-drawer .el-input__wrapper.is-focus,
+html .el-message-box .el-input__wrapper.is-focus,
+html .el-select__wrapper.is-focused {
   background: rgba(255, 255, 255, 0.82);
   box-shadow:
     0 0 0 1px rgb(var(--brand-rgb) / 0.42) inset,
     0 0 0 3px rgb(var(--brand-rgb) / 0.1);
 }
 
-.el-dialog .el-input__inner::placeholder,
-.el-drawer .el-input__inner::placeholder {
+html .el-dialog .el-input__inner::placeholder,
+html .el-drawer .el-input__inner::placeholder {
   color: rgba(96, 128, 125, 0.62);
 }
 
@@ -1267,14 +1267,14 @@ html.dark .el-drawer .el-button:not(.el-button--primary):not(.is-text):hover {
   color: var(--ink-900);
 }
 
-.el-dialog .el-radio-button__inner,
-.el-message-box .el-radio-button__inner {
+html .el-dialog .el-radio-button__inner,
+html .el-message-box .el-radio-button__inner {
   background: rgba(255, 255, 255, 0.58);
   border-color: rgb(var(--brand-rgb) / 0.16);
   color: var(--ink-700);
 }
 
-.el-dialog .el-radio-button__original-radio:checked + .el-radio-button__inner {
+html .el-dialog .el-radio-button__original-radio:checked + .el-radio-button__inner {
   background: var(--el-color-primary);
   border-color: var(--el-color-primary);
   color: #fff;
@@ -1295,8 +1295,8 @@ html.dark .el-dialog .el-radio-button__original-radio:checked + .el-radio-button
   box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.6);
 }
 
-.el-dialog .el-textarea__inner,
-.el-message-box .el-textarea__inner {
+html .el-dialog .el-textarea__inner,
+html .el-message-box .el-textarea__inner {
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.92);
   background: rgba(255, 255, 255, 0.62);
@@ -1306,8 +1306,8 @@ html.dark .el-dialog .el-radio-button__original-radio:checked + .el-radio-button
   transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
-.el-dialog .el-textarea__inner:focus,
-.el-message-box .el-textarea__inner:focus {
+html .el-dialog .el-textarea__inner:focus,
+html .el-message-box .el-textarea__inner:focus {
   background: rgba(255, 255, 255, 0.8);
   box-shadow:
     0 0 0 3px rgb(var(--brand-rgb) / 0.1),
@@ -1320,36 +1320,36 @@ html.dark .el-message-box .el-textarea__inner {
   background: rgba(255, 255, 255, 0.04);
 }
 
-.el-form-item__label {
+html .el-form-item__label {
   color: var(--ink-700);
   font-weight: 500;
 }
 
 @media (max-width: 640px) {
-  .el-overlay-dialog {
+  html .el-overlay-dialog {
     padding: 16px 0;
   }
 
-  .el-dialog {
+  html .el-dialog {
     width: calc(100vw - 28px);
     max-width: calc(100vw - 28px);
     margin: 0 auto !important;
     border-radius: 20px;
   }
 
-  .el-dialog__header {
+  html .el-dialog__header {
     padding: 20px 20px 6px;
   }
 
-  .el-dialog__body {
+  html .el-dialog__body {
     padding: 12px 20px 18px;
   }
 
-  .el-dialog__footer {
+  html .el-dialog__footer {
     padding: 0 20px 20px;
   }
 
-  .el-message {
+  html .el-message {
     min-width: 0;
     max-width: calc(100vw - 32px);
     top: 78px !important;
@@ -1357,7 +1357,7 @@ html.dark .el-message-box .el-textarea__inner {
     border-radius: 14px;
   }
 
-  .el-message__icon {
+  html .el-message__icon {
     width: 22px;
     height: 22px;
     padding: 4px;
@@ -1365,7 +1365,7 @@ html.dark .el-message-box .el-textarea__inner {
     font-size: 14px;
   }
 
-  .el-message__content {
+  html .el-message__content {
     font-size: 13px;
   }
 }
