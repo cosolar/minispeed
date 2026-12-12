@@ -783,8 +783,8 @@ img {
   color: var(--ink-900);
 }
 
-.el-dialog__headerbtn,
-.el-message-box__headerbtn {
+.el-dialog .el-dialog__headerbtn,
+.el-message-box .el-message-box__headerbtn {
   top: 16px;
   right: 16px;
   width: 36px;
@@ -809,8 +809,8 @@ img {
     box-shadow 0.2s ease;
 }
 
-.el-dialog__headerbtn:hover,
-.el-message-box__headerbtn:hover {
+.el-dialog .el-dialog__headerbtn:hover,
+.el-message-box .el-message-box__headerbtn:hover {
   background: #fff;
   border-color: rgb(var(--brand-rgb) / 0.3);
   color: var(--brand-700);
@@ -820,30 +820,30 @@ img {
     0 10px 24px -14px rgba(8, 70, 65, 0.7);
 }
 
-.el-dialog__headerbtn:active,
-.el-message-box__headerbtn:active {
+.el-dialog .el-dialog__headerbtn:active,
+.el-message-box .el-message-box__headerbtn:active {
   transform: scale(0.94);
 }
 
-.el-dialog__headerbtn:focus-visible,
-.el-message-box__headerbtn:focus-visible {
+.el-dialog .el-dialog__headerbtn:focus-visible,
+.el-message-box .el-message-box__headerbtn:focus-visible {
   outline: 2px solid var(--brand-500);
   outline-offset: 2px;
 }
 
 /* 用两条圆角短线绘制关闭图标，保证任何字号下都严格居中 */
-.el-dialog__headerbtn .el-dialog__close,
-.el-message-box__headerbtn .el-message-box__close {
+.el-dialog .el-dialog__headerbtn .el-dialog__close,
+.el-message-box .el-message-box__headerbtn .el-message-box__close {
   opacity: 0;
   width: 0;
   height: 0;
   overflow: hidden;
 }
 
-.el-dialog__headerbtn::before,
-.el-dialog__headerbtn::after,
-.el-message-box__headerbtn::before,
-.el-message-box__headerbtn::after {
+.el-dialog .el-dialog__headerbtn::before,
+.el-dialog .el-dialog__headerbtn::after,
+.el-message-box .el-message-box__headerbtn::before,
+.el-message-box .el-message-box__headerbtn::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -855,13 +855,13 @@ img {
   pointer-events: none;
 }
 
-.el-dialog__headerbtn::before,
-.el-message-box__headerbtn::before {
+.el-dialog .el-dialog__headerbtn::before,
+.el-message-box .el-message-box__headerbtn::before {
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
-.el-dialog__headerbtn::after,
-.el-message-box__headerbtn::after {
+.el-dialog .el-dialog__headerbtn::after,
+.el-message-box .el-message-box__headerbtn::after {
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 
@@ -1112,8 +1112,8 @@ html.dark .el-message {
     0 1px 0 rgba(255, 255, 255, 0.08) inset;
 }
 
-html.dark .el-dialog__headerbtn,
-html.dark .el-message-box__headerbtn {
+html.dark .el-dialog .el-dialog__headerbtn,
+html.dark .el-message-box .el-message-box__headerbtn {
   border-color: rgba(116, 201, 197, 0.22);
   background: rgba(255, 255, 255, 0.07);
   color: var(--ink-300);
@@ -1122,16 +1122,16 @@ html.dark .el-message-box__headerbtn {
     0 8px 20px -14px rgba(0, 0, 0, 0.8);
 }
 
-html.dark .el-dialog__headerbtn:hover,
-html.dark .el-message-box__headerbtn:hover {
+html.dark .el-dialog .el-dialog__headerbtn:hover,
+html.dark .el-message-box .el-message-box__headerbtn:hover {
   background: rgba(255, 255, 255, 0.16);
   border-color: rgba(116, 201, 197, 0.4);
   color: #eafffb;
 }
 
 @media (max-width: 720px) {
-  .el-dialog__headerbtn,
-  .el-message-box__headerbtn {
+  .el-dialog .el-dialog__headerbtn,
+  .el-message-box .el-message-box__headerbtn {
     top: 12px;
     right: 12px;
     width: 40px;

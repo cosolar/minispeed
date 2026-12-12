@@ -2,6 +2,13 @@
 
 本文件记录各界面的重要变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2027.1.2-beta.1] - 2026-12-12
+
+### 修复
+
+- 弹窗开关按钮被 Element Plus 默认样式覆盖：位置偏到右上角边缘、尺寸变大，文字被压在圆内；现固定为 36px 圆形热区并回到弹窗内边距内
+- 同步修复消息确认框（MessageBox）关闭按钮的同类问题
+
 ## [2027.1.1] - 2026-12-12
 
 首个公开版本。
@@ -29,4 +36,5 @@
 - 下载票据短时效、提取码 HMAC 签名、密文与密钥分离存储
 - 敏感操作写入安全审计
 
+[2027.1.2-beta.1]: https://github.com/cosolar/minispeed/releases/tag/v2027.1.2-beta.1
 [2027.1.1]: https://github.com/cosolar/minispeed/releases/tag/v2027.1.1
