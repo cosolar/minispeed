@@ -47,6 +47,7 @@ from app.schemas import (
     UserRegisterRequest,
 )
 from app.services import audit, share as share_service
+from app.services.geo import lookup_location
 from app.services.mailer import (
     MailError,
     send_email_bind_code,
@@ -104,6 +105,7 @@ def _user_payload(user: PortalUser) -> dict:
         "created_at": user.created_at.isoformat() + "Z",
         "last_login_at": user.last_login_at.isoformat() + "Z" if user.last_login_at else None,
         "last_login_ip": user.last_login_ip,
+        "last_login_location": lookup_location(user.last_login_ip or ""),
     }
 
 
@@ -739,6 +741,7 @@ def my_logins(
             {
                 "id": row.id,
                 "ip": row.ip,
+                "location": lookup_location(row.ip or ""),
                 "user_agent": row.user_agent,
                 "created_at": row.created_at.isoformat() + "Z",
             }

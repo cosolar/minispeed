@@ -164,6 +164,7 @@ docker compose up -d
 | `MINISPEED_TICKET_TTL_SECONDS` | `300` | 下载票据有效期 |
 | `MINISPEED_TRUST_PROXY` | `false` | 是否信任 `X-Forwarded-For`；仅在可信反向代理后开启 |
 | `MINISPEED_FRONTEND_DIST` | `frontend/dist` | 由后端托管的前端构建目录 |
+| `MINISPEED_GEOIP_DB` | `backend/app/assets/ip2region_v4.xdb` | 登录地解析用的 ip2region 离线库，缺失时登录记录只显示 IP |
 
 站点级配置（站点信息、上传限制、分享策略、SMTP、主题、清理策略等）全部在后台「系统设置」中修改，保存即生效，无需重启。
 

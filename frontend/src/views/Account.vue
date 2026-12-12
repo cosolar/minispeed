@@ -449,7 +449,7 @@
                     <span class="login-icon"><el-icon><Monitor /></el-icon></span>
                     <div class="login-main">
                       <strong>{{ deviceName(item.user_agent) }}</strong>
-                      <span>{{ item.ip || '未知 IP' }} · {{ formatDate(item.created_at) }}</span>
+                      <span>{{ loginPlaceText(item) }} · {{ formatDate(item.created_at) }}</span>
                     </div>
                     <em v-if="index === 0">最近</em>
                   </li>
@@ -773,6 +773,8 @@ const lastLoginText = computed(() =>
 const loginPlace = computed(() => {
   const ip = user.user?.last_login_ip || ''
   if (!ip) return '本地'
+  const location = user.user?.last_login_location || ''
+  if (location) return `${location} · ${ip}`
   return ['127.0.0.1', '::1', 'localhost'].includes(ip) ? '本地' : ip
 })
 
@@ -847,6 +849,11 @@ function deviceName(ua = '') {
             ? 'Linux'
             : '未知系统'
   return `${browser} · ${system}`
+}
+
+function loginPlaceText(item = {}) {
+  const ip = item.ip || '未知 IP'
+  return item.location ? `${item.location} · ${ip}` : ip
 }
 
 function linkOf(row) {
