@@ -55,15 +55,11 @@ class AdminLoginRequest(BaseModel):
 
 
 class EmailCodeRequest(BaseModel):
-    email: str = Field(
-        min_length=3, max_length=255, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
-    )
+    email: str = Field(min_length=3, max_length=255, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
 class UserRegisterRequest(BaseModel):
-    email: str = Field(
-        min_length=3, max_length=255, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
-    )
+    email: str = Field(min_length=3, max_length=255, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
     code: str = Field(min_length=6, max_length=6)
     password: str = Field(min_length=8, max_length=128)
     nickname: str | None = Field(default=None, max_length=32)
@@ -184,15 +180,11 @@ class AdminCreateRequest(BaseModel):
 
 class ProfileUpdateRequest(BaseModel):
     nickname: str | None = Field(default=None, max_length=32)
-    avatar_color: str | None = Field(
-        default=None, pattern="^(teal|ocean|sunset|violet|sakura)$"
-    )
+    avatar_color: str | None = Field(default=None, pattern="^(teal|ocean|sunset|violet|sakura)$")
 
 
 class EmailBindRequest(BaseModel):
-    email: str = Field(
-        min_length=3, max_length=255, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
-    )
+    email: str = Field(min_length=3, max_length=255, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
     code: str = Field(min_length=6, max_length=6)
 
 

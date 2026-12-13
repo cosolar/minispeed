@@ -186,9 +186,9 @@ def _render_email(
 ) -> str:
     return _EMAIL_SHELL.substitute(
         site=escape(site),
-        logo=_LOGO_IMG if _LOGO_PATH.is_file() else _LOGO_FALLBACK.substitute(
-            letter=escape(site[:1] or "M")
-        ),
+        logo=_LOGO_IMG
+        if _LOGO_PATH.is_file()
+        else _LOGO_FALLBACK.substitute(letter=escape(site[:1] or "M")),
         tagline=escape(tagline),
         kicker=escape(kicker),
         title=escape(title),

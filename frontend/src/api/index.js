@@ -125,7 +125,8 @@ export const adminTestSmtp = (payload) => http.post('/admin/settings/smtp/test',
 
 export const adminUsers = (params) => http.get('/admin/users', { params })
 export const adminSetUserStatus = (id, status) => http.post(`/admin/users/${id}/status`, { status })
-export const adminSetUserQuota = (id, quotaMb) => http.post(`/admin/users/${id}/quota`, { quota_mb: quotaMb })
+export const adminSetUserQuota = (id, quotaMb) =>
+  http.post(`/admin/users/${id}/quota`, { quota_mb: quotaMb })
 export const adminResetUserPassword = (id, newPassword) =>
   http.post(`/admin/users/${id}/password`, { new_password: newPassword })
 export const adminDeleteUser = (id) => http.delete(`/admin/users/${id}`)
@@ -137,5 +138,6 @@ export const adminStatsTop = (limit = 8) => http.get('/admin/stats/top', { param
 export const adminAudit = (params) => http.get('/admin/audit', { params })
 export const adminStorage = () => http.get('/admin/storage')
 export const adminCleanupRun = () => http.post('/admin/cleanup/run')
-export const adminCleanupLogs = (limit = 10) => http.get('/admin/cleanup/logs', { params: { limit } })
+export const adminCleanupLogs = (limit = 10) =>
+  http.get('/admin/cleanup/logs', { params: { limit } })
 export const adminSystem = () => http.get('/admin/system')

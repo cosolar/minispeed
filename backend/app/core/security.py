@@ -38,7 +38,9 @@ def _resolve_master_secret() -> bytes:
 
     key_file = settings.data_dir / ".secret_key"
     if key_file.exists():
-        config_warnings.append("未设置 MINISPEED_SECRET_KEY，已使用 data/.secret_key 中的本地密钥。")
+        config_warnings.append(
+            "未设置 MINISPEED_SECRET_KEY，已使用 data/.secret_key 中的本地密钥。"
+        )
         return key_file.read_text(encoding="utf-8").strip().encode("utf-8")
 
     generated = secrets.token_urlsafe(48)

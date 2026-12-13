@@ -34,9 +34,7 @@ def _enable_registration(client, admin_headers, enabled: bool):
 
 
 def test_registration_closed_by_default(client):
-    response = client.post(
-        "/api/v1/auth/email/code", json={"email": "closed@example.com"}
-    )
+    response = client.post("/api/v1/auth/email/code", json={"email": "closed@example.com"})
     assert response.status_code == 403
 
 
@@ -84,9 +82,7 @@ def test_register_login_history_and_disable(client, admin_headers, monkeypatch):
     )
     assert changed.status_code == 200, changed.text
 
-    relogin = client.post(
-        "/api/v1/auth/login", json={"email": email, "password": "FlowPass456!"}
-    )
+    relogin = client.post("/api/v1/auth/login", json={"email": email, "password": "FlowPass456!"})
     assert relogin.status_code == 200, relogin.text
 
     listing = client.get("/api/v1/admin/users", headers=admin_headers)
@@ -95,12 +91,12 @@ def test_register_login_history_and_disable(client, admin_headers, monkeypatch):
     assert target["share_count"] >= 1
 
     disabled = client.post(
-        f"/api/v1/admin/users/{target['id']}/status", headers=admin_headers, json={"status": "disabled"}
+        f"/api/v1/admin/users/{target['id']}/status",
+        headers=admin_headers,
+        json={"status": "disabled"},
     )
     assert disabled.status_code == 200, disabled.text
-    blocked = client.post(
-        "/api/v1/auth/login", json={"email": email, "password": "FlowPass456!"}
-    )
+    blocked = client.post("/api/v1/auth/login", json={"email": email, "password": "FlowPass456!"})
     assert blocked.status_code == 403
 
     _enable_registration(client, admin_headers, False)

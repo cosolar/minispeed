@@ -113,9 +113,13 @@ TOKEN=$(curl -s -X POST http://127.0.0.1:12306/api/v1/auth/login \
 | --- | --- | --- |
 | `POST` | `/auth/email/code` | 发送注册 / 换绑验证码 `{email}` |
 | `POST` | `/auth/register` | 验证码注册 `{email, code, password, nickname?}`，返回令牌 |
-| `POST` | `/auth/login` | 登录 `{email(邮箱或用户名), password}` |
+| `POST` | `/auth/login` | 登录 `{email(邮箱或用户名), password}`；连续失败后 `detail` 会带 `email_login_required` |
+| `POST` | `/auth/login/email/code` | 发送登录 / 找回密码验证码 `{account}` |
+| `POST` | `/auth/login/email` | 邮箱验证码登录 `{account, code}`，返回令牌与一次性 `password_reset_ticket` |
 | `GET` | `/auth/me` | 当前账号资料 |
 | `POST` | `/auth/password` | 修改密码 `{old_password, new_password}` |
+| `POST` | `/auth/password/reset` | 凭登录返回的 `ticket` 免原密码重置 `{ticket, new_password}` |
+| `POST` | `/auth/password/forgot` | 忘记密码 `{account, code, new_password}`，验证码通过直接重设 |
 
 ### 个人中心
 

@@ -23,7 +23,9 @@
             placeholder="you@example.com 或 admin"
             autocomplete="username"
           >
-            <template #prefix><el-icon><Message /></el-icon></template>
+            <template #prefix
+              ><el-icon><Message /></el-icon
+            ></template>
           </el-input>
         </el-form-item>
 
@@ -45,7 +47,9 @@
             autocomplete="current-password"
             @keyup.enter="submit"
           >
-            <template #prefix><el-icon><Lock /></el-icon></template>
+            <template #prefix
+              ><el-icon><Lock /></el-icon
+            ></template>
           </el-input>
         </el-form-item>
 
@@ -166,9 +170,7 @@ const resetting = ref(false)
 const resetTicket = ref('')
 const resetForm = reactive({ password: '', confirm: '' })
 const allowRegistration = computed(() => Boolean(app.site?.settings?.allow_registration))
-const forgotQuery = computed(() =>
-  form.email.trim() ? { account: form.email.trim() } : {}
-)
+const forgotQuery = computed(() => (form.email.trim() ? { account: form.email.trim() } : {}))
 const submitLabel = computed(() => {
   if (loading.value) return mode.value === 'password' ? '登录中…' : '验证中…'
   return mode.value === 'password' ? '登录' : '验证并登录'
@@ -405,7 +407,9 @@ async function confirmReset() {
   box-shadow:
     0 0 0 1px rgb(var(--brand-rgb) / 0.12) inset,
     0 1px 2px rgba(9, 66, 62, 0.03);
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .auth-form :deep(.el-input__wrapper:hover) {
@@ -454,7 +458,10 @@ async function confirmReset() {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .code-btn:hover:not(:disabled) {

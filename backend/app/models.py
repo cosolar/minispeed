@@ -70,9 +70,7 @@ class PasswordResetTicket(Base):
     __tablename__ = "password_reset_ticket"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    user_id: Mapped[int] = mapped_column(
-        ForeignKey("portal_user.id"), nullable=False, index=True
-    )
+    user_id: Mapped[int] = mapped_column(ForeignKey("portal_user.id"), nullable=False, index=True)
     token_hash: Mapped[str] = mapped_column(String(64), unique=True, nullable=False, index=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
     used: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -109,9 +107,13 @@ class Share(Base):
     filename: Mapped[str | None] = mapped_column(String(255), nullable=True)
     size: Mapped[int] = mapped_column(BigInteger, default=0)
     blob_id: Mapped[int | None] = mapped_column(ForeignKey("blob.id"), nullable=True)
-    user_id: Mapped[int | None] = mapped_column(ForeignKey("portal_user.id"), nullable=True, index=True)
+    user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("portal_user.id"), nullable=True, index=True
+    )
     text_enc: Mapped[str | None] = mapped_column(Text, nullable=True)
-    status: Mapped[str] = mapped_column(String(16), default="active")  # active|expired|exhausted|deleted|destroyed
+    status: Mapped[str] = mapped_column(
+        String(16), default="active"
+    )  # active|expired|exhausted|deleted|destroyed
     access_level: Mapped[str] = mapped_column(String(16), default="code")  # code|link|password
     access_password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
     link_key: Mapped[str | None] = mapped_column(String(64), nullable=True)
@@ -189,7 +191,9 @@ class PickupLog(Base):
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    share_id: Mapped[int] = mapped_column(ForeignKey("share.id", ondelete="CASCADE"), nullable=False)
+    share_id: Mapped[int] = mapped_column(
+        ForeignKey("share.id", ondelete="CASCADE"), nullable=False
+    )
     kind: Mapped[str] = mapped_column(String(8), default="file")
     filename: Mapped[str | None] = mapped_column(String(255), nullable=True)
     size: Mapped[int] = mapped_column(BigInteger, default=0)

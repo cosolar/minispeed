@@ -46,7 +46,8 @@ from app.schemas import (
     UserPasswordChangeRequest,
     UserRegisterRequest,
 )
-from app.services import audit, share as share_service
+from app.services import audit
+from app.services import share as share_service
 from app.services.geo import lookup_location
 from app.services.mailer import (
     MailError,
@@ -87,9 +88,7 @@ def _find_user(db: Session, account: str) -> PortalUser | None:
         return None
     email = _normalize_email(account)
     return db.scalar(
-        select(PortalUser).where(
-            or_(PortalUser.email == email, PortalUser.username == account)
-        )
+        select(PortalUser).where(or_(PortalUser.email == email, PortalUser.username == account))
     )
 
 
@@ -170,8 +169,12 @@ def send_code(payload: EmailCodeRequest, request: Request, db: Session = Depends
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
 
     audit.log_action(
-        db, "register_code", target=email, detail="发送注册验证码",
-        ip=ip, user_agent=request.headers.get("user-agent", ""),
+        db,
+        "register_code",
+        target=email,
+        detail="发送注册验证码",
+        ip=ip,
+        user_agent=request.headers.get("user-agent", ""),
     )
     return {"sent": True, "expires_in": ttl * 60}
 
@@ -224,8 +227,12 @@ def register(payload: UserRegisterRequest, request: Request, db: Session = Depen
         db.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, "该邮箱已注册，请直接登录") from exc
     audit.log_action(
-        db, "register", target=email, detail="前台用户注册成功",
-        ip=client_ip(request), user_agent=request.headers.get("user-agent", ""),
+        db,
+        "register",
+        target=email,
+        detail="前台用户注册成功",
+        ip=client_ip(request),
+        user_agent=request.headers.get("user-agent", ""),
     )
     return _token_response(user)
 
@@ -248,8 +255,13 @@ def login(payload: UserLoginRequest, request: Request, db: Session = Depends(get
         login_limiter.allow(fail_key, LOGIN_FAIL_LIMIT, LOGIN_FAIL_WINDOW)
         fails = login_limiter.count(fail_key, LOGIN_FAIL_WINDOW)
         audit.log_action(
-            db, "user_login_fail", target=account, detail="前台用户登录失败",
-            ip=ip, user_agent=request.headers.get("user-agent", ""), success=False,
+            db,
+            "user_login_fail",
+            target=account,
+            detail="前台用户登录失败",
+            ip=ip,
+            user_agent=request.headers.get("user-agent", ""),
+            success=False,
         )
         detail: dict = {"message": "账号或密码错误", "fail_count": fails}
         if fails >= LOGIN_FAIL_LIMIT:
@@ -272,7 +284,11 @@ def login(payload: UserLoginRequest, request: Request, db: Session = Depends(get
     login_limiter.reset(f"portal-login:{ip}")
     login_limiter.reset(f"portal-login-fail:{email or account.lower()}")
     audit.log_action(
-        db, "user_login", target=user.email, detail=f"前台用户登录（账号 {account}）", ip=ip,
+        db,
+        "user_login",
+        target=user.email,
+        detail=f"前台用户登录（账号 {account}）",
+        ip=ip,
         user_agent=request.headers.get("user-agent", ""),
     )
     return _token_response(user)
@@ -332,8 +348,12 @@ def send_login_email_code(
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
 
     audit.log_action(
-        db, "login_code", target=email, detail="发送登录验证码",
-        ip=ip, user_agent=request.headers.get("user-agent", ""),
+        db,
+        "login_code",
+        target=email,
+        detail="发送登录验证码",
+        ip=ip,
+        user_agent=request.headers.get("user-agent", ""),
     )
     return {"sent": True, "expires_in": ttl * 60, "email_hint": _mask_email(email)}
 
@@ -410,8 +430,12 @@ def login_by_email(payload: LoginEmailRequest, request: Request, db: Session = D
 
     ticket, ticket_ttl = _issue_reset_ticket(db, user.id, ip)
     audit.log_action(
-        db, "user_login", target=email, detail="邮箱验证码登录",
-        ip=ip, user_agent=request.headers.get("user-agent", ""),
+        db,
+        "user_login",
+        target=email,
+        detail="邮箱验证码登录",
+        ip=ip,
+        user_agent=request.headers.get("user-agent", ""),
     )
     data = _token_response(user)
     data["password_reset_ticket"] = ticket
@@ -427,9 +451,7 @@ def reset_password(payload: PasswordResetRequest, request: Request, db: Session 
         select(PasswordResetTicket).where(PasswordResetTicket.token_hash == token_hash)
     )
     if record is None or record.used or record.expires_at <= utcnow():
-        raise HTTPException(
-            status.HTTP_400_BAD_REQUEST, "改密凭证已失效，请重新用邮箱验证码登录"
-        )
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "改密凭证已失效，请重新用邮箱验证码登录")
     user = db.get(PortalUser, record.user_id)
     if user is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "账号不存在")
@@ -440,8 +462,12 @@ def reset_password(payload: PasswordResetRequest, request: Request, db: Session 
     record.used = True
     db.commit()
     audit.log_action(
-        db, "user_password", target=user.email, detail="邮箱验证码登录后重置密码",
-        ip=client_ip(request), user_agent=request.headers.get("user-agent", ""),
+        db,
+        "user_password",
+        target=user.email,
+        detail="邮箱验证码登录后重置密码",
+        ip=client_ip(request),
+        user_agent=request.headers.get("user-agent", ""),
     )
     return {"updated": True}
 
@@ -468,8 +494,12 @@ def forgot_password(
     db.commit()
     login_limiter.reset(f"portal-login-fail:{email}")
     audit.log_action(
-        db, "user_password", target=email, detail="通过邮箱验证码找回密码",
-        ip=ip, user_agent=request.headers.get("user-agent", ""),
+        db,
+        "user_password",
+        target=email,
+        detail="通过邮箱验证码找回密码",
+        ip=ip,
+        user_agent=request.headers.get("user-agent", ""),
     )
     return {"updated": True}
 
@@ -561,8 +591,11 @@ def update_profile(
     if changes:
         db.commit()
         audit.log_action(
-            db, "user_profile", target=user.email,
-            detail="更新" + "、".join(changes), ip=client_ip(request),
+            db,
+            "user_profile",
+            target=user.email,
+            detail="更新" + "、".join(changes),
+            ip=client_ip(request),
         )
     return _user_payload(user)
 
@@ -576,7 +609,7 @@ def _avatar_filename(url: str | None) -> str | None:
     """从 avatar_url 中还原落盘文件名，仅接受本站前缀。"""
     if not url or not url.startswith(AVATAR_URL_PREFIX):
         return None
-    return url[len(AVATAR_URL_PREFIX):] or None
+    return url[len(AVATAR_URL_PREFIX) :] or None
 
 
 def _drop_avatar_file(url: str | None) -> None:
@@ -805,8 +838,12 @@ def send_email_bind_code_api(
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
 
     audit.log_action(
-        db, "user_email_code", target=email, detail="发送更换邮箱验证码",
-        ip=ip, user_agent=request.headers.get("user-agent", ""),
+        db,
+        "user_email_code",
+        target=email,
+        detail="发送更换邮箱验证码",
+        ip=ip,
+        user_agent=request.headers.get("user-agent", ""),
     )
     return {"sent": True, "expires_in": ttl * 60}
 
@@ -856,8 +893,12 @@ def change_email(
         db.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, "该邮箱已被其他账号使用") from exc
     audit.log_action(
-        db, "user_email", target=email, detail=f"更换登录邮箱（原 {old_email}）",
-        ip=client_ip(request), user_agent=request.headers.get("user-agent", ""),
+        db,
+        "user_email",
+        target=email,
+        detail=f"更换登录邮箱（原 {old_email}）",
+        ip=client_ip(request),
+        user_agent=request.headers.get("user-agent", ""),
     )
     return _user_payload(user)
 
@@ -919,8 +960,11 @@ def batch_shares(
             affected += 1
     db.commit()
     audit.log_action(
-        db, "delete" if payload.action in {"delete", "purge", "destroy"} else "settings",
-        target=f"{len(rows)} 条", detail=f"批量{payload.action}", ip=client_ip(request),
+        db,
+        "delete" if payload.action in {"delete", "purge", "destroy"} else "settings",
+        target=f"{len(rows)} 条",
+        detail=f"批量{payload.action}",
+        ip=client_ip(request),
     )
     return {"affected": affected}
 
@@ -944,7 +988,9 @@ def update_share(
     if payload.expire_hours is not None:
         hours = payload.expire_hours
         if hours > int(cfg["max_expire_hours"]):
-            raise HTTPException(status.HTTP_400_BAD_REQUEST, f"有效期不能超过 {cfg['max_expire_hours']} 小时")
+            raise HTTPException(
+                status.HTTP_400_BAD_REQUEST, f"有效期不能超过 {cfg['max_expire_hours']} 小时"
+            )
         share.expire_at = utcnow() + timedelta(hours=hours) if hours > 0 else None
     if payload.max_downloads is not None:
         limit = int(cfg.get("max_downloads_limit") or 0)
@@ -974,7 +1020,10 @@ def update_share(
         share.status = "active"
     db.commit()
     audit.log_action(
-        db, "settings", target=share_service.code_of(share), detail="用户更新分享设置",
+        db,
+        "settings",
+        target=share_service.code_of(share),
+        detail="用户更新分享设置",
         ip=client_ip(request),
     )
     return _user_share_payload(share)
@@ -994,9 +1043,7 @@ def reset_share_code(
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "回收站中的分享请先恢复")
     code = share_service.reset_code(db, share)
     db.commit()
-    audit.log_action(
-        db, "settings", target=code, detail="用户重置提取码", ip=client_ip(request)
-    )
+    audit.log_action(db, "settings", target=code, detail="用户重置提取码", ip=client_ip(request))
     return _user_share_payload(share)
 
 
@@ -1013,7 +1060,10 @@ def destroy_share(
     share_service.destroy_content(db, share)
     db.commit()
     audit.log_action(
-        db, "delete", target=share_service.code_of(share), detail="用户提前销毁分享",
+        db,
+        "delete",
+        target=share_service.code_of(share),
+        detail="用户提前销毁分享",
         ip=client_ip(request),
     )
     return {"destroyed": True}
@@ -1076,7 +1126,10 @@ def delete_my_share(
     share_service.soft_delete(share)
     db.commit()
     audit.log_action(
-        db, "delete", target=share_service.code_of(share), detail="用户移入回收站",
+        db,
+        "delete",
+        target=share_service.code_of(share),
+        detail="用户移入回收站",
         ip=client_ip(request),
     )
     return {"deleted": True}

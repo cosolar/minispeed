@@ -42,7 +42,12 @@ def _register(client, monkeypatch, email: str, nickname: str) -> dict:
     assert client.post("/api/v1/auth/email/code", json={"email": email}).status_code == 200
     response = client.post(
         "/api/v1/auth/register",
-        json={"email": email, "code": "123456", "password": "AccountPass123!", "nickname": nickname},
+        json={
+            "email": email,
+            "code": "123456",
+            "password": "AccountPass123!",
+            "nickname": nickname,
+        },
     )
     assert response.status_code == 200, response.text
     return {"Authorization": f"Bearer {response.json()['access_token']}"}
@@ -67,9 +72,7 @@ def test_account_center(client, admin_headers, monkeypatch):
     assert stats.status_code == 200, stats.text
     assert "expiring_soon" in stats.json() and "pickups_7d" in stats.json()
 
-    profile = client.patch(
-        "/api/v1/user/profile", headers=headers, json={"avatar_color": "sakura"}
-    )
+    profile = client.patch("/api/v1/user/profile", headers=headers, json={"avatar_color": "sakura"})
     assert profile.status_code == 200, profile.text
     assert profile.json()["avatar_color"] == "sakura"
 
