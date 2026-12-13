@@ -10,7 +10,8 @@ from sqlalchemy.orm import Session
 
 from app.core.database import SessionLocal
 from app.models import Blob, CleanupLog, Share, utcnow
-from app.services import audit, share as share_service, storage
+from app.services import audit, storage
+from app.services import share as share_service
 from app.services.settings import get_settings
 from app.services.uploads import cleanup_stale_sessions
 
@@ -46,14 +47,16 @@ def run_cleanup(db: Session, trigger: str = "auto") -> dict:
         freed += _destroy_content(db, share)
         expired_count += 1
         audit.log_action(
-            db, "expire", target=share_service.code_of(share), detail=f"分享 {share.filename or '文本'} 到期销毁", commit=False
+            db,
+            "expire",
+            target=share_service.code_of(share),
+            detail=f"分享 {share.filename or '文本'} 到期销毁",
+            commit=False,
         )
     db.commit()
 
     # 次数用尽但内容尚未释放（例如清理任务恰好在下载中途执行）
-    for share in db.scalars(
-        select(Share).where(Share.status == "exhausted")
-    ).all():
+    for share in db.scalars(select(Share).where(Share.status == "exhausted")).all():
         if share.blob_id is None and share.text_enc is None:
             continue
         blob = share.blob
@@ -77,9 +80,7 @@ def run_cleanup(db: Session, trigger: str = "auto") -> dict:
     # 内容已销毁的历史记录保留一段时间供后台查阅
     cutoff = now - timedelta(days=max(1, int(cfg.get("record_retention_days", 30))))
     old = db.scalars(
-        select(Share).where(
-            Share.status.notin_(["active", "deleted"]), Share.created_at < cutoff
-        )
+        select(Share).where(Share.status.notin_(["active", "deleted"]), Share.created_at < cutoff)
     ).all()
     for share in old:
         blob = share.blob

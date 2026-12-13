@@ -36,7 +36,9 @@ def _legacy_admin(db: Session) -> tuple[str, str, bool] | None:
     if "admin_user" not in set(inspect(engine).get_table_names()):
         return None
     row = db.execute(
-        text("SELECT username, password_hash, must_change_password FROM admin_user ORDER BY id LIMIT 1")
+        text(
+            "SELECT username, password_hash, must_change_password FROM admin_user ORDER BY id LIMIT 1"
+        )
     ).first()
     if row is None:
         return None
@@ -129,7 +131,9 @@ class SecurityHeaders(BaseHTTPMiddleware):
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
-        response.headers.setdefault("Permissions-Policy", "geolocation=(), microphone=(), camera=()")
+        response.headers.setdefault(
+            "Permissions-Policy", "geolocation=(), microphone=(), camera=()"
+        )
         if request.url.path.startswith("/api/"):
             response.headers.setdefault("Cache-Control", "no-store")
         return response
@@ -152,7 +156,11 @@ async def unhandled_exception(request: Request, exc: Exception):
 # --------------------------------------------------------------------------
 # 可选：由后端直接托管前端构建产物（单容器部署）
 # --------------------------------------------------------------------------
-_dist = Path(os.getenv("MINISPEED_FRONTEND_DIST", str(Path(__file__).resolve().parents[2] / "frontend" / "dist")))
+_dist = Path(
+    os.getenv(
+        "MINISPEED_FRONTEND_DIST", str(Path(__file__).resolve().parents[2] / "frontend" / "dist")
+    )
+)
 if _dist.is_dir():
     assets = _dist / "assets"
     if assets.is_dir():

@@ -18,7 +18,12 @@ jobs:
           cache-dependency-path: backend/requirements.txt
       - name: 安装依赖
         working-directory: backend
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-dev.txt
+      - name: 代码检查
+        working-directory: backend
+        run: |
+          ruff check .
+          ruff format --check .
       - name: 运行测试
         working-directory: backend
         run: python -m pytest -q
@@ -39,3 +44,8 @@ jobs:
       - name: 构建
         working-directory: frontend
         run: npm run build
+      - name: 代码检查
+        working-directory: frontend
+        run: |
+          npm run lint
+          npm run format:check

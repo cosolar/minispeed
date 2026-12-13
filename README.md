@@ -244,6 +244,10 @@ cd backend && pytest -q
 
 ## 💬 致谢
 
+感谢这些开源项目，让 Minispeed 能保持简单与可靠：[FastAPI](https://fastapi.tiangolo.com/)、[Vue 3](https://vuejs.org/)、[Element Plus](https://element-plus.org/)、[ECharts](https://echarts.apache.org/)、[ip2region](https://github.com/lionsoul2014/ip2region)。
+
+首页标题使用[站酷快乐体 ZCOOL KuaiLe](https://fonts.google.com/specimen/ZCOOL+KuaiLe)（SIL OFL 1.1），已按 unicode-range 切分为 93 个分片自托管于 `frontend/src/assets/fonts/zcool-kuaile/`，浏览器只会下载页面实际用到的分片。
+
 如果这个项目对你有帮助，欢迎点一个 ⭐ Star。
 
 ## 📄 License

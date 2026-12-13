@@ -2,13 +2,19 @@
 
 from __future__ import annotations
 
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import AuditLog, DailyStat, utcnow
 
-_STAT_FIELDS = {"visits", "uploads", "downloads", "upload_bytes", "download_bytes", "failed_pickups"}
+_STAT_FIELDS = {
+    "visits",
+    "uploads",
+    "downloads",
+    "upload_bytes",
+    "download_bytes",
+    "failed_pickups",
+}
 
 
 def log_action(

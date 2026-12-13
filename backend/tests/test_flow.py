@@ -9,12 +9,12 @@ from datetime import timedelta
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select
 
 from app.core.database import SessionLocal
 from app.main import app
 from app.models import utcnow
-from app.services import cleanup, share as share_service
+from app.services import cleanup
+from app.services import share as share_service
 
 
 @pytest.fixture(scope="module")

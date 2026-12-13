@@ -11,7 +11,10 @@ from app.services.geo import DEFAULT_DB, _format_region, lookup_location
 def test_format_region():
     # v4 库：国家|省份|城市|运营商|国家代码
     assert _format_region("中国|江苏省|南京市|南京新锋信息|CN") == "江苏省 南京市 · 南京新锋信息"
-    assert _format_region("United States|California|Mountain View|Google LLC|US") == "United States Mountain View"
+    assert (
+        _format_region("United States|California|Mountain View|Google LLC|US")
+        == "United States Mountain View"
+    )
     # v1 库：国家|区域|省份|城市|运营商
     assert _format_region("中国|0|湖南省|长沙市|电信") == "湖南省 长沙市 · 电信"
     assert _format_region("中国|0|北京|北京市|联通") == "北京市 · 联通"

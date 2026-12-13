@@ -50,17 +50,34 @@ git push origin feat/share-pin
 
 ### 后端
 
-- Python 3.12 语法，优先类型标注；行宽约 100；
+- Python 3.12 语法，优先类型标注；行宽 100，由 Ruff 统一检查与格式化；
 - 路由轻薄，业务写进 `services/`；
 - 新增设置项必须同时更新 `DEFAULTS`、`_coerce`、前端设置页与文档；
 - 敏感信息不得出现在响应与日志里。
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+ruff check .          # 静态检查
+ruff format .         # 格式化（CI 会校验 ruff format --check）
+pytest -q
+```
 
 ### 前端
 
 - Vue 3 `<script setup>`；组件样式 `scoped`；
 - 颜色一律用 CSS 变量，禁止硬编码色值；
 - 新增主题要同时提供浅色与深色两套变量；
-- 保持桌面端原有布局，移动端改动不得反向影响桌面端。
+- 保持桌面端原有布局，移动端改动不得反向影响桌面端；
+- 使用 ESLint（正确性规则）与 Prettier（`semi: false`、单引号、行宽 100）统一风格。
+
+```bash
+cd frontend
+npm run lint          # ESLint
+npm run format        # Prettier 格式化
+npm run format:check  # 仅检查（CI 会执行）
+npm run build
+```
 
 ### 文档
 
@@ -73,6 +90,8 @@ git push origin feat/share-pin
 提交 PR 之前至少完成：
 
 - [ ] `cd backend && pytest -q` 全部通过
+- [ ] `cd backend && ruff check . && ruff format --check .` 通过
+- [ ] `cd frontend && npm run lint && npm run format:check` 通过
 - [ ] `cd frontend && npm run build` 构建通过
 - [ ] 新增 / 修改的接口在 `/api/docs` 里手动调通
 - [ ] 涉及界面改动时，检查浅色 / 深色 / 移动端三种状态

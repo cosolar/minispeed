@@ -60,7 +60,9 @@ def encrypt_file(src: Path, dst: Path, key: bytes, file_nonce: bytes) -> int:
                 block = handle.read(CHUNK_SIZE)
                 if not block:
                     break
-                sealed = aes.encrypt(file_nonce + struct.pack(">Q", index), block, _aad(file_nonce, index))
+                sealed = aes.encrypt(
+                    file_nonce + struct.pack(">Q", index), block, _aad(file_nonce, index)
+                )
                 out.write(struct.pack(">I", len(sealed)))
                 out.write(sealed)
                 written += 4 + len(sealed)
