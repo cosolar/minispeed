@@ -32,8 +32,15 @@
       @submit.prevent="submit"
     >
       <el-form-item label="邮箱">
-        <el-input v-model="form.email" size="large" placeholder="you@example.com" autocomplete="email">
-          <template #prefix><el-icon><Message /></el-icon></template>
+        <el-input
+          v-model="form.email"
+          size="large"
+          placeholder="you@example.com"
+          autocomplete="email"
+        >
+          <template #prefix
+            ><el-icon><Message /></el-icon
+          ></template>
         </el-input>
       </el-form-item>
 
@@ -46,7 +53,12 @@
             placeholder="6 位验证码"
             autocomplete="one-time-code"
           />
-          <button class="code-btn" type="button" :disabled="!allowRegistration || !emailReady || sending || countdown > 0" @click="sendCode">
+          <button
+            class="code-btn"
+            type="button"
+            :disabled="!allowRegistration || !emailReady || sending || countdown > 0"
+            @click="sendCode"
+          >
             {{ countdown > 0 ? `${countdown}s` : sending ? '发送中…' : '获取验证码' }}
           </button>
         </div>
@@ -80,7 +92,12 @@
         />
       </el-form-item>
 
-      <button class="btn-grad auth-submit" type="button" :disabled="loading || !allowRegistration || !emailReady" @click="submit">
+      <button
+        class="btn-grad auth-submit"
+        type="button"
+        :disabled="loading || !allowRegistration || !emailReady"
+        @click="submit"
+      >
         {{ loading ? '创建中…' : '创建账号' }}
         <el-icon v-if="!loading"><Right /></el-icon>
       </button>

@@ -24,8 +24,7 @@ defineProps({
   padding: 58px 0 44px;
   background:
     radial-gradient(900px 320px at 18% -10%, rgba(67, 176, 172, 0.22), transparent 65%),
-    radial-gradient(700px 300px at 88% 0%, rgba(116, 201, 197, 0.16), transparent 70%),
-    var(--bg);
+    radial-gradient(700px 300px at 88% 0%, rgba(116, 201, 197, 0.16), transparent 70%), var(--bg);
   border-bottom: 1px solid var(--line);
 }
 

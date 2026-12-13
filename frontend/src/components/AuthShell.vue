@@ -5,7 +5,9 @@
       <aside class="auth-aside">
         <span class="kicker"><i></i>{{ eyebrow }}</span>
         <h1>把文件交出去，<br />把隐私留下来。</h1>
-        <p>一个为小团队和个人准备的私密传输柜。登录后，你发出的每一份文件都会留在自己的历史里，随时回来查看、复制或销毁。</p>
+        <p>
+          一个为小团队和个人准备的私密传输柜。登录后，你发出的每一份文件都会留在自己的历史里，随时回来查看、复制或销毁。
+        </p>
         <ul>
           <li v-for="item in points" :key="item"><span></span>{{ item }}</li>
         </ul>
@@ -39,7 +41,11 @@ defineProps({
   subtitle: { type: String, default: '登录后可查看上传历史，匿名使用则不会留存个人记录。' }
 })
 
-const points = ['文件加密落盘，提取码只存哈希', '登录后的传输记录集中可查', '到期或阅后即焚，自动清理']
+const points = [
+  '文件加密落盘，提取码只存哈希',
+  '登录后的传输记录集中可查',
+  '到期或阅后即焚，自动清理'
+]
 </script>
 
 <style scoped>
@@ -72,7 +78,12 @@ const points = ['文件加密落盘，提取码只存哈希', '登录后的传�
   z-index: -1;
   background:
     radial-gradient(800px 520px at 14% 22%, rgba(255, 255, 255, 0.74), transparent 68%),
-    linear-gradient(110deg, rgb(var(--hero-veil-rgb) / 0.82), rgb(var(--hero-veil-rgb) / 0.36) 52%, rgb(var(--brand-rgb) / 0.18));
+    linear-gradient(
+      110deg,
+      rgb(var(--hero-veil-rgb) / 0.82),
+      rgb(var(--hero-veil-rgb) / 0.36) 52%,
+      rgb(var(--brand-rgb) / 0.18)
+    );
 }
 
 html.dark .auth-page::before {
@@ -255,8 +266,12 @@ html.dark .auth-aside {
 }
 
 @keyframes breathe {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(-24px, 18px, 0) scale(1.08); }
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-24px, 18px, 0) scale(1.08);
+  }
 }
 
 @media (max-width: 900px) {

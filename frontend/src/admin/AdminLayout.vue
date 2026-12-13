@@ -49,14 +49,7 @@
           <router-link to="/" class="visit" target="_blank">
             <el-icon><Monitor /></el-icon> 访问前台
           </router-link>
-          <button
-            class="icon-btn"
-            type="button"
-            :title="isDark ? '切换浅色' : '切换深色'"
-            @click="app.toggleTheme()"
-          >
-            <el-icon><Sunny v-if="isDark" /><Moon v-else /></el-icon>
-          </button>
+          <ThemeToggle />
           <el-dropdown
             trigger="click"
             placement="bottom-end"
@@ -71,7 +64,9 @@
                 <el-dropdown-item v-for="item in colorThemes" :key="item.key" :command="item.key">
                   <span class="theme-dot" :style="{ background: item.dot }"></span>
                   <span class="theme-name">{{ item.label }}</span>
-                  <el-icon v-if="app.colorTheme === item.key" class="theme-check"><Check /></el-icon>
+                  <el-icon v-if="app.colorTheme === item.key" class="theme-check"
+                    ><Check
+                  /></el-icon>
                 </el-dropdown-item>
               </el-dropdown-menu>
             </template>
@@ -119,7 +114,9 @@
           :style="{ '--ic': item.color }"
           @click="drawer = false"
         >
-          <span class="ic"><el-icon :size="15"><component :is="item.icon" /></el-icon></span>
+          <span class="ic"
+            ><el-icon :size="15"><component :is="item.icon" /></el-icon
+          ></span>
           {{ item.label }}
         </router-link>
       </nav>
@@ -165,14 +162,13 @@ import {
   Monitor,
   PieChart,
   Setting,
-  Sunny,
-  Moon,
   SwitchButton,
   TrendCharts,
   User,
   Warning
 } from '@element-plus/icons-vue'
 import SiteLogo from '@/components/SiteLogo.vue'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 import { adminMe } from '@/api'
 import { useAppStore } from '@/stores/app'
 import { useUserStore } from '@/stores/user'
@@ -184,7 +180,6 @@ const user = useUserStore()
 
 const collapsed = ref(false)
 const drawer = ref(false)
-const isDark = computed(() => app.theme === 'dark')
 const initial = computed(() => (user.displayName || 'A').slice(0, 1).toUpperCase())
 const mustChangePassword = ref(false)
 
@@ -288,11 +283,11 @@ onMounted(async () => {
     const me = await adminMe()
     mustChangePassword.value = Boolean(me.must_change_password)
     if (mustChangePassword.value) {
-      ElMessageBox.confirm(
-        '当前使用的是初始密码，建议立即修改，以免后台被他人登录。',
-        '安全提示',
-        { confirmButtonText: '去修改', cancelButtonText: '稍后', type: 'warning' }
-      )
+      ElMessageBox.confirm('当前使用的是初始密码，建议立即修改，以免后台被他人登录。', '安全提示', {
+        confirmButtonText: '去修改',
+        cancelButtonText: '稍后',
+        type: 'warning'
+      })
         .then(() => {
           passwordDialog.value = true
         })
@@ -327,7 +322,9 @@ html.dark .admin {
   padding: 14px 12px 12px;
   z-index: 30;
   overflow: hidden;
-  transition: width 0.22s ease, padding 0.22s ease;
+  transition:
+    width 0.22s ease,
+    padding 0.22s ease;
 }
 
 /* 顶部环境光，让侧栏有层次但不干扰内容 */
@@ -408,7 +405,10 @@ html.dark .admin {
   color: var(--ink-700);
   font-size: 13.5px;
   white-space: nowrap;
-  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .menu-item .ic,
@@ -421,7 +421,11 @@ html.dark .admin {
   border-radius: 9px;
   color: var(--ic);
   background: color-mix(in srgb, var(--ic) 12%, transparent);
-  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
 }
 
 .menu-item:hover {
@@ -702,7 +706,9 @@ html.dark .topbar {
   border-radius: 11px;
   font-size: 13.5px;
   color: var(--ink-700);
-  transition: background 0.18s ease, color 0.18s ease;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
 }
 
 .drawer-item:hover {

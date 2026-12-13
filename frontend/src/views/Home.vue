@@ -6,14 +6,26 @@
       <div class="hero-veil"></div>
       <div class="container hero-inner">
         <div class="copy fade-up">
-          <span class="eyebrow"><el-icon><Lightning /></el-icon>开源免费 · 极速传输</span>
-          <h1>极简<span class="text-gradient">快传</span></h1>
+          <span class="eyebrow"
+            ><el-icon><Lightning /></el-icon>开源免费 · 极速传输</span
+          >
+          <h1 :class="{ 'is-long': heroName.length > 6 }">
+            {{ heroHead }}<span class="text-gradient">{{ heroTail }}</span>
+          </h1>
           <p class="subtitle">简单 · 快速 · 安全的文件 / 文本传输工具</p>
           <ul class="badges">
-            <li><el-icon><Lightning /></el-icon>极速传输</li>
-            <li><el-icon><Lock /></el-icon>文件加密</li>
-            <li><el-icon><Delete /></el-icon>自动销毁</li>
-            <li><el-icon><User /></el-icon>无需注册</li>
+            <li>
+              <el-icon><Lightning /></el-icon>极速传输
+            </li>
+            <li>
+              <el-icon><Lock /></el-icon>文件加密
+            </li>
+            <li>
+              <el-icon><Delete /></el-icon>自动销毁
+            </li>
+            <li>
+              <el-icon><User /></el-icon>无需注册
+            </li>
           </ul>
           <div class="hero-actions">
             <a class="hero-primary" href="#transfer">
@@ -78,11 +90,19 @@
             @keyup.enter="pickFile"
           >
             <div class="file-icons">
-              <span class="file-chip image"><el-icon><Picture /></el-icon></span>
-              <span class="file-chip doc"><el-icon><Document /></el-icon></span>
+              <span class="file-chip image"
+                ><el-icon><Picture /></el-icon
+              ></span>
+              <span class="file-chip doc"
+                ><el-icon><Document /></el-icon
+              ></span>
               <span class="file-chip pdf">PDF</span>
-              <span class="file-chip video"><el-icon><VideoCamera /></el-icon></span>
-              <span class="file-chip more"><el-icon><MoreFilled /></el-icon></span>
+              <span class="file-chip video"
+                ><el-icon><VideoCamera /></el-icon
+              ></span>
+              <span class="file-chip more"
+                ><el-icon><MoreFilled /></el-icon
+              ></span>
             </div>
             <span class="showcase-note">一键分享，轻松传递</span>
             <span class="showcase-line"></span>
@@ -113,8 +133,15 @@
                 @keyup.enter="submitPickup"
               />
             </div>
-            <button class="btn-grad pickup-btn" type="button" :disabled="pickupLoading" @click="submitPickup">
-              <span v-if="!pickupLoading">立即提取 <el-icon><Right /></el-icon></span>
+            <button
+              class="btn-grad pickup-btn"
+              type="button"
+              :disabled="pickupLoading"
+              @click="submitPickup"
+            >
+              <span v-if="!pickupLoading"
+                >立即提取 <el-icon><Right /></el-icon
+              ></span>
               <span v-else>提取中…</span>
             </button>
           </div>
@@ -146,7 +173,9 @@
       <!-- 特性条 -->
       <div class="strip">
         <div v-for="item in strip" :key="item.title" v-tilt="{ max: 4 }" class="strip-item">
-          <span class="strip-icon"><el-icon :size="22"><component :is="item.icon" /></el-icon></span>
+          <span class="strip-icon"
+            ><el-icon :size="22"><component :is="item.icon" /></el-icon
+          ></span>
           <div>
             <strong>{{ item.title }}</strong>
             <span>{{ item.desc }}</span>
@@ -163,8 +192,15 @@
         <p>在「输入提取码取件」的简单外壳下，是一套认真处理安全与容量的存储模型。</p>
       </div>
       <div class="band-grid">
-        <article v-for="item in capabilities" :key="item.title" v-tilt="{ max: 6 }" class="cap surface">
-          <div class="cap-icon" :class="item.tone"><el-icon :size="22"><component :is="item.icon" /></el-icon></div>
+        <article
+          v-for="item in capabilities"
+          :key="item.title"
+          v-tilt="{ max: 6 }"
+          class="cap surface"
+        >
+          <div class="cap-icon" :class="item.tone">
+            <el-icon :size="22"><component :is="item.icon" /></el-icon>
+          </div>
           <h3>{{ item.title }}</h3>
           <p>{{ item.desc }}</p>
           <span class="cap-meta">{{ item.meta }}</span>
@@ -178,7 +214,9 @@
         <span class="band-tag">三步完成</span>
         <h2>像取快递一样取文件</h2>
         <p>不需要账号，不需要加好友。对方只需要一个 6 位提取码，或者直接打开你分享的链接。</p>
-        <router-link to="/help" class="ghost-link">查看完整使用帮助 <el-icon><Right /></el-icon></router-link>
+        <router-link to="/help" class="ghost-link"
+          >查看完整使用帮助 <el-icon><Right /></el-icon
+        ></router-link>
       </div>
       <ol class="flow-steps">
         <li v-for="(step, index) in flow" :key="step.title">
@@ -194,7 +232,9 @@
     <!-- CTA -->
     <section class="container cta">
       <div class="cta-inner">
-        <div class="plane"><el-icon :size="46"><Promotion /></el-icon></div>
+        <div class="plane">
+          <el-icon :size="46"><Promotion /></el-icon>
+        </div>
         <div>
           <h2>把文件交给对方，只需要一个提取码</h2>
           <p>免登录、加密存储，到期自动销毁；大文件也能断点续传。</p>
@@ -229,7 +269,8 @@
         <div class="file-meta">
           <strong>{{ bundleTitle }}</strong>
           <span>
-            {{ pendingFiles.length > 1 ? `${pendingFiles.length} 个文件 · ` : '' }}{{ formatBytes(totalPendingSize) }}
+            {{ pendingFiles.length > 1 ? `${pendingFiles.length} 个文件 · ` : ''
+            }}{{ formatBytes(totalPendingSize) }}
             <template v-if="bundleMode"> · 将打包为 ZIP 保留目录结构</template>
           </span>
         </div>
@@ -241,12 +282,16 @@
         <span v-for="item in pendingFiles.slice(0, 6)" :key="item.path" class="file-chip-name">
           {{ item.path.split('/').pop() }}
         </span>
-        <span v-if="pendingFiles.length > 6" class="file-chip-more">+{{ pendingFiles.length - 6 }}</span>
+        <span v-if="pendingFiles.length > 6" class="file-chip-more"
+          >+{{ pendingFiles.length - 6 }}</span
+        >
       </div>
 
       <el-form label-position="top" class="settings-form">
         <section class="form-section">
-          <div class="form-section__head"><span>基础设置</span><em>决定分享何时失效、能取几次</em></div>
+          <div class="form-section__head">
+            <span>基础设置</span><em>决定分享何时失效、能取几次</em>
+          </div>
           <el-form-item label="有效期">
             <el-radio-group
               v-model="options.expire_hours"
@@ -261,11 +306,20 @@
           <div class="two-cols">
             <el-form-item label="取件次数">
               <el-select v-model="options.max_downloads" size="default" style="width: 100%">
-                <el-option v-for="item in downloadOptions" :key="item.value" :label="item.label" :value="item.value" />
+                <el-option
+                  v-for="item in downloadOptions"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.value"
+                />
               </el-select>
             </el-form-item>
             <el-form-item label="备注">
-              <el-input v-model="options.note" maxlength="60" placeholder="仅自己可见，如：交付设计稿" />
+              <el-input
+                v-model="options.note"
+                maxlength="60"
+                placeholder="仅自己可见，如：交付设计稿"
+              />
             </el-form-item>
           </div>
         </section>
@@ -280,12 +334,16 @@
               :class="{ 'is-active': options.access_level === item.value }"
             >
               <input v-model="options.access_level" type="radio" :value="item.value" />
-              <span class="access-card__icon"><el-icon><component :is="item.icon" /></el-icon></span>
+              <span class="access-card__icon"
+                ><el-icon><component :is="item.icon" /></el-icon
+              ></span>
               <span class="access-card__body">
                 <strong>{{ item.title }}</strong>
                 <small>{{ item.desc }}</small>
               </span>
-              <span class="access-card__check"><el-icon><Check /></el-icon></span>
+              <span class="access-card__check"
+                ><el-icon><Check /></el-icon
+              ></span>
             </label>
           </div>
           <p class="access-hint">{{ uploadAccessHint }}</p>
@@ -302,17 +360,32 @@
 
         <section v-if="settings.upload_need_password" class="form-section">
           <div class="form-section__head"><span>上传口令</span><em>本站限制了匿名上传</em></div>
-          <el-input v-model="options.password" type="password" show-password placeholder="请输入本站上传口令" />
+          <el-input
+            v-model="options.password"
+            type="password"
+            show-password
+            placeholder="请输入本站上传口令"
+          />
         </section>
       </el-form>
 
       <div v-if="uploading || resume || packaging" class="progress-box">
         <div class="progress-head">
-          <span>{{ packaging ? '正在打包文件（保留目录结构）…' : uploading ? '正在加密上传…' : '上次上传未完成' }}</span>
+          <span>{{
+            packaging
+              ? '正在打包文件（保留目录结构）…'
+              : uploading
+                ? '正在加密上传…'
+                : '上次上传未完成'
+          }}</span>
           <strong>{{ packaging ? packageProgress : progress }}%</strong>
         </div>
-        <div class="progress-track"><i :style="{ width: (packaging ? packageProgress : progress) + '%' }"></i></div>
-        <p v-if="resume && !uploading" class="progress-tip">已保留 {{ resume.uploaded.size }} / {{ resume.total }} 个分片，可继续上传。</p>
+        <div class="progress-track">
+          <i :style="{ width: (packaging ? packageProgress : progress) + '%' }"></i>
+        </div>
+        <p v-if="resume && !uploading" class="progress-tip">
+          已保留 {{ resume.uploaded.size }} / {{ resume.total }} 个分片，可继续上传。
+        </p>
       </div>
 
       <template #footer>
@@ -326,10 +399,18 @@
     </el-dialog>
 
     <!-- 文本分享 -->
-    <el-dialog v-model="textDialog" title="文本分享" width="520px" align-center :close-on-click-modal="false">
+    <el-dialog
+      v-model="textDialog"
+      title="文本分享"
+      width="520px"
+      align-center
+      :close-on-click-modal="false"
+    >
       <el-form label-position="top">
         <section class="form-section">
-          <div class="form-section__head"><span>文本内容</span><em>支持 Markdown、配置、SQL 等纯文本</em></div>
+          <div class="form-section__head">
+            <span>文本内容</span><em>支持 Markdown、配置、SQL 等纯文本</em>
+          </div>
           <el-input
             v-model="textForm.content"
             type="textarea"
@@ -362,29 +443,46 @@
                 :class="{ 'is-active': textForm.access_level === item.value }"
               >
                 <input v-model="textForm.access_level" type="radio" :value="item.value" />
-                <span class="access-card__icon"><el-icon><component :is="item.icon" /></el-icon></span>
+                <span class="access-card__icon"
+                  ><el-icon><component :is="item.icon" /></el-icon
+                ></span>
                 <span class="access-card__body">
                   <strong>{{ item.title }}</strong>
                   <small>{{ item.desc }}</small>
                 </span>
-                <span class="access-card__check"><el-icon><Check /></el-icon></span>
+                <span class="access-card__check"
+                  ><el-icon><Check /></el-icon
+                ></span>
               </label>
             </div>
           </el-form-item>
           <p class="access-hint">{{ textAccessHint }}</p>
           <div v-if="textForm.access_level === 'password'" class="access-extra">
-            <el-input v-model="textForm.access_password" type="password" show-password maxlength="64" placeholder="设置访问密码，取件时需额外输入" />
+            <el-input
+              v-model="textForm.access_password"
+              type="password"
+              show-password
+              maxlength="64"
+              placeholder="设置访问密码，取件时需额外输入"
+            />
           </div>
         </section>
 
         <section v-if="settings.upload_need_password" class="form-section">
           <div class="form-section__head"><span>上传口令</span><em>本站限制了匿名上传</em></div>
-          <el-input v-model="textForm.password" type="password" show-password placeholder="请输入本站上传口令" />
+          <el-input
+            v-model="textForm.password"
+            type="password"
+            show-password
+            placeholder="请输入本站上传口令"
+          />
         </section>
       </el-form>
       <template #footer>
         <el-button @click="textDialog = false">取消</el-button>
-        <el-button type="primary" :loading="textSubmitting" @click="submitText">生成提取码</el-button>
+        <el-button type="primary" :loading="textSubmitting" @click="submitText"
+          >生成提取码</el-button
+        >
       </template>
     </el-dialog>
 
@@ -392,19 +490,26 @@
     <el-dialog v-model="pickupDialog" width="500px" align-center class="pickup-dialog">
       <div v-if="pickupData" class="pickup-result">
         <div class="result-head">
-          <FileTypeIcon :kind="pickupData.share.kind === 'text' ? 'doc' : fileKind(pickupData.share.filename)" :size="50" />
+          <FileTypeIcon
+            :kind="pickupData.share.kind === 'text' ? 'doc' : fileKind(pickupData.share.filename)"
+            :size="50"
+          />
           <div>
             <h3>{{ pickupData.share.kind === 'text' ? '文本分享' : pickupData.share.filename }}</h3>
             <p>
               {{ formatBytes(pickupData.share.size) }}
               <span>·</span>
               {{ pickupData.share.expire_at ? remaining(pickupData.share.expire_at) : '永久有效' }}
-              <span v-if="pickupData.share.remaining !== null">· 剩余 {{ pickupData.share.remaining }} 次</span>
+              <span v-if="pickupData.share.remaining !== null"
+                >· 剩余 {{ pickupData.share.remaining }} 次</span
+              >
             </p>
           </div>
         </div>
 
-        <pre v-if="pickupData.share.kind === 'text'" class="text-content">{{ pickupData.text }}</pre>
+        <pre v-if="pickupData.share.kind === 'text'" class="text-content">{{
+          pickupData.text
+        }}</pre>
 
         <div v-if="previewKind === 'image'" class="preview-box">
           <img :src="previewUrl" :alt="pickupData.share.filename" />
@@ -456,6 +561,9 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+
+// 首屏标题用的站酷快乐体（OFL），按 unicode-range 分片，只在首页加载
+import '../styles/zcool-kuaile.css'
 import {
   Bell,
   CircleCheck,
@@ -480,7 +588,14 @@ import {
   User,
   VideoCamera
 } from '@element-plus/icons-vue'
-import { pickup as pickupApi, uploadChunk, uploadComplete, uploadInit, uploadText, downloadUrl } from '@/api'
+import {
+  pickup as pickupApi,
+  uploadChunk,
+  uploadComplete,
+  uploadInit,
+  uploadText,
+  downloadUrl
+} from '@/api'
 import { useAppStore } from '@/stores/app'
 import { useUserStore } from '@/stores/user'
 import { fileKind, formatBytes, remaining } from '@/utils/format'
@@ -497,6 +612,13 @@ const route = useRoute()
 const router = useRouter()
 
 const settings = computed(() => app.settings)
+/** 首屏标题：跟随后台站点名，末两字保留渐变强调 */
+const heroName = computed(() => app.siteName || '极简快传')
+const heroHead = computed(() => (heroName.value.length > 2 ? heroName.value.slice(0, -2) : ''))
+const heroTail = computed(() =>
+  heroName.value.length > 2 ? heroName.value.slice(-2) : heroName.value
+)
+
 const maxSizeText = computed(() => {
   const mb = Number(app.maxFileMb || 0)
   if (mb >= 1024) {
@@ -596,11 +718,7 @@ const expireOptions = computed(() => {
   if (settings.value.allow_permanent && !unique.includes(0)) unique.push(0)
   return unique.map((value) => ({
     value,
-    label: value === 0
-      ? '永久'
-      : value % 24 === 0
-        ? `${value / 24} 天`
-        : `${value} 小时`
+    label: value === 0 ? '永久' : value % 24 === 0 ? `${value / 24} 天` : `${value} 小时`
   }))
 })
 
@@ -693,16 +811,19 @@ function walkEntry(entry, prefix, out) {
     if (entry.isDirectory) {
       const reader = entry.createReader()
       const readBatch = () => {
-        reader.readEntries(async (batch) => {
-          if (!batch.length) {
-            resolve()
-            return
-          }
-          await Promise.all(
-            batch.map((child) => walkEntry(child, `${prefix}${entry.name}/`, out))
-          )
-          readBatch()
-        }, () => resolve())
+        reader.readEntries(
+          async (batch) => {
+            if (!batch.length) {
+              resolve()
+              return
+            }
+            await Promise.all(
+              batch.map((child) => walkEntry(child, `${prefix}${entry.name}/`, out))
+            )
+            readBatch()
+          },
+          () => resolve()
+        )
       }
       readBatch()
       return
@@ -750,9 +871,7 @@ function acceptFiles(entries) {
   }
   if (!valid.length) return
   if (folderFileLimit.value > 0 && valid.length > folderFileLimit.value) {
-    ElMessage.error(
-      `一次最多上传 ${folderFileLimit.value} 个文件，本次选择了 ${valid.length} 个`
-    )
+    ElMessage.error(`一次最多上传 ${folderFileLimit.value} 个文件，本次选择了 ${valid.length} 个`)
     return
   }
   const total = valid.reduce((sum, item) => sum + item.file.size, 0)
@@ -774,9 +893,12 @@ function acceptFiles(entries) {
 function nearestExpire(hours) {
   if (!hours) return settings.value.allow_permanent ? 0 : expireOptions.value[0]?.value || 24
   const candidates = expireOptions.value.filter((item) => item.value > 0)
-  return candidates.reduce((best, item) =>
-    Math.abs(item.value - hours) < Math.abs(best.value - hours) ? item : best
-  , candidates[0])?.value || 24
+  return (
+    candidates.reduce(
+      (best, item) => (Math.abs(item.value - hours) < Math.abs(best.value - hours) ? item : best),
+      candidates[0]
+    )?.value || 24
+  )
 }
 
 async function hashFile(file) {
@@ -900,7 +1022,13 @@ async function startUpload() {
   } catch (error) {
     if (selectedFile.value) {
       if (!resume.value) {
-        resume.value = { uploadId: null, chunkSize: 4 * 1024 * 1024, total: 0, uploaded: new Set(), file }
+        resume.value = {
+          uploadId: null,
+          chunkSize: 4 * 1024 * 1024,
+          total: 0,
+          uploaded: new Set(),
+          file
+        }
       }
     }
     ElMessage.error(error.message || '上传失败')
@@ -986,7 +1114,10 @@ const previewUrl = computed(() =>
 )
 
 function onCodeInput() {
-  code.value = code.value.toUpperCase().replace(/[^0-9A-HJ-NP-Z]/g, '').slice(0, 6)
+  code.value = code.value
+    .toUpperCase()
+    .replace(/[^0-9A-HJ-NP-Z]/g, '')
+    .slice(0, 6)
   codeError.value = false
 }
 
@@ -1085,14 +1216,38 @@ onMounted(async () => {
   -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 96%);
   mask-image: linear-gradient(180deg, #000 58%, transparent 96%);
   background:
-    linear-gradient(90deg, rgb(var(--hero-veil-rgb) / 0.92) 0%, rgb(var(--hero-veil-rgb) / 0.8) 36%, rgb(var(--hero-veil-rgb) / 0.16) 64%, rgb(var(--hero-veil-rgb) / 0) 82%),
-    linear-gradient(180deg, rgb(var(--hero-veil-rgb) / 0.16) 0%, rgb(var(--hero-veil-rgb) / 0) 26%, rgb(var(--hero-veil-rgb) / 0) 62%, var(--bg) 100%);
+    linear-gradient(
+      90deg,
+      rgb(var(--hero-veil-rgb) / 0.92) 0%,
+      rgb(var(--hero-veil-rgb) / 0.8) 36%,
+      rgb(var(--hero-veil-rgb) / 0.16) 64%,
+      rgb(var(--hero-veil-rgb) / 0) 82%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(var(--hero-veil-rgb) / 0.16) 0%,
+      rgb(var(--hero-veil-rgb) / 0) 26%,
+      rgb(var(--hero-veil-rgb) / 0) 62%,
+      var(--bg) 100%
+    );
 }
 
 html.dark .hero-veil {
   background:
-    linear-gradient(90deg, rgb(var(--hero-veil-rgb) / 0.94) 0%, rgb(var(--hero-veil-rgb) / 0.78) 38%, rgb(var(--hero-veil-rgb) / 0.14) 66%, rgb(var(--hero-veil-rgb) / 0) 84%),
-    linear-gradient(180deg, rgb(var(--hero-veil-rgb) / 0.2) 0%, rgb(var(--hero-veil-rgb) / 0) 26%, rgb(var(--hero-veil-rgb) / 0) 62%, var(--bg) 100%);
+    linear-gradient(
+      90deg,
+      rgb(var(--hero-veil-rgb) / 0.94) 0%,
+      rgb(var(--hero-veil-rgb) / 0.78) 38%,
+      rgb(var(--hero-veil-rgb) / 0.14) 66%,
+      rgb(var(--hero-veil-rgb) / 0) 84%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(var(--hero-veil-rgb) / 0.2) 0%,
+      rgb(var(--hero-veil-rgb) / 0) 26%,
+      rgb(var(--hero-veil-rgb) / 0) 62%,
+      var(--bg) 100%
+    );
 }
 
 .hero-inner {
@@ -1105,13 +1260,17 @@ html.dark .hero-veil {
   position: relative;
   display: block;
   width: fit-content;
-  margin-top: 22px;
-  font-family: "MiniSpeed Hand", "Ma Shan Zheng", "STKaiti", "KaiTi", cursive;
+  margin-top: 20px;
+  font-family: 'ZCOOL KuaiLe', 'Moon Stars Kai', 'STKaiti', 'KaiTi', cursive;
   font-size: clamp(56px, 7vw, 94px);
   font-weight: 400;
   letter-spacing: 0.5px;
   line-height: 1.1;
   color: var(--ink-900);
+}
+
+.copy h1.is-long {
+  font-size: clamp(34px, 5vw, 62px);
 }
 
 .copy h1::after {
@@ -1121,25 +1280,30 @@ html.dark .hero-veil {
   bottom: -11px;
   width: 94%;
   height: 13px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 72 3, 188 2, 297 8' fill='none' stroke='%231a8683' stroke-width='3.2' stroke-linecap='round' opacity='.46'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  /* 用蒙版保留手绘弧线，颜色取主题品牌色，换肤时同步变化 */
+  background: rgb(var(--brand-rgb) / 0.46);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 72 3, 188 2, 297 8' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 72 3, 188 2, 297 8' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
   pointer-events: none;
 }
 
 .subtitle {
-  margin-top: 16px;
+  margin-top: 18px;
   font-size: clamp(16px, 1.6vw, 21px);
   color: var(--ink-700);
-  letter-spacing: 0.5px;
+  letter-spacing: 0.9px;
 }
 
 .badges {
   display: flex;
-  gap: 24px;
+  gap: 10px;
   list-style: none;
   padding: 0;
   margin: 28px 0 0;
   flex-wrap: wrap;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--ink-700);
 }
@@ -1148,6 +1312,33 @@ html.dark .hero-veil {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  padding: 7px 14px 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgb(var(--brand-rgb) / 0.14);
+  box-shadow: 0 8px 18px -16px rgb(var(--brand-deep-rgb) / 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.badges li:hover {
+  transform: translateY(-1px);
+  border-color: rgb(var(--brand-rgb) / 0.32);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+html.dark .badges li {
+  background: rgba(16, 36, 34, 0.55);
+  border-color: rgba(116, 201, 197, 0.18);
+}
+
+html.dark .badges li:hover {
+  background: rgba(22, 48, 46, 0.72);
+  border-color: rgba(116, 201, 197, 0.36);
 }
 
 .badges .el-icon {
@@ -1160,11 +1351,24 @@ html.dark .hero-veil {
   font-size: 14px;
 }
 
+.copy .eyebrow {
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 12px 24px -20px rgb(var(--brand-deep-rgb) / 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  letter-spacing: 0.3px;
+}
+
+html.dark .copy .eyebrow {
+  background: rgba(18, 48, 46, 0.72);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
 .hero-actions {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-top: 30px;
+  margin-top: 32px;
   flex-wrap: wrap;
 }
 
@@ -1178,22 +1382,43 @@ html.dark .hero-veil {
   gap: 8px;
   font-size: 14.5px;
   font-weight: 600;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
 }
 
 .hero-primary {
   color: #fff;
   background: var(--grad-brand);
-  box-shadow: 0 18px 34px -18px rgb(var(--brand-deep-rgb) / 0.62), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+  box-shadow:
+    0 18px 34px -18px rgb(var(--brand-deep-rgb) / 0.62),
+    0 1px 0 rgba(255, 255, 255, 0.35) inset;
 }
 
 .hero-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 24px 40px -18px rgb(var(--brand-deep-rgb) / 0.7), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+  box-shadow:
+    0 24px 40px -18px rgb(var(--brand-deep-rgb) / 0.7),
+    0 1px 0 rgba(255, 255, 255, 0.35) inset;
+}
+
+/* 深色主题下品牌色阶会变浅，白字对比不足，这里单独用深青渐变 */
+html.dark .hero-primary {
+  background: linear-gradient(120deg, #1f8f8a 0%, #15716e 55%, #105b59 100%);
 }
 
 .hero-primary .arrow {
   opacity: 0.8;
+  transition: transform 0.22s ease;
+}
+
+.hero-primary:hover .arrow {
+  transform: translateX(3px);
+}
+
+.hero-secondary .el-icon {
+  color: var(--brand-600);
 }
 
 .hero-secondary {
@@ -1233,7 +1458,7 @@ html.dark .upload-secondary:hover {
 }
 
 .card-wrap::before {
-  content: "";
+  content: '';
   position: absolute;
   z-index: -1;
   inset: 8% -2% -12%;
@@ -1266,7 +1491,9 @@ html.dark .card-wrap::before {
   overflow: hidden;
   transform-style: preserve-3d;
   will-change: transform;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
 }
 
 .transfer-card::before {
@@ -1275,8 +1502,14 @@ html.dark .card-wrap::before {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background:
-    linear-gradient(118deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.05) 26%, transparent 45%, rgba(255, 255, 255, 0.14) 72%, transparent 100%);
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.05) 26%,
+    transparent 45%,
+    rgba(255, 255, 255, 0.14) 72%,
+    transparent 100%
+  );
   opacity: 0.8;
 }
 
@@ -1322,7 +1555,9 @@ html.dark .transfer-card {
 }
 
 .transfer-card.dragging {
-  box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.22), var(--shadow-card);
+  box-shadow:
+    0 0 0 3px rgb(var(--brand-rgb) / 0.22),
+    var(--shadow-card);
 }
 
 .pane {
@@ -1345,12 +1580,20 @@ html.dark .transfer-card {
 
 .upload-icon {
   color: var(--brand-600);
-  background: radial-gradient(circle at 30% 25%, rgb(var(--brand-rgb) / 0.42), rgb(var(--brand-rgb) / 0.1));
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgb(var(--brand-rgb) / 0.42),
+    rgb(var(--brand-rgb) / 0.1)
+  );
 }
 
 .pickup-icon {
   color: #3b82f6;
-  background: radial-gradient(circle at 30% 25%, rgba(147, 197, 253, 0.55), rgba(59, 130, 246, 0.1));
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(147, 197, 253, 0.55),
+    rgba(59, 130, 246, 0.1)
+  );
 }
 
 .pane-body {
@@ -1452,7 +1695,9 @@ html.dark .transfer-card {
   gap: 10px;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .file-showcase::before {
@@ -1507,10 +1752,21 @@ html.dark .file-showcase::before {
   box-shadow: 0 8px 16px -10px rgba(13, 48, 45, 0.55);
 }
 
-.file-chip.image { background: linear-gradient(145deg, #65a4ff, #3478e5); }
-.file-chip.doc { background: linear-gradient(145deg, #64b2ff, #2f7de0); }
-.file-chip.pdf { background: linear-gradient(145deg, #ffb35c, #ee8a2c); font-size: 10px; font-weight: 800; letter-spacing: 0.2px; }
-.file-chip.video { background: linear-gradient(145deg, #39d4b2, #0f9f86); }
+.file-chip.image {
+  background: linear-gradient(145deg, #65a4ff, #3478e5);
+}
+.file-chip.doc {
+  background: linear-gradient(145deg, #64b2ff, #2f7de0);
+}
+.file-chip.pdf {
+  background: linear-gradient(145deg, #ffb35c, #ee8a2c);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.file-chip.video {
+  background: linear-gradient(145deg, #39d4b2, #0f9f86);
+}
 .file-chip.more {
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgb(var(--brand-rgb) / 0.14);
@@ -1522,7 +1778,7 @@ html.dark .file-showcase::before {
   position: relative;
   z-index: 1;
   margin-top: 4px;
-  font-family: "Segoe Script", "STKaiti", "KaiTi", cursive;
+  font-family: 'Segoe Script', 'STKaiti', 'KaiTi', cursive;
   font-size: 15px;
   color: var(--brand-700);
   transform: rotate(-3deg);
@@ -1561,7 +1817,9 @@ html.dark .file-showcase::before {
   border: 1px solid var(--line-strong);
   background: var(--card);
   color: var(--ink-300);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .code-field:focus-within {
@@ -1659,7 +1917,9 @@ html.dark .drop-mask {
   padding: 10px 24px;
   position: relative;
   border-radius: 14px;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease,
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease,
     box-shadow 0.2s ease;
   will-change: transform;
 }
@@ -1746,7 +2006,9 @@ html.dark .drop-mask {
   padding: 26px 26px 24px;
   transform-style: preserve-3d;
   will-change: transform;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
 }
 
 .cap:hover {
@@ -2310,8 +2572,12 @@ html.dark .drop-mask {
 }
 
 @keyframes heroDrift {
-  from { transform: scale(1.02) translate3d(0, 0, 0); }
-  to { transform: scale(1.06) translate3d(-10px, -6px, 0); }
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(-10px, -6px, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -13,11 +13,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
+from app.api.deps import current_admin
 from app.core.config import settings as app_config
 from app.core.database import get_db
 from app.core.ratelimit import client_ip, login_limiter
 from app.core.runtime import START_TIME
-from app.api.deps import current_admin
 from app.core.security import (
     config_warnings,
     create_user_token,
@@ -45,16 +45,15 @@ from app.schemas import (
     UserQuotaRequest,
     UserStatusRequest,
 )
-from app.services import audit, cleanup, share as share_service, storage
+from app.services import audit, cleanup, storage
+from app.services import share as share_service
 from app.services.mailer import MailError, send_test_email
 from app.services.scheduler import next_run_at, reschedule
 from app.services.settings import admin_view, get_settings, settings_store
 from app.services.uploads import cleanup_stale_sessions
 
 auth_router = APIRouter(prefix="/api/v1/admin/auth", tags=["admin"])
-router = APIRouter(
-    prefix="/api/v1/admin", tags=["admin"], dependencies=[Depends(current_admin)]
-)
+router = APIRouter(prefix="/api/v1/admin", tags=["admin"], dependencies=[Depends(current_admin)])
 
 
 # --------------------------------------------------------------------------
@@ -94,8 +93,13 @@ def login(payload: AdminLoginRequest, request: Request, db: Session = Depends(ge
         or not verify_password(payload.password, admin.password_hash)
     ):
         audit.log_action(
-            db, "login_fail", target=account, detail="管理员登录失败", ip=ip,
-            user_agent=request.headers.get("user-agent", ""), success=False,
+            db,
+            "login_fail",
+            target=account,
+            detail="管理员登录失败",
+            ip=ip,
+            user_agent=request.headers.get("user-agent", ""),
+            success=False,
         )
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "用户名或密码错误")
     if admin.status != "active":
@@ -107,9 +111,7 @@ def login(payload: AdminLoginRequest, request: Request, db: Session = Depends(ge
     login_limiter.reset(f"login:{ip}")
     audit.log_action(db, "login", target=admin.username or admin.email, detail="管理员登录", ip=ip)
     return {
-        "access_token": create_user_token(
-            str(admin.id), {"email": admin.email, "admin": True}
-        ),
+        "access_token": create_user_token(str(admin.id), {"email": admin.email, "admin": True}),
         "token_type": "bearer",
         "expires_in": app_config.access_token_expire_minutes * 60,
         "admin": _admin_payload(admin),
@@ -126,7 +128,11 @@ def me(admin: PortalUser = Depends(current_admin)):
 # --------------------------------------------------------------------------
 def _sum_range(db: Session, start, end, field: str) -> int:
     column = getattr(DailyStat, field)
-    value = db.scalar(select(func.coalesce(func.sum(column), 0)).where(DailyStat.day >= start, DailyStat.day <= end))
+    value = db.scalar(
+        select(func.coalesce(func.sum(column), 0)).where(
+            DailyStat.day >= start, DailyStat.day <= end
+        )
+    )
     return int(value or 0)
 
 
@@ -152,39 +158,54 @@ def dashboard(db: Session = Depends(get_db)):
     prev_bytes = _sum_range(db, prev7[-1], prev7[0], "upload_bytes")
 
     since = now - timedelta(days=7)
-    active_users = db.scalar(
-        select(func.count(func.distinct(Share.uploader_ip))).where(
-            Share.created_at >= since, Share.uploader_ip.is_not(None)
+    active_users = (
+        db.scalar(
+            select(func.count(func.distinct(Share.uploader_ip))).where(
+                Share.created_at >= since, Share.uploader_ip.is_not(None)
+            )
         )
-    ) or 0
+        or 0
+    )
 
-    total_ops = db.scalar(
-        select(func.count(AuditLog.id)).where(
-            AuditLog.created_at >= now - timedelta(days=7),
-            AuditLog.action.in_(["upload", "download", "pickup", "login"]),
+    total_ops = (
+        db.scalar(
+            select(func.count(AuditLog.id)).where(
+                AuditLog.created_at >= now - timedelta(days=7),
+                AuditLog.action.in_(["upload", "download", "pickup", "login"]),
+            )
         )
-    ) or 0
-    failed_ops = db.scalar(
-        select(func.count(AuditLog.id)).where(
-            AuditLog.created_at >= now - timedelta(days=7),
-            AuditLog.action.in_(["upload", "download", "pickup", "login"]),
-            AuditLog.success.is_(False),
+        or 0
+    )
+    failed_ops = (
+        db.scalar(
+            select(func.count(AuditLog.id)).where(
+                AuditLog.created_at >= now - timedelta(days=7),
+                AuditLog.action.in_(["upload", "download", "pickup", "login"]),
+                AuditLog.success.is_(False),
+            )
         )
-    ) or 0
+        or 0
+    )
     availability = round(100 - (failed_ops / total_ops * 100), 2) if total_ops else 100.0
 
-    online = db.scalar(
-        select(func.count(func.distinct(AuditLog.ip))).where(
-            AuditLog.created_at >= now - timedelta(minutes=15), AuditLog.ip.is_not(None)
+    online = (
+        db.scalar(
+            select(func.count(func.distinct(AuditLog.ip))).where(
+                AuditLog.created_at >= now - timedelta(minutes=15), AuditLog.ip.is_not(None)
+            )
         )
-    ) or 0
+        or 0
+    )
 
-    active_shares = db.scalar(
-        select(func.count(Share.id)).where(
-            Share.status == "active",
-            or_(Share.expire_at.is_(None), Share.expire_at > now),
+    active_shares = (
+        db.scalar(
+            select(func.count(Share.id)).where(
+                Share.status == "active",
+                or_(Share.expire_at.is_(None), Share.expire_at > now),
+            )
         )
-    ) or 0
+        or 0
+    )
 
     recent = db.scalars(select(Share).order_by(Share.created_at.desc()).limit(6)).all()
     usage = storage.storage_usage(db)
@@ -203,13 +224,16 @@ def dashboard(db: Session = Depends(get_db)):
             "bytes": _growth(cur_bytes, prev_bytes),
             "users": _growth(
                 int(active_users),
-                int(db.scalar(
-                    select(func.count(func.distinct(Share.uploader_ip))).where(
-                        Share.created_at >= now - timedelta(days=14),
-                        Share.created_at < since,
-                        Share.uploader_ip.is_not(None),
+                int(
+                    db.scalar(
+                        select(func.count(func.distinct(Share.uploader_ip))).where(
+                            Share.created_at >= now - timedelta(days=14),
+                            Share.created_at < since,
+                            Share.uploader_ip.is_not(None),
+                        )
                     )
-                ) or 0),
+                    or 0
+                ),
             ),
         },
         "today": {
@@ -281,9 +305,7 @@ def list_shares(
         kw = keyword.strip()
         clauses = [Share.filename.ilike(f"%{kw}%"), Share.note.ilike(f"%{kw}%")]
         clauses.append(
-            Share.user_id.in_(
-                select(PortalUser.id).where(PortalUser.email.ilike(f"%{kw}%"))
-            )
+            Share.user_id.in_(select(PortalUser.id).where(PortalUser.email.ilike(f"%{kw}%")))
         )
         if len(kw) == 6:
             from app.core.security import pickup_code_index
@@ -360,21 +382,24 @@ def delete_share(share_id: int, request: Request, db: Session = Depends(get_db))
     code = share_service.code_of(share)
     freed = share_service.delete_share(db, share)
     db.commit()
-    audit.log_action(
-        db, "delete", target=code, detail="管理员删除分享", ip=client_ip(request)
-    )
+    audit.log_action(db, "delete", target=code, detail="管理员删除分享", ip=client_ip(request))
     return {"deleted": True, "freed_bytes": freed}
 
 
 @router.post("/shares/{share_id}/extend")
-def extend_share(share_id: int, payload: ExtendRequest, request: Request, db: Session = Depends(get_db)):
+def extend_share(
+    share_id: int, payload: ExtendRequest, request: Request, db: Session = Depends(get_db)
+):
     share = db.get(Share, share_id)
     if share is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "记录不存在")
     share_service.extend_share(db, share, payload.hours)
     db.commit()
     audit.log_action(
-        db, "settings", target=share_service.code_of(share), detail=f"有效期延长 {payload.hours} 小时",
+        db,
+        "settings",
+        target=share_service.code_of(share),
+        detail=f"有效期延长 {payload.hours} 小时",
         ip=client_ip(request),
     )
     return _row(share)
@@ -403,8 +428,11 @@ def batch_shares(
             affected += 1
     db.commit()
     audit.log_action(
-        db, "delete", target=f"{len(rows)} 条",
-        detail=f"管理员批量操作：{payload.action}", ip=client_ip(request),
+        db,
+        "delete",
+        target=f"{len(rows)} 条",
+        detail=f"管理员批量操作：{payload.action}",
+        ip=client_ip(request),
     )
     return {"affected": affected}
 
@@ -419,7 +447,10 @@ def reset_downloads(share_id: int, request: Request, db: Session = Depends(get_d
         share.status = "active"
     db.commit()
     audit.log_action(
-        db, "settings", target=share_service.code_of(share), detail="管理员重置取件计数",
+        db,
+        "settings",
+        target=share_service.code_of(share),
+        detail="管理员重置取件计数",
         ip=client_ip(request),
     )
     return _row(share)
@@ -446,17 +477,13 @@ def list_files(
         stmt = stmt.where(
             or_(
                 Blob.sha256.like(f"{kw}%"),
-                Blob.id.in_(
-                    select(Share.blob_id).where(Share.filename.ilike(f"%{kw}%"))
-                ),
+                Blob.id.in_(select(Share.blob_id).where(Share.filename.ilike(f"%{kw}%"))),
             )
         )
     rows, total = _paginate_rows(db, stmt, page, size)
     items = []
     for blob, share_count in rows:
-        sample = db.scalar(
-            select(Share.filename).where(Share.blob_id == blob.id).limit(1)
-        )
+        sample = db.scalar(select(Share.filename).where(Share.blob_id == blob.id).limit(1))
         items.append(
             {
                 "id": blob.id,
@@ -472,7 +499,9 @@ def list_files(
 
 
 @router.delete("/files/{blob_id}")
-def delete_file(blob_id: int, payload: BlobDeleteRequest, request: Request, db: Session = Depends(get_db)):
+def delete_file(
+    blob_id: int, payload: BlobDeleteRequest, request: Request, db: Session = Depends(get_db)
+):
     blob = db.get(Blob, blob_id)
     if blob is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "文件不存在")
@@ -489,8 +518,12 @@ def delete_file(blob_id: int, payload: BlobDeleteRequest, request: Request, db: 
     db.delete(blob)
     db.commit()
     audit.log_action(
-        db, "delete", target=blob.sha256[:16],
-        detail=f"管理员删除密文（连带 {len(shares)} 条记录）", ip=client_ip(request), size=freed,
+        db,
+        "delete",
+        target=blob.sha256[:16],
+        detail=f"管理员删除密文（连带 {len(shares)} 条记录）",
+        ip=client_ip(request),
+        size=freed,
     )
     return {"deleted": True, "freed_bytes": freed, "removed_shares": len(shares)}
 
@@ -504,7 +537,9 @@ def read_settings(db: Session = Depends(get_db)):
 
 
 @router.put("/settings")
-def update_settings(payload: SettingsUpdateRequest, request: Request, db: Session = Depends(get_db)):
+def update_settings(
+    payload: SettingsUpdateRequest, request: Request, db: Session = Depends(get_db)
+):
     data = payload.model_dump(exclude_unset=True)
     current = get_settings(db)
     merged = {**current, **data}
@@ -515,7 +550,8 @@ def update_settings(payload: SettingsUpdateRequest, request: Request, db: Sessio
     updated = settings_store.update(db, dict(data))
     reschedule(int(updated.get("cleanup_interval_minutes", 30)))
     audit.log_action(
-        db, "settings",
+        db,
+        "settings",
         target="system",
         detail="更新系统设置: " + (", ".join(sorted(data.keys())) or "无变更"),
         ip=client_ip(request),
@@ -529,12 +565,19 @@ def test_smtp(payload: SmtpTestRequest, request: Request, db: Session = Depends(
         send_test_email(db, payload.to)
     except MailError as exc:
         audit.log_action(
-            db, "settings", target="smtp", detail=f"SMTP 测试失败: {exc}",
-            ip=client_ip(request), success=False,
+            db,
+            "settings",
+            target="smtp",
+            detail=f"SMTP 测试失败: {exc}",
+            ip=client_ip(request),
+            success=False,
         )
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
     audit.log_action(
-        db, "settings", target="smtp", detail=f"SMTP 测试邮件已发送至 {payload.to}",
+        db,
+        "settings",
+        target="smtp",
+        detail=f"SMTP 测试邮件已发送至 {payload.to}",
         ip=client_ip(request),
     )
     return {"sent": True}
@@ -552,9 +595,7 @@ def list_users(
     db: Session = Depends(get_db),
 ):
     base = select(PortalUser).where(PortalUser.is_admin.is_(False))
-    count_base = (
-        select(func.count()).select_from(PortalUser).where(PortalUser.is_admin.is_(False))
-    )
+    count_base = select(func.count()).select_from(PortalUser).where(PortalUser.is_admin.is_(False))
     if keyword:
         like = f"%{keyword.strip()}%"
         condition = or_(
@@ -612,7 +653,9 @@ def list_users(
                 "status": user.status,
                 "email_verified": bool(user.email_verified_at),
                 "created_at": user.created_at.isoformat() + "Z",
-                "last_login_at": user.last_login_at.isoformat() + "Z" if user.last_login_at else None,
+                "last_login_at": user.last_login_at.isoformat() + "Z"
+                if user.last_login_at
+                else None,
                 "last_login_ip": user.last_login_ip,
                 "share_count": counts.get(user.id, {}).get("shares", 0),
                 "bytes": counts.get(user.id, {}).get("bytes", 0),
@@ -641,8 +684,11 @@ def set_user_quota(
     user.storage_quota_mb = payload.quota_mb
     db.commit()
     audit.log_action(
-        db, "user_manage", target=user.email,
-        detail=f"设置存储配额 {payload.quota_mb} MB", ip=client_ip(request),
+        db,
+        "user_manage",
+        target=user.email,
+        detail=f"设置存储配额 {payload.quota_mb} MB",
+        ip=client_ip(request),
     )
     return {"updated": True, "quota_mb": user.storage_quota_mb}
 
@@ -660,7 +706,9 @@ def set_user_status(
     user.status = payload.status
     db.commit()
     audit.log_action(
-        db, "user_manage", target=user.email,
+        db,
+        "user_manage",
+        target=user.email,
         detail=f"{'启用' if payload.status == 'active' else '禁用'}前台用户",
         ip=client_ip(request),
     )
@@ -680,7 +728,10 @@ def reset_user_password(
     user.password_hash = hash_password(payload.new_password)
     db.commit()
     audit.log_action(
-        db, "user_manage", target=user.email, detail="管理员重置前台用户密码",
+        db,
+        "user_manage",
+        target=user.email,
+        detail="管理员重置前台用户密码",
         ip=client_ip(request),
     )
     return {"updated": True}
@@ -696,7 +747,10 @@ def delete_user(user_id: int, request: Request, db: Session = Depends(get_db)):
     db.delete(user)
     db.commit()
     audit.log_action(
-        db, "user_manage", target=email, detail="删除前台用户，历史分享转为匿名",
+        db,
+        "user_manage",
+        target=email,
+        detail="删除前台用户，历史分享转为匿名",
         ip=client_ip(request),
     )
     return {"deleted": True}
@@ -723,9 +777,7 @@ def stats_overview(days: int = Query(30, ge=7, le=90), db: Session = Depends(get
 
 @router.get("/stats/types")
 def stats_types(db: Session = Depends(get_db)):
-    rows = db.execute(
-        select(Share.filename, Share.size).where(Share.kind == "file")
-    ).all()
+    rows = db.execute(select(Share.filename, Share.size).where(Share.kind == "file")).all()
     buckets: dict[str, dict] = {}
     for filename, size in rows:
         ext = Path(filename or "").suffix.lower().lstrip(".")
@@ -803,9 +855,7 @@ def list_audit(
         )
     stmt = stmt.order_by(AuditLog.created_at.desc())
     rows, total = _paginate(db, stmt, page, size)
-    actions = db.scalars(
-        select(AuditLog.action).distinct().order_by(AuditLog.action)
-    ).all()
+    actions = db.scalars(select(AuditLog.action).distinct().order_by(AuditLog.action)).all()
     return {
         "items": [
             {
@@ -839,11 +889,14 @@ def storage_info(db: Session = Depends(get_db)):
     quota_bytes = quota_gb * 1024**3
     largest = db.scalars(select(Blob).order_by(Blob.size.desc()).limit(5)).all()
     orphans = db.scalar(select(func.count(Blob.id)).where(Blob.ref_count <= 0)) or 0
-    expired_pending = db.scalar(
-        select(func.count(Share.id)).where(
-            Share.status == "active", Share.expire_at.is_not(None), Share.expire_at <= utcnow()
+    expired_pending = (
+        db.scalar(
+            select(func.count(Share.id)).where(
+                Share.status == "active", Share.expire_at.is_not(None), Share.expire_at <= utcnow()
+            )
         )
-    ) or 0
+        or 0
+    )
     return {
         "usage": usage,
         "quota": {
@@ -855,7 +908,9 @@ def storage_info(db: Session = Depends(get_db)):
         "largest": [
             {
                 "id": blob.id,
-                "filename": db.scalar(select(Share.filename).where(Share.blob_id == blob.id).limit(1)),
+                "filename": db.scalar(
+                    select(Share.filename).where(Share.blob_id == blob.id).limit(1)
+                ),
                 "size": blob.size,
                 "stored_size": blob.stored_size,
             }
@@ -875,8 +930,11 @@ def storage_info(db: Session = Depends(get_db)):
 def run_cleanup_now(request: Request, db: Session = Depends(get_db)):
     result = cleanup.run_cleanup(db, trigger="manual")
     audit.log_action(
-        db, "cleanup", target="system",
-        detail=f"手动清理完成，释放 {result['freed_bytes']} 字节", ip=client_ip(request),
+        db,
+        "cleanup",
+        target="system",
+        detail=f"手动清理完成，释放 {result['freed_bytes']} 字节",
+        ip=client_ip(request),
     )
     return result
 
@@ -932,7 +990,9 @@ def system_info(db: Session = Depends(get_db)):
             "audit_logs": int(db.scalar(select(func.count(AuditLog.id))) or 0),
             "admins": int(
                 db.scalar(
-                    select(func.count()).select_from(PortalUser).where(PortalUser.is_admin.is_(True))
+                    select(func.count())
+                    .select_from(PortalUser)
+                    .where(PortalUser.is_admin.is_(True))
                 )
                 or 0
             ),

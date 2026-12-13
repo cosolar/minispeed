@@ -12,7 +12,9 @@
           <p>让文件传输更简单、更快捷、更安全</p>
         </div>
         <ul class="chips">
-          <li v-for="chip in chips" :key="chip"><el-icon><CircleCheck /></el-icon>{{ chip }}</li>
+          <li v-for="chip in chips" :key="chip">
+            <el-icon><CircleCheck /></el-icon>{{ chip }}
+          </li>
         </ul>
       </div>
       <div class="banner-art">
@@ -26,8 +28,14 @@
     <section class="stat-grid">
       <article v-for="card in statCards" :key="card.label" class="stat-card surface">
         <div class="stat-top">
-          <span class="stat-icon" :class="card.tone"><el-icon :size="21"><component :is="card.icon" /></el-icon></span>
-          <span v-if="card.growth !== undefined && card.growth !== null" class="growth" :class="{ down: card.growth < 0 }">
+          <span class="stat-icon" :class="card.tone"
+            ><el-icon :size="21"><component :is="card.icon" /></el-icon
+          ></span>
+          <span
+            v-if="card.growth !== undefined && card.growth !== null"
+            class="growth"
+            :class="{ down: card.growth < 0 }"
+          >
             <el-icon><Top v-if="card.growth >= 0" /><Bottom v-else /></el-icon>
             {{ Math.abs(card.growth) }}%
           </span>
@@ -65,20 +73,26 @@
       <div class="surface panel">
         <div class="panel-head">
           <div class="card-title"><span class="bar"></span>最近传输记录</div>
-          <router-link to="/console/shares" class="more">查看全部 <el-icon><ArrowRight /></el-icon></router-link>
+          <router-link to="/console/shares" class="more"
+            >查看全部 <el-icon><ArrowRight /></el-icon
+          ></router-link>
         </div>
         <div v-loading="loading" class="recent">
           <div v-for="row in data?.recent || []" :key="row.id" class="recent-row">
             <FileTypeIcon :kind="row.kind === 'text' ? 'doc' : fileKind(row.filename)" :size="34" />
             <div class="recent-main">
-              <strong :title="row.filename">{{ row.kind === 'text' ? '文本分享' : row.filename }}</strong>
+              <strong :title="row.filename">{{
+                row.kind === 'text' ? '文本分享' : row.filename
+              }}</strong>
               <span>{{ formatBytes(row.size) }} · {{ remaining(row.expire_at) }}</span>
             </div>
             <button class="code" type="button" title="复制提取码" @click="copy(row.code)">
               {{ row.code }}
             </button>
             <el-dropdown trigger="click" @command="(command) => onRowCommand(command, row)">
-              <button class="row-more" type="button"><el-icon><MoreFilled /></el-icon></button>
+              <button class="row-more" type="button">
+                <el-icon><MoreFilled /></el-icon>
+              </button>
               <template #dropdown>
                 <el-dropdown-menu>
                   <el-dropdown-item command="copy">复制提取码</el-dropdown-item>
@@ -104,32 +118,48 @@
         </div>
         <div class="status-grid">
           <div class="status-item">
-            <span class="s-icon mint"><el-icon><Cpu /></el-icon></span>
+            <span class="s-icon mint"
+              ><el-icon><Cpu /></el-icon
+            ></span>
             <strong>{{ serverStatus }}</strong>
             <span>服务器状态</span>
           </div>
           <div class="status-item">
-            <span class="s-icon blue"><el-icon><Timer /></el-icon></span>
+            <span class="s-icon blue"
+              ><el-icon><Timer /></el-icon
+            ></span>
             <strong>{{ uptimeText }}</strong>
             <span>运行时长</span>
           </div>
           <div class="status-item">
-            <span class="s-icon amber"><el-icon><Coin /></el-icon></span>
+            <span class="s-icon amber"
+              ><el-icon><Coin /></el-icon
+            ></span>
             <strong>{{ storagePercent }}%</strong>
             <span>存储使用</span>
           </div>
           <div class="status-item">
-            <span class="s-icon violet"><el-icon><User /></el-icon></span>
+            <span class="s-icon violet"
+              ><el-icon><User /></el-icon
+            ></span>
             <strong>{{ data?.totals.online_users || 0 }}</strong>
             <span>在线用户</span>
           </div>
         </div>
         <div class="storage-bar">
           <div class="storage-text">
-            <span>磁盘 {{ formatBytes(data?.system.storage.disk_used) }} / {{ formatBytes(data?.system.storage.disk_total) }}</span>
+            <span
+              >磁盘 {{ formatBytes(data?.system.storage.disk_used) }} /
+              {{ formatBytes(data?.system.storage.disk_total) }}</span
+            >
             <span>文件占用 {{ formatBytes(data?.system.storage.stored_bytes) }}</span>
           </div>
-          <el-progress :percentage="storagePercent" :stroke-width="8" :show-text="false" color="#1a8683" />
+          <el-progress
+            :percentage="storagePercent"
+            :stroke-width="8"
+            :show-text="false"
+            color="#1a8683"
+          />
         </div>
       </div>
 
@@ -139,30 +169,44 @@
         </div>
         <div class="quick-grid">
           <router-link to="/" target="_blank" class="quick">
-            <span class="q-icon mint"><el-icon><UploadFilled /></el-icon></span>
+            <span class="q-icon mint"
+              ><el-icon><UploadFilled /></el-icon
+            ></span>
             <strong>上传文件</strong>
             <span>开始分享</span>
           </router-link>
           <router-link to="/console/files" class="quick">
-            <span class="q-icon blue"><el-icon><FolderOpened /></el-icon></span>
+            <span class="q-icon blue"
+              ><el-icon><FolderOpened /></el-icon
+            ></span>
             <strong>文件管理</strong>
             <span>清理与预览</span>
           </router-link>
           <router-link to="/console/settings" class="quick">
-            <span class="q-icon violet"><el-icon><Setting /></el-icon></span>
+            <span class="q-icon violet"
+              ><el-icon><Setting /></el-icon
+            ></span>
             <strong>系统设置</strong>
             <span>配置参数</span>
           </router-link>
           <router-link to="/console/stats" class="quick">
-            <span class="q-icon amber"><el-icon><TrendCharts /></el-icon></span>
+            <span class="q-icon amber"
+              ><el-icon><TrendCharts /></el-icon
+            ></span>
             <strong>查看统计</strong>
             <span>了解使用情况</span>
           </router-link>
         </div>
         <div class="today">
-          <div><span>今日上传</span><strong>{{ data?.today.uploads || 0 }}</strong></div>
-          <div><span>今日下载</span><strong>{{ data?.today.downloads || 0 }}</strong></div>
-          <div><span>进行中分享</span><strong>{{ data?.totals.active_shares || 0 }}</strong></div>
+          <div>
+            <span>今日上传</span><strong>{{ data?.today.uploads || 0 }}</strong>
+          </div>
+          <div>
+            <span>今日下载</span><strong>{{ data?.today.downloads || 0 }}</strong>
+          </div>
+          <div>
+            <span>进行中分享</span><strong>{{ data?.totals.active_shares || 0 }}</strong>
+          </div>
         </div>
       </div>
     </section>
@@ -291,8 +335,12 @@ function renderChart() {
   const gridColor = dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,47,45,0.06)'
   const textColor = dark ? '#7f9c98' : '#86a29f'
   // canvas 无法解析 CSS 变量，先取出当前主题的品牌色
-  const brand = getComputedStyle(document.documentElement).getPropertyValue('--brand-500').trim() || '#1a8683'
-  const brandRgb = brand.replace('#', '').match(/.{2}/g)?.map((part) => parseInt(part, 16)) || [26, 134, 131]
+  const brand =
+    getComputedStyle(document.documentElement).getPropertyValue('--brand-500').trim() || '#1a8683'
+  const brandRgb = brand
+    .replace('#', '')
+    .match(/.{2}/g)
+    ?.map((part) => parseInt(part, 16)) || [26, 134, 131]
   chart.setOption(
     {
       grid: { left: 8, right: 18, top: 18, bottom: 6, containLabel: true },
@@ -381,10 +429,7 @@ onBeforeUnmount(() => {
   chart = null
 })
 
-watch(
-  [() => app.theme, () => app.colorTheme],
-  () => renderChart()
-)
+watch([() => app.theme, () => app.colorTheme], () => renderChart())
 </script>
 
 <style scoped>
@@ -403,7 +448,12 @@ watch(
   isolation: isolate;
   border: 1px solid var(--glass-border);
   background:
-    linear-gradient(118deg, rgb(var(--brand-rgb) / 0.18) 0%, rgb(var(--brand-rgb) / 0.06) 52%, rgb(var(--brand-rgb) / 0.02) 100%),
+    linear-gradient(
+      118deg,
+      rgb(var(--brand-rgb) / 0.18) 0%,
+      rgb(var(--brand-rgb) / 0.06) 52%,
+      rgb(var(--brand-rgb) / 0.02) 100%
+    ),
     var(--glass-bg);
   box-shadow:
     0 0 0 1px var(--glass-ring),
@@ -520,7 +570,9 @@ watch(
     0 6px 14px -12px rgb(var(--brand-deep-rgb) / 0.55);
   backdrop-filter: blur(10px) saturate(150%);
   -webkit-backdrop-filter: blur(10px) saturate(150%);
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
 }
 
 .chips li:hover {
@@ -551,8 +603,12 @@ watch(
   place-items: center;
   border-radius: 28px;
   color: var(--brand-600);
-  background:
-    linear-gradient(152deg, rgb(var(--glass-tint) / 0.78) 0%, rgb(var(--glass-tint) / 0.42) 52%, rgb(var(--brand-rgb) / 0.2) 100%);
+  background: linear-gradient(
+    152deg,
+    rgb(var(--glass-tint) / 0.78) 0%,
+    rgb(var(--glass-tint) / 0.42) 52%,
+    rgb(var(--brand-rgb) / 0.2) 100%
+  );
   border: 1px solid var(--glass-border);
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
@@ -562,7 +618,9 @@ watch(
   -webkit-backdrop-filter: blur(10px) saturate(160%);
   transform: rotateX(14deg) rotateY(-18deg) rotate(-5deg);
   transform-style: preserve-3d;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s ease;
 }
 
 /* 方块内部的品牌光晕 */
@@ -588,7 +646,13 @@ watch(
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(125deg, rgb(var(--glass-tint) / 0.62) 0%, transparent 42%, transparent 62%, rgb(var(--glass-tint) / 0.26) 100%);
+  background: linear-gradient(
+    125deg,
+    rgb(var(--glass-tint) / 0.62) 0%,
+    transparent 42%,
+    transparent 62%,
+    rgb(var(--glass-tint) / 0.26) 100%
+  );
   opacity: 0.8;
   pointer-events: none;
 }

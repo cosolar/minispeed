@@ -30,7 +30,6 @@ async function crc32OfBlob(blob, onProgress) {
   if (blob.stream) {
     const reader = blob.stream().getReader()
     for (;;) {
-      // eslint-disable-next-line no-await-in-loop
       const { done, value } = await reader.read()
       if (done) break
       crc = crc32Update(crc, value)
@@ -103,7 +102,6 @@ export async function buildZip(entries, onProgress) {
 
   for (const entry of entries) {
     const path = uniquePath(safePath(entry.path || entry.file.name), used)
-    // eslint-disable-next-line no-await-in-loop
     const crc = await crc32OfBlob(entry.file)
     prepared.push({ path, file: entry.file, crc })
     totalBytes += entry.file.size
@@ -134,7 +132,7 @@ export async function buildZip(entries, onProgress) {
       ...u32(item.file.size),
       ...u16(name.length),
       ...u16(0),
-      ...name,
+      ...name
     ])
     parts.push(local, item.file)
 
@@ -144,7 +142,7 @@ export async function buildZip(entries, onProgress) {
       size: item.file.size,
       time,
       day,
-      offset,
+      offset
     })
     offset += local.length + item.file.size
   }
@@ -170,7 +168,7 @@ export async function buildZip(entries, onProgress) {
       ...u16(0),
       ...u32(0),
       ...u32(item.offset),
-      ...item.name,
+      ...item.name
     ])
     centralParts.push(header)
     centralSize += header.length
@@ -184,7 +182,7 @@ export async function buildZip(entries, onProgress) {
     ...u16(central.length),
     ...u32(centralSize),
     ...u32(offset),
-    ...u16(0),
+    ...u16(0)
   ])
 
   const blob = new Blob([...parts, ...centralParts, end], { type: 'application/zip' })

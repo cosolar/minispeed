@@ -1,5 +1,9 @@
 <template>
-  <span class="file-icon" :style="{ width: size + 'px', height: size + 'px', borderRadius: radius + 'px' }" :class="kind">
+  <span
+    class="file-icon"
+    :style="{ width: size + 'px', height: size + 'px', borderRadius: radius + 'px' }"
+    :class="kind"
+  >
     <el-icon :size="iconSize"><component :is="icon" /></el-icon>
   </span>
 </template>

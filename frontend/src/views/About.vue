@@ -11,11 +11,13 @@
         <div class="story-copy">
           <h2>为什么做这个项目</h2>
           <p>
-            日常协作里最频繁的一步，往往是把一个文件从 A 交到 B：聊天工具压缩画质、邮箱限制大小、网盘要求对方注册登录。
+            日常协作里最频繁的一步，往往是把一个文件从 A 交到
+            B：聊天工具压缩画质、邮箱限制大小、网盘要求对方注册登录。
             我们希望保留最简单的心智模型——<strong>把文件放进柜子，给对方一个取件码</strong>——同时把加密、去重、审计这些工程细节做完整。
           </p>
           <p>
-            项目参考了 FileCodeBox 的产品思路，但在存储与安全模型上做了不同选择：内容寻址去重、分块加密落盘、提取码不可反查、
+            项目参考了 FileCodeBox
+            的产品思路，但在存储与安全模型上做了不同选择：内容寻址去重、分块加密落盘、提取码不可反查、
             短时效下载票据、自动清理与安全审计。前端与后台也重新设计了视觉语言。
           </p>
         </div>
@@ -33,18 +35,27 @@
           <div class="chips">
             <span v-for="tech in techs" :key="tech" class="chip">{{ tech }}</span>
           </div>
-          <p class="note">前后端分离，单容器或前后端双容器均可部署，默认 SQLite，可平滑切换 MySQL。</p>
+          <p class="note">
+            前后端分离，单容器或前后端双容器均可部署，默认 SQLite，可平滑切换 MySQL。
+          </p>
         </section>
 
         <section class="surface card">
           <h2 class="card-title"><span class="bar"></span>开源与许可</h2>
           <p class="note">
-            项目以 AGPL-3.0 许可证开源，可自由自托管与二次开发。若你对外提供服务，请保留原作者署名与开源地址。
+            项目以 AGPL-3.0
+            许可证开源，可自由自托管与二次开发。若你对外提供服务，请保留原作者署名与开源地址。
           </p>
           <div class="links">
-            <a href="https://github.com/cosolar/minispeed" target="_blank" rel="noopener">GitHub 仓库</a>
-            <a href="https://github.com/cosolar/minispeed/issues" target="_blank" rel="noopener">问题反馈</a>
-            <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>
+            <a href="https://github.com/cosolar/minispeed" target="_blank" rel="noopener"
+              >GitHub 仓库</a
+            >
+            <a href="https://github.com/cosolar/minispeed/issues" target="_blank" rel="noopener"
+              >问题反馈</a
+            >
+            <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener"
+              >AGPL-3.0</a
+            >
           </div>
         </section>
       </div>
@@ -63,7 +74,9 @@
 cd minispeed
 cp .env.example .env
 docker compose up -d</code></pre>
-        <p class="tip">默认访问 http://localhost:8080 ，首次启动请使用 .env 中的管理员账号登录后台。</p>
+        <p class="tip">
+          默认访问 http://localhost:8080 ，首次启动请使用 .env 中的管理员账号登录后台。
+        </p>
       </section>
     </div>
   </div>

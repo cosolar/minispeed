@@ -16,7 +16,7 @@
       </svg>
     </span>
     <span class="word" v-if="!iconOnly">
-      <strong>极简快传</strong>
+      <strong>{{ siteName }}</strong>
       <small v-if="subtitle">MiniSpeed</small>
     </span>
   </router-link>
@@ -24,14 +24,17 @@
 
 <script setup>
 import { computed } from 'vue'
+import { useAppStore } from '@/stores/app'
 
-const props = defineProps({
+defineProps({
   size: { type: Number, default: 38 },
   subtitle: { type: Boolean, default: false },
   compact: { type: Boolean, default: false },
   light: { type: Boolean, default: false },
   iconOnly: { type: Boolean, default: false }
 })
+const app = useAppStore()
+const siteName = computed(() => app.siteName)
 const gradId = computed(() => `plane-${Math.random().toString(36).slice(2, 9)}`)
 </script>
 
@@ -59,8 +62,9 @@ const gradId = computed(() => `plane-${Math.random().toString(36).slice(2, 9)}`)
 }
 
 .word strong {
-  font-family: "MiniSpeed Logo", "HarmonyOS Sans SC", "MiSans", "Alibaba PuHuiTi 3.0",
-    "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family:
+    'MiniSpeed Logo', 'HarmonyOS Sans SC', 'MiSans', 'Alibaba PuHuiTi 3.0', 'Source Han Sans SC',
+    'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-size: 23px;
   font-weight: 400;
   letter-spacing: 0.6px;

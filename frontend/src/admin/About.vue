@@ -40,49 +40,97 @@
 
     <div class="grid">
       <section class="panel-card block">
-        <div class="block-head"><div class="card-title"><span class="bar"></span>运行环境</div></div>
+        <div class="block-head">
+          <div class="card-title"><span class="bar"></span>运行环境</div>
+        </div>
         <div class="kv">
-          <div><span>应用版本</span><strong>v{{ info?.app.version }}</strong></div>
-          <div><span>Python</span><strong>{{ info?.app.python }}</strong></div>
-          <div><span>操作系统</span><strong>{{ info?.app.platform }}</strong></div>
-          <div><span>进程 PID</span><strong>{{ info?.app.pid }}</strong></div>
-          <div><span>启动时间</span><strong>{{ formatDate(info?.app.started_at) }}</strong></div>
-          <div><span>已运行</span><strong>{{ formatDuration(info?.app.uptime_seconds) }}</strong></div>
+          <div>
+            <span>应用版本</span><strong>v{{ info?.app.version }}</strong>
+          </div>
+          <div>
+            <span>Python</span><strong>{{ info?.app.python }}</strong>
+          </div>
+          <div>
+            <span>操作系统</span><strong>{{ info?.app.platform }}</strong>
+          </div>
+          <div>
+            <span>进程 PID</span><strong>{{ info?.app.pid }}</strong>
+          </div>
+          <div>
+            <span>启动时间</span><strong>{{ formatDate(info?.app.started_at) }}</strong>
+          </div>
+          <div>
+            <span>已运行</span><strong>{{ formatDuration(info?.app.uptime_seconds) }}</strong>
+          </div>
         </div>
       </section>
 
       <section class="panel-card block">
-        <div class="block-head"><div class="card-title"><span class="bar"></span>数据库</div></div>
+        <div class="block-head">
+          <div class="card-title"><span class="bar"></span>数据库</div>
+        </div>
         <div class="kv">
-          <div><span>数据库类型</span><strong>{{ info?.database.dialect }}</strong></div>
-          <div><span>连接地址</span><strong class="db-url" :title="info?.database.url">{{ info?.database.url }}</strong></div>
-          <div><span>传输记录</span><strong>{{ formatNumber(info?.database.shares) }}</strong></div>
-          <div><span>密文文件</span><strong>{{ formatNumber(info?.database.blobs) }}</strong></div>
-          <div><span>审计日志</span><strong>{{ formatNumber(info?.database.audit_logs) }}</strong></div>
-          <div><span>管理员</span><strong>{{ info?.database.admins }}</strong></div>
+          <div>
+            <span>数据库类型</span><strong>{{ info?.database.dialect }}</strong>
+          </div>
+          <div>
+            <span>连接地址</span
+            ><strong class="db-url" :title="info?.database.url">{{ info?.database.url }}</strong>
+          </div>
+          <div>
+            <span>传输记录</span><strong>{{ formatNumber(info?.database.shares) }}</strong>
+          </div>
+          <div>
+            <span>密文文件</span><strong>{{ formatNumber(info?.database.blobs) }}</strong>
+          </div>
+          <div>
+            <span>审计日志</span><strong>{{ formatNumber(info?.database.audit_logs) }}</strong>
+          </div>
+          <div>
+            <span>管理员</span><strong>{{ info?.database.admins }}</strong>
+          </div>
         </div>
       </section>
 
       <section class="panel-card block">
-        <div class="block-head"><div class="card-title"><span class="bar"></span>存储</div></div>
+        <div class="block-head">
+          <div class="card-title"><span class="bar"></span>存储</div>
+        </div>
         <div class="kv">
-          <div><span>磁盘占用</span><strong>{{ info?.storage.disk_percent }}%</strong></div>
-          <div><span>磁盘已用</span><strong>{{ formatBytes(info?.storage.disk_used) }}</strong></div>
-          <div><span>密文实际大小</span><strong>{{ formatBytes(info?.storage.stored_bytes) }}</strong></div>
-          <div><span>明文总大小</span><strong>{{ formatBytes(info?.storage.blob_bytes) }}</strong></div>
-          <div><span>自动清理</span><strong>{{ info?.cleanup.enabled ? '已启用' : '已停用' }}</strong></div>
-          <div><span>下次清理</span><strong>{{ info?.cleanup.next_run ? formatDate(info.cleanup.next_run) : '未调度' }}</strong></div>
+          <div>
+            <span>磁盘占用</span><strong>{{ info?.storage.disk_percent }}%</strong>
+          </div>
+          <div>
+            <span>磁盘已用</span><strong>{{ formatBytes(info?.storage.disk_used) }}</strong>
+          </div>
+          <div>
+            <span>密文实际大小</span><strong>{{ formatBytes(info?.storage.stored_bytes) }}</strong>
+          </div>
+          <div>
+            <span>明文总大小</span><strong>{{ formatBytes(info?.storage.blob_bytes) }}</strong>
+          </div>
+          <div>
+            <span>自动清理</span><strong>{{ info?.cleanup.enabled ? '已启用' : '已停用' }}</strong>
+          </div>
+          <div>
+            <span>下次清理</span
+            ><strong>{{
+              info?.cleanup.next_run ? formatDate(info.cleanup.next_run) : '未调度'
+            }}</strong>
+          </div>
         </div>
       </section>
 
       <section class="panel-card block">
-        <div class="block-head"><div class="card-title"><span class="bar"></span>技术栈</div></div>
+        <div class="block-head">
+          <div class="card-title"><span class="bar"></span>技术栈</div>
+        </div>
         <div class="tech">
           <span v-for="item in techs" :key="item">{{ item }}</span>
         </div>
         <p class="tech-note">
-          前端 Vue 3 + Element Plus，后端 FastAPI + SQLAlchemy，定时任务使用 APScheduler，
-          文件以 AES-256-GCM 分块加密后落盘，数据库仅保存被主密钥包裹的文件密钥。
+          前端 Vue 3 + Element Plus，后端 FastAPI + SQLAlchemy，定时任务使用 APScheduler， 文件以
+          AES-256-GCM 分块加密后落盘，数据库仅保存被主密钥包裹的文件密钥。
         </p>
       </section>
     </div>
@@ -98,7 +146,9 @@
       <div class="links">
         <a :href="info?.links.repository" target="_blank" rel="noopener">GitHub 仓库</a>
         <a :href="`${info?.links.repository}/issues`" target="_blank" rel="noopener">问题反馈</a>
-        <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0 许可证</a>
+        <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener"
+          >AGPL-3.0 许可证</a
+        >
       </div>
     </section>
   </div>
@@ -112,7 +162,18 @@ import { adminSystem } from '@/api'
 import { formatBytes, formatDate, formatDuration, formatNumber } from '@/utils/format'
 
 const info = ref(null)
-const techs = ['FastAPI', 'SQLAlchemy 2', 'SQLite / MySQL', 'APScheduler', 'Vue 3', 'Vite', 'Element Plus', 'ECharts', 'Docker', 'Nginx']
+const techs = [
+  'FastAPI',
+  'SQLAlchemy 2',
+  'SQLite / MySQL',
+  'APScheduler',
+  'Vue 3',
+  'Vite',
+  'Element Plus',
+  'ECharts',
+  'Docker',
+  'Nginx'
+]
 const command = `git clone https://github.com/cosolar/minispeed.git
 cd minispeed
 cp .env.example .env
@@ -149,8 +210,7 @@ onMounted(load)
   border-radius: 18px;
   border: 1px solid var(--line);
   background:
-    radial-gradient(500px 240px at 92% 0%, rgba(67, 176, 172, 0.18), transparent 70%),
-    var(--card);
+    radial-gradient(500px 240px at 92% 0%, rgba(67, 176, 172, 0.18), transparent 70%), var(--card);
 }
 
 .ver-line {

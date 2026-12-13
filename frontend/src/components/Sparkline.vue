@@ -1,5 +1,11 @@
 <template>
-  <svg :width="width" :height="height" viewBox="0 0 100 32" preserveAspectRatio="none" class="spark">
+  <svg
+    :width="width"
+    :height="height"
+    viewBox="0 0 100 32"
+    preserveAspectRatio="none"
+    class="spark"
+  >
     <defs>
       <linearGradient :id="id" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" :stop-color="color" stop-opacity="0.28" />
@@ -7,7 +13,15 @@
       </linearGradient>
     </defs>
     <path :d="area" :fill="`url(#${id})`" />
-    <polyline :points="points" fill="none" :stroke="color" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    <polyline
+      :points="points"
+      fill="none"
+      :stroke="color"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      vector-effect="non-scaling-stroke"
+    />
   </svg>
 </template>
 
@@ -35,7 +49,9 @@ const normalized = computed(() => {
   })
 })
 
-const points = computed(() => normalized.value.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' '))
+const points = computed(() =>
+  normalized.value.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ')
+)
 const area = computed(() => {
   const line = normalized.value.map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join(' L ')
   return `M 0 32 L ${line} L 100 32 Z`

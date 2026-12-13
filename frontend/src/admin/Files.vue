@@ -3,7 +3,9 @@
     <div class="page-head">
       <div>
         <h2>文件管理</h2>
-        <p>按内容寻址的加密文件实体。同一份内容被多次上传时只保留一份密文，引用数显示当前被多少条记录使用。</p>
+        <p>
+          按内容寻址的加密文件实体。同一份内容被多次上传时只保留一份密文，引用数显示当前被多少条记录使用。
+        </p>
       </div>
       <div class="head-actions">
         <el-button :icon="Refresh" @click="load">刷新</el-button>
@@ -65,7 +67,12 @@
 
           <el-table-column label="引用" width="90">
             <template #default="{ row }">
-              <el-tag size="small" :type="row.share_count ? 'success' : 'info'" effect="plain" round>
+              <el-tag
+                size="small"
+                :type="row.share_count ? 'success' : 'info'"
+                effect="plain"
+                round
+              >
                 {{ row.share_count }} 条
               </el-tag>
             </template>
@@ -73,7 +80,9 @@
 
           <el-table-column label="SHA-256" width="150">
             <template #default="{ row }">
-              <span class="code-chip" @click="copy(row.sha256)">{{ row.sha256.slice(0, 12) }}…</span>
+              <span class="code-chip" @click="copy(row.sha256)"
+                >{{ row.sha256.slice(0, 12) }}…</span
+              >
             </template>
           </el-table-column>
 

@@ -1,25 +1,18 @@
 /* 品牌字标字体：猫啃珠圆体子集（免费商用），仅包含「极简快传」四字 */
 @font-face {
-  font-family: "MiniSpeed Logo";
-  src: url("../assets/fonts/minispeed-logo.woff2?v=2") format("woff2");
+  font-family: 'MiniSpeed Logo';
+  src: url('../assets/fonts/minispeed-logo.woff2?v=2') format('woff2');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 
-/* 首屏手写标题：马善政毛笔体子集，仅包含「极简快传」四字 */
-@font-face {
-  font-family: "MiniSpeed Hand";
-  src: url("../assets/fonts/hero-hand.woff2?v=1") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
+/* 首屏手写标题使用自托管的站酷快乐体（OFL），分片与 @font-face 见 styles/zcool-kuaile.css */
 
 /* 导航字标：思源黑体（Noto Sans SC）子集，仅包含导航与抽屉常用字 */
 @font-face {
-  font-family: "MiniSpeed Nav";
-  src: url("../assets/fonts/nav-source-han-sans.woff2") format("woff2");
+  font-family: 'MiniSpeed Nav';
+  src: url('../assets/fonts/nav-source-han-sans.woff2') format('woff2');
   font-style: normal;
   font-weight: 400 500;
   font-display: swap;
@@ -81,7 +74,8 @@
   --radius-sm: 10px;
 
   --el-border-radius-base: 10px;
-  --el-font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --el-font-family:
+    'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
 }
 
 /*
@@ -145,7 +139,7 @@ html.dark {
 }
 
 /* 深海蓝 */
-html[data-theme="ocean"] {
+html[data-theme='ocean'] {
   --brand-50: #eef5ff;
   --brand-100: #dbe9ff;
   --brand-200: #b9d4ff;
@@ -188,7 +182,7 @@ html[data-theme="ocean"] {
   --el-color-primary-dark-2: #2659b1;
 }
 
-html.dark[data-theme="ocean"] {
+html.dark[data-theme='ocean'] {
   --brand-50: #0d2038;
   --brand-100: #122b4a;
   --brand-200: #1c4068;
@@ -236,7 +230,7 @@ html.dark[data-theme="ocean"] {
 }
 
 /* 暖霞橙 */
-html[data-theme="sunset"] {
+html[data-theme='sunset'] {
   --brand-50: #fff4ec;
   --brand-100: #ffe6d5;
   --brand-200: #ffc9a8;
@@ -279,7 +273,7 @@ html[data-theme="sunset"] {
   --el-color-primary-dark-2: #c4531f;
 }
 
-html.dark[data-theme="sunset"] {
+html.dark[data-theme='sunset'] {
   --brand-50: #2b1a13;
   --brand-100: #3a2319;
   --brand-200: #54301f;
@@ -327,7 +321,7 @@ html.dark[data-theme="sunset"] {
 }
 
 /* 夜幕紫 */
-html[data-theme="violet"] {
+html[data-theme='violet'] {
   --brand-50: #f4f1ff;
   --brand-100: #e9e3ff;
   --brand-200: #d3c7ff;
@@ -370,7 +364,7 @@ html[data-theme="violet"] {
   --el-color-primary-dark-2: #6643d1;
 }
 
-html.dark[data-theme="violet"] {
+html.dark[data-theme='violet'] {
   --brand-50: #1a1430;
   --brand-100: #241b40;
   --brand-200: #332552;
@@ -418,7 +412,7 @@ html.dark[data-theme="violet"] {
 }
 
 /* 樱雾粉 */
-html[data-theme="sakura"] {
+html[data-theme='sakura'] {
   --brand-50: #fff5f8;
   --brand-100: #ffe6ee;
   --brand-200: #ffcbdc;
@@ -461,7 +455,7 @@ html[data-theme="sakura"] {
   --el-color-primary-dark-2: #cd4575;
 }
 
-html.dark[data-theme="sakura"] {
+html.dark[data-theme='sakura'] {
   --brand-50: #2a1620;
   --brand-100: #371c2a;
   --brand-200: #4e2639;
@@ -538,7 +532,7 @@ body {
 
 /* 环境光斑：给玻璃卡片提供可被模糊的底色，不参与交互 */
 body::before {
-  content: "";
+  content: '';
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -585,7 +579,10 @@ img {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  box-shadow: 0 0 0 1px var(--glass-ring), var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  box-shadow:
+    0 0 0 1px var(--glass-ring),
+    var(--glass-shadow),
+    inset 0 1px 0 var(--glass-highlight);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
@@ -600,7 +597,10 @@ img {
   color: #fff;
   background: var(--grad-brand);
   box-shadow: 0 14px 26px -14px rgba(19, 107, 105, 0.75);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
 }
 
 .btn-grad:hover {
@@ -620,7 +620,12 @@ img {
 }
 
 .text-gradient {
-  background: linear-gradient(115deg, var(--brand-500) 0%, var(--brand-400) 45%, var(--brand-600) 100%);
+  background: linear-gradient(
+    115deg,
+    var(--brand-500) 0%,
+    var(--brand-400) 45%,
+    var(--brand-600) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -844,7 +849,7 @@ html .el-dialog__title {
 .el-dialog .el-dialog__headerbtn::after,
 .el-message-box .el-message-box__headerbtn::before,
 .el-message-box .el-message-box__headerbtn::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 50%;
   top: 50%;
@@ -945,7 +950,11 @@ html .seg-group .el-radio-button__inner {
   font-size: 12.5px;
   font-weight: 500;
   box-shadow: none;
-  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 html .seg-group .el-radio-button__inner:hover {
@@ -1042,7 +1051,11 @@ html .seg-group .el-radio-button.is-active .el-radio-button__inner {
   border-radius: 12px;
   background: var(--card);
   cursor: pointer;
-  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
 }
 
 .access-card:hover {
@@ -1068,7 +1081,10 @@ html .seg-group .el-radio-button.is-active .el-radio-button__inner {
   background: var(--bg-soft);
   color: var(--ink-500);
   font-size: 17px;
-  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .access-card__body {
@@ -1102,7 +1118,10 @@ html .seg-group .el-radio-button.is-active .el-radio-button__inner {
   border-radius: 50%;
   color: transparent;
   font-size: 11px;
-  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
 }
 
 .access-card.is-active {
@@ -1141,7 +1160,6 @@ html.dark .seg-group .el-radio-button.is-active .el-radio-button__inner {
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
     0 4px 12px rgba(0, 0, 0, 0.28);
 }
-
 
 html .el-message-box {
   position: relative;
@@ -1267,8 +1285,7 @@ html .el-message {
   padding: 12px 18px 12px 14px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.92);
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(247, 253, 252, 0.72));
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(247, 253, 252, 0.72));
   box-shadow:
     0 26px 64px -32px rgba(5, 47, 44, 0.5),
     0 1px 0 rgba(255, 255, 255, 1) inset,
@@ -1478,7 +1495,9 @@ html .el-select__wrapper {
   box-shadow:
     0 0 0 1px rgb(var(--brand-rgb) / 0.1) inset,
     0 1px 2px rgba(9, 66, 62, 0.03);
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 html .el-dialog .el-input__wrapper:hover,
@@ -1575,7 +1594,9 @@ html .el-message-box .el-textarea__inner {
   box-shadow:
     0 1px 2px rgba(9, 66, 62, 0.04) inset,
     0 0 0 1px rgb(var(--brand-rgb) / 0.04);
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 html .el-dialog .el-textarea__inner:focus,
@@ -1727,7 +1748,10 @@ html .el-form-item__label {
   border: 1px solid var(--glass-border);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 0 0 1px var(--glass-ring), var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  box-shadow:
+    0 0 0 1px var(--glass-ring),
+    var(--glass-shadow),
+    inset 0 1px 0 var(--glass-highlight);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
@@ -1741,7 +1765,10 @@ html .el-form-item__label {
 #app .hero-card {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  box-shadow: 0 0 0 1px var(--glass-ring), var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  box-shadow:
+    0 0 0 1px var(--glass-ring),
+    var(--glass-shadow),
+    inset 0 1px 0 var(--glass-highlight);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
@@ -1775,20 +1802,26 @@ html.dark #app .transfer-card {
 #app .stat-card,
 #app .metric,
 #app .sum-card {
-  transition: transform 0.24s ease, box-shadow 0.24s ease;
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease;
 }
 
 #app .stat-card:hover,
 #app .metric:hover,
 #app .sum-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 32px 68px -34px rgb(var(--brand-deep-rgb) / 0.48), inset 0 1px 0 var(--glass-highlight);
+  box-shadow:
+    0 32px 68px -34px rgb(var(--brand-deep-rgb) / 0.48),
+    inset 0 1px 0 var(--glass-highlight);
 }
 
 html.dark #app .stat-card:hover,
 html.dark #app .metric:hover,
 html.dark #app .sum-card:hover {
-  box-shadow: 0 32px 72px -34px rgba(0, 0, 0, 0.82), inset 0 1px 0 var(--glass-highlight);
+  box-shadow:
+    0 32px 72px -34px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 var(--glass-highlight);
 }
 
 .toolbar {
@@ -1869,4 +1902,3 @@ html.dark #app .sum-card:hover {
   color: var(--ink-400);
   font-size: 12.5px;
 }
-

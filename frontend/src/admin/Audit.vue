@@ -21,10 +21,22 @@
           @keyup.enter="search"
           @clear="search"
         />
-        <el-select v-model="filters.action" placeholder="全部行为" clearable style="width: 140px" @change="search">
+        <el-select
+          v-model="filters.action"
+          placeholder="全部行为"
+          clearable
+          style="width: 140px"
+          @change="search"
+        >
           <el-option v-for="item in actions" :key="item" :label="actionText(item)" :value="item" />
         </el-select>
-        <el-select v-model="filters.success" placeholder="全部结果" clearable style="width: 120px" @change="search">
+        <el-select
+          v-model="filters.success"
+          placeholder="全部结果"
+          clearable
+          style="width: 120px"
+          @change="search"
+        >
           <el-option label="成功" :value="true" />
           <el-option label="失败" :value="false" />
         </el-select>
@@ -44,10 +56,22 @@
           <el-table-column type="expand">
             <template #default="{ row }">
               <div class="expand">
-                <div><span>User-Agent</span><p>{{ row.user_agent || '-' }}</p></div>
-                <div><span>详情</span><p>{{ row.detail || '-' }}</p></div>
-                <div><span>对象</span><p>{{ row.target || '-' }}</p></div>
-                <div><span>记录 ID</span><p>#{{ row.id }}</p></div>
+                <div>
+                  <span>User-Agent</span>
+                  <p>{{ row.user_agent || '-' }}</p>
+                </div>
+                <div>
+                  <span>详情</span>
+                  <p>{{ row.detail || '-' }}</p>
+                </div>
+                <div>
+                  <span>对象</span>
+                  <p>{{ row.target || '-' }}</p>
+                </div>
+                <div>
+                  <span>记录 ID</span>
+                  <p>#{{ row.id }}</p>
+                </div>
               </div>
             </template>
           </el-table-column>
@@ -58,7 +82,9 @@
 
           <el-table-column label="行为" width="120">
             <template #default="{ row }">
-              <el-tag size="small" effect="light" :type="actionType(row.action)">{{ actionText(row.action) }}</el-tag>
+              <el-tag size="small" effect="light" :type="actionType(row.action)">{{
+                actionText(row.action)
+              }}</el-tag>
             </template>
           </el-table-column>
 

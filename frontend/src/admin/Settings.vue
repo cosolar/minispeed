@@ -25,10 +25,21 @@
             <el-input v-model="form.site_subtitle" maxlength="128" />
           </el-form-item>
           <el-form-item label="站点描述" class="span-2">
-            <el-input v-model="form.site_description" type="textarea" :rows="2" maxlength="500" show-word-limit />
+            <el-input
+              v-model="form.site_description"
+              type="textarea"
+              :rows="2"
+              maxlength="500"
+              show-word-limit
+            />
           </el-form-item>
           <el-form-item label="公告（留空则不显示）" class="span-2">
-            <el-input v-model="form.announcement" maxlength="500" show-word-limit placeholder="例如：本服务仅用于内部文件流转，请勿上传敏感数据。" />
+            <el-input
+              v-model="form.announcement"
+              maxlength="500"
+              show-word-limit
+              placeholder="例如：本服务仅用于内部文件流转，请勿上传敏感数据。"
+            />
           </el-form-item>
         </div>
       </section>
@@ -68,22 +79,56 @@
           </el-form-item>
           <el-form-item label="毛玻璃模糊程度" class="span-2">
             <div class="slider-row">
-              <el-slider v-model="form.glass_blur" :min="0" :max="60" :step="1" :show-tooltip="false" />
-              <el-input-number v-model="form.glass_blur" :min="0" :max="60" controls-position="right" />
+              <el-slider
+                v-model="form.glass_blur"
+                :min="0"
+                :max="60"
+                :step="1"
+                :show-tooltip="false"
+              />
+              <el-input-number
+                v-model="form.glass_blur"
+                :min="0"
+                :max="60"
+                controls-position="right"
+              />
               <span class="unit">px</span>
             </div>
           </el-form-item>
           <el-form-item label="玻璃背景不透明度" class="span-2">
             <div class="slider-row">
-              <el-slider v-model="form.glass_opacity" :min="10" :max="100" :step="1" :show-tooltip="false" />
-              <el-input-number v-model="form.glass_opacity" :min="10" :max="100" controls-position="right" />
+              <el-slider
+                v-model="form.glass_opacity"
+                :min="10"
+                :max="100"
+                :step="1"
+                :show-tooltip="false"
+              />
+              <el-input-number
+                v-model="form.glass_opacity"
+                :min="10"
+                :max="100"
+                controls-position="right"
+              />
               <span class="unit">%</span>
             </div>
           </el-form-item>
           <el-form-item label="背景饱和度" class="span-2">
             <div class="slider-row">
-              <el-slider v-model="form.glass_saturation" :min="80" :max="240" :step="5" :show-tooltip="false" />
-              <el-input-number v-model="form.glass_saturation" :min="80" :max="240" :step="5" controls-position="right" />
+              <el-slider
+                v-model="form.glass_saturation"
+                :min="80"
+                :max="240"
+                :step="5"
+                :show-tooltip="false"
+              />
+              <el-input-number
+                v-model="form.glass_saturation"
+                :min="80"
+                :max="240"
+                :step="5"
+                controls-position="right"
+              />
               <span class="unit">%</span>
             </div>
             <span class="field-tip">数值越高，玻璃后的色彩越鲜艳；模糊为 0 时接近纯色半透明。</span>
@@ -116,19 +161,27 @@
                   <strong>{{ item.label }}</strong>
                   <small>{{ item.desc }}</small>
                 </span>
-                <el-icon v-if="form.portal_theme === item.key" class="theme-selected"><Check /></el-icon>
+                <el-icon v-if="form.portal_theme === item.key" class="theme-selected"
+                  ><Check
+                /></el-icon>
               </button>
             </div>
           </div>
           <div class="theme-bg-grid span-2">
-            <el-form-item v-for="item in themeOptions" :key="item.key" :label="`${item.label}背景图`">
+            <el-form-item
+              v-for="item in themeOptions"
+              :key="item.key"
+              :label="`${item.label}背景图`"
+            >
               <el-input v-model="form['hero_bg_' + item.key]" placeholder="/themes/example.webp" />
               <div class="theme-bg-preview" :style="bgPreview(item.key)"></div>
             </el-form-item>
           </div>
           <el-form-item label="上传保存时间选项（小时，逗号分隔）" class="span-2">
             <el-input v-model="form.expire_presets" placeholder="1,24,72,168,720,0" />
-            <span class="field-tip">0 代表永久有效；超过最大有效期或站点未开放永久分享的选项，前台会自动隐藏。</span>
+            <span class="field-tip"
+              >0 代表永久有效；超过最大有效期或站点未开放永久分享的选项，前台会自动隐藏。</span
+            >
           </el-form-item>
         </div>
       </section>
@@ -146,7 +199,12 @@
             </div>
           </el-form-item>
           <el-form-item label="验证码有效期（分钟）">
-            <el-input-number v-model="form.email_code_ttl_minutes" :min="1" :max="60" controls-position="right" />
+            <el-input-number
+              v-model="form.email_code_ttl_minutes"
+              :min="1"
+              :max="60"
+              controls-position="right"
+            />
           </el-form-item>
 
           <el-form-item label="启用 SMTP 邮件">
@@ -166,10 +224,19 @@
             <el-input v-model="form.smtp_host" placeholder="smtp.example.com" />
           </el-form-item>
           <el-form-item label="端口">
-            <el-input-number v-model="form.smtp_port" :min="1" :max="65535" controls-position="right" />
+            <el-input-number
+              v-model="form.smtp_port"
+              :min="1"
+              :max="65535"
+              controls-position="right"
+            />
           </el-form-item>
           <el-form-item label="登录账号">
-            <el-input v-model="form.smtp_username" placeholder="通常为完整邮箱地址" autocomplete="off" />
+            <el-input
+              v-model="form.smtp_username"
+              placeholder="通常为完整邮箱地址"
+              autocomplete="off"
+            />
           </el-form-item>
           <el-form-item label="登录密码 / 授权码">
             <el-input
@@ -177,7 +244,9 @@
               type="password"
               show-password
               autocomplete="new-password"
-              :placeholder="form.smtp_password_set ? '已保存，留空保持不变' : '请输入 SMTP 密码或授权码'"
+              :placeholder="
+                form.smtp_password_set ? '已保存，留空保持不变' : '请输入 SMTP 密码或授权码'
+              "
             />
             <span class="field-tip">密码使用 AES 加密后保存，后台不会回显明文。</span>
           </el-form-item>
@@ -191,7 +260,9 @@
           <el-form-item label="发送测试邮件" class="span-2">
             <div class="smtp-test">
               <el-input v-model="testTo" placeholder="接收测试邮件的邮箱" />
-              <el-button type="primary" plain :loading="testing" @click="testSmtp">发送测试</el-button>
+              <el-button type="primary" plain :loading="testing" @click="testSmtp"
+                >发送测试</el-button
+              >
             </div>
             <span class="field-tip">测试使用已保存的配置，请先保存设置再发送。</span>
           </el-form-item>
@@ -211,14 +282,33 @@
             </div>
           </el-form-item>
           <el-form-item label="单文件上限（MB）">
-            <el-input-number v-model="form.max_file_size_mb" :min="1" :max="1048576" :step="1024" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.max_file_size_mb"
+              :min="1"
+              :max="1048576"
+              :step="1024"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
           <el-form-item label="文件夹内文件数量上限（0 为不限制）">
-            <el-input-number v-model="form.folder_max_files" :min="0" :max="2000" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.folder_max_files"
+              :min="0"
+              :max="2000"
+              controls-position="right"
+              style="width: 100%"
+            />
             <span class="field-tip">上传整个文件夹时，其中的文件总数不能超过该值。</span>
           </el-form-item>
           <el-form-item label="单 IP 每小时上传次数（0 为不限制）">
-            <el-input-number v-model="form.upload_rate_limit" :min="0" :max="10000" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.upload_rate_limit"
+              :min="0"
+              :max="10000"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
           <el-form-item label="上传口令">
             <div class="pwd-row">
@@ -231,7 +321,9 @@
                 :placeholder="wasPasswordEnabled ? '留空则保持原口令' : '设置一个访问口令'"
               />
             </div>
-            <span class="field-tip">启用后，前台上传需要输入口令；已设置的值为 scrypt 哈希存储。</span>
+            <span class="field-tip"
+              >启用后，前台上传需要输入口令；已设置的值为 scrypt 哈希存储。</span
+            >
           </el-form-item>
         </div>
       </section>
@@ -243,10 +335,22 @@
         </div>
         <div class="block-body grid-2">
           <el-form-item label="默认有效期（小时，0 为永久）">
-            <el-input-number v-model="form.default_expire_hours" :min="0" :max="8760" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.default_expire_hours"
+              :min="0"
+              :max="8760"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
           <el-form-item label="最大有效期（小时）">
-            <el-input-number v-model="form.max_expire_hours" :min="1" :max="8760" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.max_expire_hours"
+              :min="1"
+              :max="8760"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
           <el-form-item label="允许永久分享">
             <div class="switch-row">
@@ -255,10 +359,22 @@
             </div>
           </el-form-item>
           <el-form-item label="默认取件次数（0 为不限）">
-            <el-input-number v-model="form.default_max_downloads" :min="0" :max="1000" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.default_max_downloads"
+              :min="0"
+              :max="1000"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
           <el-form-item label="取件次数上限">
-            <el-input-number v-model="form.max_downloads_limit" :min="0" :max="1000" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.max_downloads_limit"
+              :min="0"
+              :max="1000"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
           <el-form-item label="开启文本分享">
             <div class="switch-row">
@@ -267,7 +383,14 @@
             </div>
           </el-form-item>
           <el-form-item label="文本最大字符数">
-            <el-input-number v-model="form.text_max_chars" :min="100" :max="2000000" :step="1000" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.text_max_chars"
+              :min="100"
+              :max="2000000"
+              :step="1000"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
         </div>
       </section>
@@ -279,10 +402,22 @@
         </div>
         <div class="block-body grid-2">
           <el-form-item label="允许的连续提取失败次数（0 为不锁定）">
-            <el-input-number v-model="form.pickup_max_attempts" :min="0" :max="1000" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.pickup_max_attempts"
+              :min="0"
+              :max="1000"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
           <el-form-item label="锁定时长（分钟）">
-            <el-input-number v-model="form.pickup_lock_minutes" :min="1" :max="1440" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.pickup_lock_minutes"
+              :min="1"
+              :max="1440"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
         </div>
       </section>
@@ -301,15 +436,28 @@
             <span class="field-tip">纯数字更容易在电话中口述，混合字符更难被穷举。</span>
           </el-form-item>
           <el-form-item label="回收站保留（天）">
-            <el-input-number v-model="form.recycle_retention_days" :min="1" :max="365" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.recycle_retention_days"
+              :min="1"
+              :max="365"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
           <el-form-item label="禁止上传的扩展名" class="span-2">
-            <el-input v-model="form.blocked_extensions" placeholder="exe,bat,cmd,com,scr,msi,ps1,vbs,jar,dll,apk,sh" />
-            <span class="field-tip">逗号分隔。除后缀检查外，服务端还会按文件魔数拦截改名的可执行文件。</span>
+            <el-input
+              v-model="form.blocked_extensions"
+              placeholder="exe,bat,cmd,com,scr,msi,ps1,vbs,jar,dll,apk,sh"
+            />
+            <span class="field-tip"
+              >逗号分隔。除后缀检查外，服务端还会按文件魔数拦截改名的可执行文件。</span
+            >
           </el-form-item>
           <el-form-item label="仅允许的扩展名（留空表示不限制）" class="span-2">
             <el-input v-model="form.allowed_extensions" placeholder="jpg,png,pdf,docx,zip" />
-            <span class="field-tip">填写后进入白名单模式，列表之外的类型一律拒绝，适合内部受控场景。</span>
+            <span class="field-tip"
+              >填写后进入白名单模式，列表之外的类型一律拒绝，适合内部受控场景。</span
+            >
           </el-form-item>
         </div>
       </section>
@@ -321,10 +469,22 @@
         </div>
         <div class="block-body grid-2">
           <el-form-item label="站点存储配额（GB，0 为不限制）">
-            <el-input-number v-model="form.storage_quota_gb" :min="0" :max="1048576" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.storage_quota_gb"
+              :min="0"
+              :max="1048576"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
           <el-form-item label="登录用户默认配额（MB，0 为不限制）">
-            <el-input-number v-model="form.default_user_quota_mb" :min="0" :max="1048576" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.default_user_quota_mb"
+              :min="0"
+              :max="1048576"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
           <el-form-item label="自动清理">
             <div class="switch-row">
@@ -333,13 +493,31 @@
             </div>
           </el-form-item>
           <el-form-item label="清理间隔（分钟）">
-            <el-input-number v-model="form.cleanup_interval_minutes" :min="1" :max="1440" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.cleanup_interval_minutes"
+              :min="1"
+              :max="1440"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
           <el-form-item label="传输记录保留（天）">
-            <el-input-number v-model="form.record_retention_days" :min="1" :max="3650" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.record_retention_days"
+              :min="1"
+              :max="3650"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
           <el-form-item label="审计日志保留（天）">
-            <el-input-number v-model="form.audit_retention_days" :min="1" :max="3650" controls-position="right" style="width: 100%" />
+            <el-input-number
+              v-model="form.audit_retention_days"
+              :min="1"
+              :max="3650"
+              controls-position="right"
+              style="width: 100%"
+            />
           </el-form-item>
         </div>
       </section>
@@ -399,11 +577,36 @@ const previewStyle = computed(() => {
 })
 
 const themeOptions = [
-  { key: 'teal', label: '清野绿', desc: '清爽自然 · 默认', dot: 'linear-gradient(135deg, #43b0ac, #1a8683)' },
-  { key: 'ocean', label: '深海蓝', desc: '冷静专业 · 科技感', dot: 'linear-gradient(135deg, #5a94f2, #1f57bd)' },
-  { key: 'sunset', label: '暖霞橙', desc: '温暖亲和 · 有活力', dot: 'linear-gradient(135deg, #fa8547, #c4531f)' },
-  { key: 'violet', label: '夜幕紫', desc: '高级创意 · 氛围感', dot: 'linear-gradient(135deg, #987cfb, #6643d1)' },
-  { key: 'sakura', label: '樱雾粉', desc: '柔美浪漫 · 轻盈感', dot: 'linear-gradient(135deg, #f97fa6, #cd4575)' }
+  {
+    key: 'teal',
+    label: '清野绿',
+    desc: '清爽自然 · 默认',
+    dot: 'linear-gradient(135deg, #43b0ac, #1a8683)'
+  },
+  {
+    key: 'ocean',
+    label: '深海蓝',
+    desc: '冷静专业 · 科技感',
+    dot: 'linear-gradient(135deg, #5a94f2, #1f57bd)'
+  },
+  {
+    key: 'sunset',
+    label: '暖霞橙',
+    desc: '温暖亲和 · 有活力',
+    dot: 'linear-gradient(135deg, #fa8547, #c4531f)'
+  },
+  {
+    key: 'violet',
+    label: '夜幕紫',
+    desc: '高级创意 · 氛围感',
+    dot: 'linear-gradient(135deg, #987cfb, #6643d1)'
+  },
+  {
+    key: 'sakura',
+    label: '樱雾粉',
+    desc: '柔美浪漫 · 轻盈感',
+    dot: 'linear-gradient(135deg, #f97fa6, #cd4575)'
+  }
 ]
 
 function bgPreview(key) {
@@ -567,7 +770,9 @@ onMounted(load)
   border-radius: 14px;
   border: 1px solid var(--glass-border);
   background: var(--glass-strong);
-  box-shadow: 0 0 0 1px var(--glass-ring), 0 22px 50px -24px rgba(8, 70, 65, 0.55);
+  box-shadow:
+    0 0 0 1px var(--glass-ring),
+    0 22px 50px -24px rgba(8, 70, 65, 0.55);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
@@ -598,7 +803,9 @@ onMounted(load)
 
 .save-slide-enter-active,
 .save-slide-leave-active {
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .save-slide-enter-from,
@@ -841,7 +1048,10 @@ onMounted(load)
   border-radius: 12px;
   background: var(--card);
   cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .theme-card:hover {

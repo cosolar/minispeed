@@ -201,7 +201,9 @@ def public_settings(db: Session) -> dict[str, Any]:
         "portal_width_mode": cfg.get("portal_width_mode", "fixed"),
         "portal_width_px": int(cfg.get("portal_width_px") or 1200),
         "glass_blur": int(cfg.get("glass_blur") if cfg.get("glass_blur") is not None else 26),
-        "glass_opacity": int(cfg.get("glass_opacity") if cfg.get("glass_opacity") is not None else 56),
+        "glass_opacity": int(
+            cfg.get("glass_opacity") if cfg.get("glass_opacity") is not None else 56
+        ),
         "glass_saturation": int(
             cfg.get("glass_saturation") if cfg.get("glass_saturation") is not None else 175
         ),

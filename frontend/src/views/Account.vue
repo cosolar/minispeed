@@ -5,7 +5,11 @@
     <div class="container">
       <header class="profile-card">
         <div class="profile-main">
-          <div class="profile-avatar" :class="{ 'has-image': avatarUrl }" :style="avatarUrl ? null : avatarStyle">
+          <div
+            class="profile-avatar"
+            :class="{ 'has-image': avatarUrl }"
+            :style="avatarUrl ? null : avatarStyle"
+          >
             <img v-if="avatarUrl" :src="avatarUrl" alt="头像" />
             <template v-else>{{ user.initial }}</template>
           </div>
@@ -17,9 +21,13 @@
               </span>
             </h1>
             <p class="profile-meta">
-              <span><el-icon><Clock /></el-icon>上次登录：{{ lastLoginText }}</span>
+              <span
+                ><el-icon><Clock /></el-icon>上次登录：{{ lastLoginText }}</span
+              >
               <i class="meta-dot"></i>
-              <span><el-icon><Location /></el-icon>登录地：{{ loginPlace }}</span>
+              <span
+                ><el-icon><Location /></el-icon>登录地：{{ loginPlace }}</span
+              >
             </p>
             <p class="profile-sub">
               {{ user.user?.email }} · {{ formatDate(user.user?.created_at, false) }} 加入
@@ -48,7 +56,10 @@
         <div v-if="stats.quota_mb" class="quota-row">
           <div class="quota-head">
             <span>存储配额</span>
-            <em>{{ formatBytes(stats.used_bytes) }} / {{ formatBytes(stats.quota_mb * 1024 * 1024) }}</em>
+            <em
+              >{{ formatBytes(stats.used_bytes) }} /
+              {{ formatBytes(stats.quota_mb * 1024 * 1024) }}</em
+            >
           </div>
           <div class="quota-track"><i :style="{ width: quotaPercent + '%' }"></i></div>
         </div>
@@ -66,7 +77,9 @@
           >
             <el-icon><component :is="item.icon" /></el-icon>
             <span>{{ item.label }}</span>
-            <i v-if="item.key === 'recycle' && recycleCount" class="nav-badge">{{ recycleCount }}</i>
+            <i v-if="item.key === 'recycle' && recycleCount" class="nav-badge">{{
+              recycleCount
+            }}</i>
           </button>
         </nav>
 
@@ -122,10 +135,14 @@
               <div class="batch-actions">
                 <template v-if="tab === 'recycle'">
                   <button type="button" @click="batchAction('restore')">批量恢复</button>
-                  <button type="button" class="danger" @click="batchAction('purge')">彻底删除</button>
+                  <button type="button" class="danger" @click="batchAction('purge')">
+                    彻底删除
+                  </button>
                 </template>
                 <template v-else>
-                  <button type="button" class="danger" @click="batchAction('delete')">移入回收站</button>
+                  <button type="button" class="danger" @click="batchAction('delete')">
+                    移入回收站
+                  </button>
                 </template>
                 <button type="button" class="plain" @click="selected = new Set()">取消选择</button>
               </div>
@@ -143,7 +160,10 @@
                 <el-table-column label="名称" min-width="260">
                   <template #default="{ row }">
                     <div class="file-cell">
-                      <FileTypeIcon :kind="row.kind === 'text' ? 'doc' : fileKind(row.filename)" :size="34" />
+                      <FileTypeIcon
+                        :kind="row.kind === 'text' ? 'doc' : fileKind(row.filename)"
+                        :size="34"
+                      />
                       <div>
                         <strong :title="rowTitle(row)">{{ rowTitle(row) }}</strong>
                         <span>
@@ -156,25 +176,40 @@
                 </el-table-column>
                 <el-table-column label="提取码" width="118">
                   <template #default="{ row }">
-                    <button class="code-chip" type="button" title="点击复制提取码" @click="copy(row.code)">{{ row.code }}</button>
+                    <button
+                      class="code-chip"
+                      type="button"
+                      title="点击复制提取码"
+                      @click="copy(row.code)"
+                    >
+                      {{ row.code }}
+                    </button>
                   </template>
                 </el-table-column>
                 <el-table-column label="访问" width="100">
                   <template #default="{ row }">
-                    <span class="access-tag" :class="row.access_level">{{ accessText(row.access_level) }}</span>
+                    <span class="access-tag" :class="row.access_level">{{
+                      accessText(row.access_level)
+                    }}</span>
                   </template>
                 </el-table-column>
                 <el-table-column label="状态" width="96">
                   <template #default="{ row }">
-                    <span class="state" :class="`is-${row.status}`">{{ statusText(row.status) }}</span>
+                    <span class="state" :class="`is-${row.status}`">{{
+                      statusText(row.status)
+                    }}</span>
                   </template>
                 </el-table-column>
                 <el-table-column label="取件" width="96" align="center">
-                  <template #default="{ row }">{{ row.download_count }}/{{ row.max_downloads || '不限' }}</template>
+                  <template #default="{ row }"
+                    >{{ row.download_count }}/{{ row.max_downloads || '不限' }}</template
+                  >
                 </el-table-column>
                 <el-table-column label="有效期" min-width="130">
                   <template #default="{ row }">
-                    <span class="muted">{{ row.expire_at ? remaining(row.expire_at) : '永久有效' }}</span>
+                    <span class="muted">{{
+                      row.expire_at ? remaining(row.expire_at) : '永久有效'
+                    }}</span>
                   </template>
                 </el-table-column>
                 <el-table-column label="操作" width="150" fixed="right">
@@ -184,19 +219,35 @@
                       <button class="danger" type="button" @click="purge(row)">彻底删除</button>
                     </div>
                     <div v-else class="row-actions">
-                      <button class="primary" type="button" @click="copy(linkOf(row))">复制链接</button>
-                      <el-dropdown trigger="click" placement="bottom-end" @command="(cmd) => onRowCommand(cmd, row)">
+                      <button class="primary" type="button" @click="copy(linkOf(row))">
+                        复制链接
+                      </button>
+                      <el-dropdown
+                        trigger="click"
+                        placement="bottom-end"
+                        @command="(cmd) => onRowCommand(cmd, row)"
+                      >
                         <button class="more" type="button">
                           更多
                           <el-icon :size="11"><ArrowDown /></el-icon>
                         </button>
                         <template #dropdown>
                           <el-dropdown-menu>
-                            <el-dropdown-item command="edit"><el-icon><EditPen /></el-icon> 编辑设置</el-dropdown-item>
-                            <el-dropdown-item command="detail"><el-icon><Clock /></el-icon> 取件明细</el-dropdown-item>
-                            <el-dropdown-item command="code"><el-icon><RefreshRight /></el-icon> 重置提取码</el-dropdown-item>
-                            <el-dropdown-item command="destroy" divided><el-icon><Warning /></el-icon> 提前销毁</el-dropdown-item>
-                            <el-dropdown-item command="delete"><el-icon><Delete /></el-icon> 移入回收站</el-dropdown-item>
+                            <el-dropdown-item command="edit"
+                              ><el-icon><EditPen /></el-icon> 编辑设置</el-dropdown-item
+                            >
+                            <el-dropdown-item command="detail"
+                              ><el-icon><Clock /></el-icon> 取件明细</el-dropdown-item
+                            >
+                            <el-dropdown-item command="code"
+                              ><el-icon><RefreshRight /></el-icon> 重置提取码</el-dropdown-item
+                            >
+                            <el-dropdown-item command="destroy" divided
+                              ><el-icon><Warning /></el-icon> 提前销毁</el-dropdown-item
+                            >
+                            <el-dropdown-item command="delete"
+                              ><el-icon><Delete /></el-icon> 移入回收站</el-dropdown-item
+                            >
                           </el-dropdown-menu>
                         </template>
                       </el-dropdown>
@@ -210,18 +261,31 @@
             <div v-if="loading || items.length" v-loading="loading" class="mobile-only card-list">
               <article v-for="row in items" :key="row.id" class="share-card">
                 <div class="card-top">
-                  <FileTypeIcon :kind="row.kind === 'text' ? 'doc' : fileKind(row.filename)" :size="38" />
+                  <FileTypeIcon
+                    :kind="row.kind === 'text' ? 'doc' : fileKind(row.filename)"
+                    :size="38"
+                  />
                   <div class="card-title">
                     <strong>{{ rowTitle(row) }}</strong>
                     <span>{{ formatBytes(row.size) }} · {{ formatDate(row.created_at) }}</span>
                   </div>
-                  <span class="state" :class="`is-${row.status}`">{{ statusText(row.status) }}</span>
+                  <span class="state" :class="`is-${row.status}`">{{
+                    statusText(row.status)
+                  }}</span>
                 </div>
                 <div class="card-meta">
-                  <button class="code-chip" type="button" @click="copy(row.code)">{{ row.code }}</button>
-                  <span class="access-tag" :class="row.access_level">{{ accessText(row.access_level) }}</span>
-                  <span class="muted">{{ row.expire_at ? remaining(row.expire_at) : '永久有效' }}</span>
-                  <span class="muted">取件 {{ row.download_count }}/{{ row.max_downloads || '不限' }}</span>
+                  <button class="code-chip" type="button" @click="copy(row.code)">
+                    {{ row.code }}
+                  </button>
+                  <span class="access-tag" :class="row.access_level">{{
+                    accessText(row.access_level)
+                  }}</span>
+                  <span class="muted">{{
+                    row.expire_at ? remaining(row.expire_at) : '永久有效'
+                  }}</span>
+                  <span class="muted"
+                    >取件 {{ row.download_count }}/{{ row.max_downloads || '不限' }}</span
+                  >
                 </div>
                 <div class="card-actions">
                   <template v-if="tab === 'recycle'">
@@ -229,9 +293,17 @@
                     <button class="danger" type="button" @click="purge(row)">彻底删除</button>
                   </template>
                   <template v-else>
-                    <button class="primary" type="button" @click="copy(linkOf(row))">复制链接</button>
-                    <el-dropdown trigger="click" placement="bottom-end" @command="(cmd) => onRowCommand(cmd, row)">
-                      <button class="more" type="button">更多操作 <el-icon :size="11"><ArrowDown /></el-icon></button>
+                    <button class="primary" type="button" @click="copy(linkOf(row))">
+                      复制链接
+                    </button>
+                    <el-dropdown
+                      trigger="click"
+                      placement="bottom-end"
+                      @command="(cmd) => onRowCommand(cmd, row)"
+                    >
+                      <button class="more" type="button">
+                        更多操作 <el-icon :size="11"><ArrowDown /></el-icon>
+                      </button>
                       <template #dropdown>
                         <el-dropdown-menu>
                           <el-dropdown-item command="edit">编辑设置</el-dropdown-item>
@@ -248,7 +320,9 @@
             </div>
 
             <div v-if="!loading && !items.length" class="empty-state">
-              <div class="empty-icon"><el-icon><Box /></el-icon></div>
+              <div class="empty-icon">
+                <el-icon><Box /></el-icon>
+              </div>
               <strong>{{ emptyText }}</strong>
               <p>{{ emptyDesc }}</p>
               <button class="solid-btn" type="button" @click="router.push('/')">去传文件</button>
@@ -285,28 +359,45 @@
                   @keyup.enter="searchPickups"
                   @clear="searchPickups"
                 />
-                <el-button :icon="Refresh" :loading="pickupLoading" @click="loadPickups">刷新</el-button>
+                <el-button :icon="Refresh" :loading="pickupLoading" @click="loadPickups"
+                  >刷新</el-button
+                >
               </div>
             </div>
 
             <div v-if="pickupLoading || pickups.length" class="pickup-list">
               <div v-for="row in pickups" :key="row.id" class="pickup-item">
-                <div class="pickup-icon"><el-icon><Download /></el-icon></div>
+                <div class="pickup-icon">
+                  <el-icon><Download /></el-icon>
+                </div>
                 <div class="pickup-main">
                   <strong>{{ row.kind === 'text' ? '文本分享' : row.filename || '文件' }}</strong>
-                  <span>{{ formatBytes(row.size) }} · {{ formatDate(row.created_at) }} · {{ pickupStateText(row) }}</span>
+                  <span
+                    >{{ formatBytes(row.size) }} · {{ formatDate(row.created_at) }} ·
+                    {{ pickupStateText(row) }}</span
+                  >
                 </div>
                 <div class="pickup-actions">
-                  <button type="button" :disabled="!row.available" @click="openPickup(row)">再次取件</button>
+                  <button type="button" :disabled="!row.available" @click="openPickup(row)">
+                    再次取件
+                  </button>
                   <button class="danger" type="button" @click="removePickup(row)">删除记录</button>
                 </div>
               </div>
             </div>
 
             <div v-if="!pickupLoading && !pickups.length" class="empty-state">
-              <div class="empty-icon"><el-icon><Download /></el-icon></div>
+              <div class="empty-icon">
+                <el-icon><Download /></el-icon>
+              </div>
               <strong>{{ pickupKeyword ? '没有匹配的取件记录' : '还没有取件记录' }}</strong>
-              <p>{{ pickupKeyword ? '换个关键词试试，或清空搜索条件。' : '在首页输入提取码取件后，这里会留下记录。' }}</p>
+              <p>
+                {{
+                  pickupKeyword
+                    ? '换个关键词试试，或清空搜索条件。'
+                    : '在首页输入提取码取件后，这里会留下记录。'
+                }}
+              </p>
               <button class="solid-btn" type="button" @click="router.push('/')">去取件</button>
             </div>
 
@@ -360,15 +451,27 @@
 
                   <div class="avatar-swatches">
                     <div class="avatar-actions">
-                      <button class="avatar-upload-btn" type="button" :disabled="uploadingAvatar" @click="pickAvatar">
+                      <button
+                        class="avatar-upload-btn"
+                        type="button"
+                        :disabled="uploadingAvatar"
+                        @click="pickAvatar"
+                      >
                         <el-icon><UploadFilled /></el-icon>
                         {{ uploadingAvatar ? '上传中…' : '上传头像' }}
                       </button>
-                      <button v-if="avatarUrl" class="avatar-reset-btn" type="button" @click="removeAvatar">
+                      <button
+                        v-if="avatarUrl"
+                        class="avatar-reset-btn"
+                        type="button"
+                        @click="removeAvatar"
+                      >
                         恢复默认
                       </button>
                     </div>
-                    <p class="avatar-tip">大图会自动压缩为 512px WebP，支持 JPG / PNG / WebP / GIF</p>
+                    <p class="avatar-tip">
+                      大图会自动压缩为 512px WebP，支持 JPG / PNG / WebP / GIF
+                    </p>
                     <div class="swatch-line">
                       <span>默认配色</span>
                       <div class="swatch-row">
@@ -385,14 +488,27 @@
                         />
                       </div>
                     </div>
-                    <p v-if="avatarUrl" class="avatar-tip">已使用自定义头像，默认配色将在「恢复默认」后生效</p>
+                    <p v-if="avatarUrl" class="avatar-tip">
+                      已使用自定义头像，默认配色将在「恢复默认」后生效
+                    </p>
                   </div>
                 </div>
-                <input ref="avatarInput" type="file" accept="image/*" hidden @change="onAvatarFile" />
+                <input
+                  ref="avatarInput"
+                  type="file"
+                  accept="image/*"
+                  hidden
+                  @change="onAvatarFile"
+                />
 
                 <el-form label-position="top" @submit.prevent="saveNickname">
                   <el-form-item label="昵称">
-                    <el-input v-model="nickname" maxlength="32" show-word-limit placeholder="给自己起个名字" />
+                    <el-input
+                      v-model="nickname"
+                      maxlength="32"
+                      show-word-limit
+                      placeholder="给自己起个名字"
+                    />
                   </el-form-item>
                   <el-form-item label="登录邮箱">
                     <div class="email-row">
@@ -400,7 +516,12 @@
                       <el-button link type="primary" @click="openEmailDialog">更换邮箱</el-button>
                     </div>
                   </el-form-item>
-                  <button class="solid-btn block" type="button" :disabled="savingProfile" @click="saveNickname">
+                  <button
+                    class="solid-btn block"
+                    type="button"
+                    :disabled="savingProfile"
+                    @click="saveNickname"
+                  >
                     {{ savingProfile ? '保存中…' : '保存资料' }}
                   </button>
                 </el-form>
@@ -413,7 +534,12 @@
                 </header>
                 <el-form label-position="top" @submit.prevent="changePassword">
                   <el-form-item label="当前密码">
-                    <el-input v-model="passwordForm.old_password" type="password" show-password autocomplete="current-password" />
+                    <el-input
+                      v-model="passwordForm.old_password"
+                      type="password"
+                      show-password
+                      autocomplete="current-password"
+                    />
                   </el-form-item>
                   <el-form-item label="新密码">
                     <el-input
@@ -426,14 +552,27 @@
                   </el-form-item>
                   <div class="strength">
                     <div class="strength-track">
-                      <i :class="`tone-${passwordStrength.score}`" :style="{ width: passwordStrength.score * 25 + '%' }"></i>
+                      <i
+                        :class="`tone-${passwordStrength.score}`"
+                        :style="{ width: passwordStrength.score * 25 + '%' }"
+                      ></i>
                     </div>
                     <span>{{ passwordStrength.label }}</span>
                   </div>
                   <el-form-item label="确认新密码">
-                    <el-input v-model="passwordForm.confirm" type="password" show-password autocomplete="new-password" />
+                    <el-input
+                      v-model="passwordForm.confirm"
+                      type="password"
+                      show-password
+                      autocomplete="new-password"
+                    />
                   </el-form-item>
-                  <button class="solid-btn block" type="button" :disabled="savingPassword" @click="changePassword">
+                  <button
+                    class="solid-btn block"
+                    type="button"
+                    :disabled="savingPassword"
+                    @click="changePassword"
+                  >
                     {{ savingPassword ? '更新中…' : '更新密码' }}
                   </button>
                 </el-form>
@@ -446,7 +585,9 @@
                 </header>
                 <ul v-if="logins.length" class="login-list">
                   <li v-for="(item, index) in logins" :key="item.id">
-                    <span class="login-icon"><el-icon><Monitor /></el-icon></span>
+                    <span class="login-icon"
+                      ><el-icon><Monitor /></el-icon
+                    ></span>
                     <div class="login-main">
                       <strong>{{ deviceName(item.user_agent) }}</strong>
                       <span>{{ loginPlaceText(item) }} · {{ formatDate(item.created_at) }}</span>
@@ -469,7 +610,10 @@
     <!-- 编辑分享 -->
     <el-dialog v-model="editVisible" title="编辑分享" width="520px" align-center>
       <div v-if="editing" class="edit-target">
-        <FileTypeIcon :kind="editing.kind === 'text' ? 'doc' : fileKind(editing.filename)" :size="36" />
+        <FileTypeIcon
+          :kind="editing.kind === 'text' ? 'doc' : fileKind(editing.filename)"
+          :size="36"
+        />
         <div>
           <strong>{{ rowTitle(editing) }}</strong>
           <span>{{ formatBytes(editing.size) }}</span>
@@ -491,11 +635,21 @@
               </el-select>
             </el-form-item>
             <el-form-item label="最大取件次数">
-              <el-input-number v-model="editForm.max_downloads" :min="0" :max="1000" style="width: 100%" controls-position="right" />
+              <el-input-number
+                v-model="editForm.max_downloads"
+                :min="0"
+                :max="1000"
+                style="width: 100%"
+                controls-position="right"
+              />
             </el-form-item>
           </div>
           <el-form-item label="备注">
-            <el-input v-model="editForm.note" maxlength="60" placeholder="仅自己可见，如：给设计组的素材" />
+            <el-input
+              v-model="editForm.note"
+              maxlength="60"
+              placeholder="仅自己可见，如：给设计组的素材"
+            />
           </el-form-item>
         </section>
 
@@ -509,12 +663,16 @@
               :class="{ 'is-active': editForm.access_level === item.value }"
             >
               <input v-model="editForm.access_level" type="radio" :value="item.value" />
-              <span class="access-card__icon"><el-icon><component :is="item.icon" /></el-icon></span>
+              <span class="access-card__icon"
+                ><el-icon><component :is="item.icon" /></el-icon
+              ></span>
               <span class="access-card__body">
                 <strong>{{ item.title }}</strong>
                 <small>{{ item.desc }}</small>
               </span>
-              <span class="access-card__check"><el-icon><Check /></el-icon></span>
+              <span class="access-card__check"
+                ><el-icon><Check /></el-icon
+              ></span>
             </label>
           </div>
           <p class="access-hint">{{ editAccessHint }}</p>
@@ -524,7 +682,9 @@
               type="password"
               show-password
               maxlength="64"
-              :placeholder="editing?.has_password ? '留空表示不修改现有密码' : '设置访问密码，取件时需额外输入'"
+              :placeholder="
+                editing?.has_password ? '留空表示不修改现有密码' : '设置访问密码，取件时需额外输入'
+              "
             />
           </div>
         </section>
@@ -562,7 +722,11 @@
         <el-form-item label="验证码">
           <div class="code-row">
             <el-input v-model="emailForm.code" maxlength="6" placeholder="6 位验证码" />
-            <el-button :disabled="codeCountdown > 0 || sendingCode" :loading="sendingCode" @click="sendEmailCode">
+            <el-button
+              :disabled="codeCountdown > 0 || sendingCode"
+              :loading="sendingCode"
+              @click="sendEmailCode"
+            >
               {{ codeCountdown > 0 ? `${codeCountdown} 秒` : '发送验证码' }}
             </el-button>
           </div>
@@ -643,9 +807,19 @@ const AVATAR_THEMES = [
 ]
 
 const sections = [
-  { key: 'shares', label: '分享管理', desc: '文件与文本分享都在这里，可随时调整有效期、密码与提取码。', icon: Files },
+  {
+    key: 'shares',
+    label: '分享管理',
+    desc: '文件与文本分享都在这里，可随时调整有效期、密码与提取码。',
+    icon: Files
+  },
   { key: 'pickups', label: '取件记录', desc: '你取过的文件与文本记录。', icon: Download },
-  { key: 'recycle', label: '回收站', desc: '删除的分享会保留一段时间，可恢复或彻底清除。', icon: Delete },
+  {
+    key: 'recycle',
+    label: '回收站',
+    desc: '删除的分享会保留一段时间，可恢复或彻底清除。',
+    icon: Delete
+  },
   { key: 'settings', label: '账号设置', desc: '昵称、密码与账号信息。', icon: Setting }
 ]
 
@@ -738,7 +912,9 @@ const stateFilters = [
   { label: '已失效', value: 'invalid' }
 ]
 
-const currentSection = computed(() => sections.find((item) => item.key === tab.value) || sections[0])
+const currentSection = computed(
+  () => sections.find((item) => item.key === tab.value) || sections[0]
+)
 const listMode = computed(() => ['shares', 'recycle'].includes(tab.value))
 
 const listDesc = computed(() => {
@@ -815,7 +991,11 @@ function statusText(status) {
 
 function pickupStateText(row) {
   if (row.available) return '仍可取件'
-  return { expired: '已过期', exhausted: '次数用尽', deleted: '已删除', destroyed: '已销毁' }[row.status] || '已失效'
+  return (
+    { expired: '已过期', exhausted: '次数用尽', deleted: '已删除', destroyed: '已销毁' }[
+      row.status
+    ] || '已失效'
+  )
 }
 
 function accessText(level) {
@@ -1114,11 +1294,15 @@ async function purge(row) {
 
 async function resetCode(row) {
   try {
-    await ElMessageBox.confirm('重置后原提取码立即失效，需要重新把新提取码发给对方。', '重置提取码？', {
-      confirmButtonText: '重置',
-      cancelButtonText: '取消',
-      type: 'warning'
-    })
+    await ElMessageBox.confirm(
+      '重置后原提取码立即失效，需要重新把新提取码发给对方。',
+      '重置提取码？',
+      {
+        confirmButtonText: '重置',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }
+    )
   } catch {
     return
   }
@@ -1165,7 +1349,11 @@ function openEdit(row) {
 
 async function saveEdit() {
   if (!editing.value) return
-  if (editForm.access_level === 'password' && !editForm.access_password && !editing.value.has_password) {
+  if (
+    editForm.access_level === 'password' &&
+    !editForm.access_password &&
+    !editing.value.has_password
+  ) {
     ElMessage.warning('请设置访问密码')
     return
   }
@@ -1407,7 +1595,12 @@ onUnmounted(() => clearInterval(countdownTimer))
   height: 900px;
   z-index: -2;
   background-image:
-    linear-gradient(180deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.55) 68%, rgb(255 255 255 / 0.9)),
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.3),
+      rgb(255 255 255 / 0.55) 68%,
+      rgb(255 255 255 / 0.9)
+    ),
     var(--hero-image);
   background-size: cover;
   background-position: center 12%;
@@ -1440,7 +1633,12 @@ onUnmounted(() => clearInterval(countdownTimer))
   color: var(--ink-800);
   background:
     radial-gradient(120% 150% at 100% 0%, rgb(255 255 255 / 0.72), transparent 58%),
-    linear-gradient(158deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.24) 46%, rgb(var(--brand-rgb) / 0.1)),
+    linear-gradient(
+      158deg,
+      rgb(255 255 255 / 0.66),
+      rgb(255 255 255 / 0.24) 46%,
+      rgb(var(--brand-rgb) / 0.1)
+    ),
     rgb(var(--glass-tint) / 0.22);
   backdrop-filter: blur(calc(var(--glass-blur) + 12px)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 12px)) saturate(var(--glass-saturate));
@@ -1484,7 +1682,9 @@ onUnmounted(() => clearInterval(countdownTimer))
   font-size: 26px;
   font-weight: 800;
   color: #0b3b37;
-  box-shadow: 0 14px 28px -16px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.5);
+  box-shadow:
+    0 14px 28px -16px rgb(0 0 0 / 0.45),
+    inset 0 0 0 1px rgb(255 255 255 / 0.5);
 }
 
 .profile-avatar img {
@@ -1586,7 +1786,10 @@ onUnmounted(() => clearInterval(countdownTimer))
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.35),
     0 12px 22px -14px rgb(var(--brand-deep-rgb) / 0.8);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
 }
 
 .solid-btn:hover {
@@ -1731,7 +1934,12 @@ onUnmounted(() => clearInterval(countdownTimer))
   border-radius: 22px;
   border: 1px solid rgb(255 255 255 / 0.62);
   background:
-    linear-gradient(158deg, rgb(255 255 255 / 0.58), rgb(255 255 255 / 0.16) 46%, rgb(var(--brand-rgb) / 0.12)),
+    linear-gradient(
+      158deg,
+      rgb(255 255 255 / 0.58),
+      rgb(255 255 255 / 0.16) 46%,
+      rgb(var(--brand-rgb) / 0.12)
+    ),
     rgb(var(--glass-tint) / 0.34);
   backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 6px)) saturate(var(--glass-saturate));
@@ -1808,7 +2016,10 @@ onUnmounted(() => clearInterval(countdownTimer))
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.95),
     0 6px 12px -10px rgb(var(--brand-deep-rgb) / 0.75);
-  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .acc-nav-item:hover {
@@ -1822,8 +2033,7 @@ onUnmounted(() => clearInterval(countdownTimer))
 .acc-nav-item.active {
   color: var(--brand-700);
   border-color: rgb(255 255 255 / 0.92);
-  background:
-    linear-gradient(120deg, rgb(255 255 255 / 0.92), rgb(var(--brand-rgb) / 0.1));
+  background: linear-gradient(120deg, rgb(255 255 255 / 0.92), rgb(var(--brand-rgb) / 0.1));
   font-weight: 600;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.95),
@@ -1865,7 +2075,12 @@ onUnmounted(() => clearInterval(countdownTimer))
 html.dark .acc-nav {
   border-color: rgb(255 255 255 / 0.14);
   background:
-    linear-gradient(158deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03) 46%, rgb(var(--brand-rgb) / 0.16)),
+    linear-gradient(
+      158deg,
+      rgb(255 255 255 / 0.1),
+      rgb(255 255 255 / 0.03) 46%,
+      rgb(var(--brand-rgb) / 0.16)
+    ),
     rgb(10 24 23 / 0.55);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.16),
@@ -1916,7 +2131,12 @@ html.dark .nav-badge {
   border-radius: 22px;
   border: 1px solid rgb(255 255 255 / 0.58);
   background:
-    linear-gradient(158deg, rgb(255 255 255 / 0.52), rgb(255 255 255 / 0.2) 46%, rgb(var(--brand-rgb) / 0.12)),
+    linear-gradient(
+      158deg,
+      rgb(255 255 255 / 0.52),
+      rgb(255 255 255 / 0.2) 46%,
+      rgb(var(--brand-rgb) / 0.12)
+    ),
     rgb(var(--glass-tint) / 0.18);
   backdrop-filter: blur(calc(var(--glass-blur) + 12px)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 12px)) saturate(var(--glass-saturate));
@@ -1984,7 +2204,9 @@ html.dark .nav-badge {
   color: var(--ink-500);
   background: transparent;
   cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
 }
 
 .chips button:hover {
@@ -2324,7 +2546,12 @@ html.dark .profile-card {
   color: #eaf5f3;
   background:
     radial-gradient(120% 150% at 100% 0%, rgb(255 255 255 / 0.1), transparent 58%),
-    linear-gradient(158deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.03) 46%, rgb(var(--brand-rgb) / 0.18)),
+    linear-gradient(
+      158deg,
+      rgb(255 255 255 / 0.12),
+      rgb(255 255 255 / 0.03) 46%,
+      rgb(var(--brand-rgb) / 0.18)
+    ),
     rgb(10 24 23 / 0.5);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.16),
@@ -2389,7 +2616,12 @@ html.dark .account-backdrop {
 html.dark .acc-content {
   border-color: rgb(255 255 255 / 0.13);
   background:
-    linear-gradient(158deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03) 46%, rgb(var(--brand-rgb) / 0.16)),
+    linear-gradient(
+      158deg,
+      rgb(255 255 255 / 0.1),
+      rgb(255 255 255 / 0.03) 46%,
+      rgb(var(--brand-rgb) / 0.16)
+    ),
     rgb(10 24 23 / 0.5);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.15),
@@ -2448,7 +2680,9 @@ html.dark .settings-card {
   font-weight: 800;
   color: #0b3b37;
   cursor: pointer;
-  box-shadow: 0 10px 22px -14px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.28);
+  box-shadow:
+    0 10px 22px -14px rgb(0 0 0 / 0.5),
+    inset 0 0 0 1px rgb(255 255 255 / 0.28);
 }
 
 .avatar-preview img {
@@ -2499,7 +2733,10 @@ html.dark .settings-card {
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .avatar-upload-btn:hover:not(:disabled) {
@@ -2559,7 +2796,9 @@ html.dark .settings-card {
   border: 2px solid transparent;
   box-shadow: 0 0 0 1px var(--line);
   cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .swatch:hover {
@@ -2622,7 +2861,9 @@ html.dark .settings-card {
   height: 100%;
   border-radius: 999px;
   background: #d1453f;
-  transition: width 0.24s ease, background 0.24s ease;
+  transition:
+    width 0.24s ease,
+    background 0.24s ease;
 }
 
 .strength-track i.tone-2 {

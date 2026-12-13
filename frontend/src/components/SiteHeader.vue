@@ -16,11 +16,14 @@
       </nav>
 
       <div class="actions">
-        <button class="icon-btn" type="button" :title="isDark ? '切换浅色' : '切换深色'" @click="app.toggleTheme()">
-          <el-icon><Sunny v-if="isDark" /><Moon v-else /></el-icon>
-        </button>
+        <ThemeToggle />
 
-        <el-dropdown trigger="click" placement="bottom-end" popper-class="theme-dropdown" @command="app.setColorTheme">
+        <el-dropdown
+          trigger="click"
+          placement="bottom-end"
+          popper-class="theme-dropdown"
+          @command="app.setColorTheme"
+        >
           <button class="icon-btn" type="button" title="切换主题配色">
             <el-icon><Brush /></el-icon>
           </button>
@@ -35,14 +38,33 @@
           </template>
         </el-dropdown>
 
-        <a class="gh" :href="repoUrl" target="_blank" rel="noopener" title="GitHub 开源仓库" aria-label="GitHub">
+        <a
+          class="gh"
+          :href="repoUrl"
+          target="_blank"
+          rel="noopener"
+          title="GitHub 开源仓库"
+          aria-label="GitHub"
+        >
           <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" fill="currentColor">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+            />
           </svg>
         </a>
 
-        <el-dropdown trigger="click" placement="bottom-end" popper-class="user-dropdown" @command="handleCommand">
-          <button class="user-btn" :class="{ active: highlighted }" type="button" :title="userLabel">
+        <el-dropdown
+          trigger="click"
+          placement="bottom-end"
+          popper-class="user-dropdown"
+          @command="handleCommand"
+        >
+          <button
+            class="user-btn"
+            :class="{ active: highlighted }"
+            type="button"
+            :title="userLabel"
+          >
             <span v-if="user.loggedIn" class="avatar" :style="avatarStyle">
               <img v-if="user.avatarUrl" :src="user.avatarUrl" alt="" />
               <template v-else>{{ user.initial }}</template>
@@ -58,14 +80,26 @@
               </div>
 
               <template v-if="user.loggedIn">
-                <el-dropdown-item command="account"><el-icon><User /></el-icon>个人中心</el-dropdown-item>
-                <el-dropdown-item command="security"><el-icon><Lock /></el-icon>修改密码</el-dropdown-item>
-                <el-dropdown-item v-if="user.isAdmin" command="console"><el-icon><Monitor /></el-icon>后台管理</el-dropdown-item>
-                <el-dropdown-item divided command="logout"><el-icon><SwitchButton /></el-icon>退出登录</el-dropdown-item>
+                <el-dropdown-item command="account"
+                  ><el-icon><User /></el-icon>个人中心</el-dropdown-item
+                >
+                <el-dropdown-item command="security"
+                  ><el-icon><Lock /></el-icon>修改密码</el-dropdown-item
+                >
+                <el-dropdown-item v-if="user.isAdmin" command="console"
+                  ><el-icon><Monitor /></el-icon>后台管理</el-dropdown-item
+                >
+                <el-dropdown-item divided command="logout"
+                  ><el-icon><SwitchButton /></el-icon>退出登录</el-dropdown-item
+                >
               </template>
               <template v-else>
-                <el-dropdown-item command="login"><el-icon><Right /></el-icon>登录</el-dropdown-item>
-                <el-dropdown-item command="register"><el-icon><UserFilled /></el-icon>注册账号</el-dropdown-item>
+                <el-dropdown-item command="login"
+                  ><el-icon><Right /></el-icon>登录</el-dropdown-item
+                >
+                <el-dropdown-item command="register"
+                  ><el-icon><UserFilled /></el-icon>注册账号</el-dropdown-item
+                >
               </template>
             </el-dropdown-menu>
           </template>
@@ -92,18 +126,33 @@
               <img v-if="user.avatarUrl" :src="user.avatarUrl" alt="" />
               <template v-else>{{ user.initial }}</template>
             </span>
-            <div><strong>{{ user.displayName }}</strong><small>{{ user.user?.email }}</small></div>
+            <div>
+              <strong>{{ user.displayName }}</strong><small>{{ user.user?.email }}</small>
+            </div>
           </div>
           <template v-if="user.loggedIn">
-            <router-link to="/account" class="drawer-user-link" @click="drawer = false">个人中心</router-link>
-            <router-link :to="{ path: '/account', query: { tab: 'settings' } }" class="drawer-user-link" @click="drawer = false">修改密码</router-link>
+            <router-link to="/account" class="drawer-user-link" @click="drawer = false"
+              >个人中心</router-link
+            >
+            <router-link
+              :to="{ path: '/account', query: { tab: 'settings' } }"
+              class="drawer-user-link"
+              @click="drawer = false"
+              >修改密码</router-link
+            >
             <button class="drawer-user-link" type="button" @click="logout">退出登录</button>
           </template>
           <template v-else>
-            <router-link to="/login" class="drawer-user-link" @click="drawer = false">登录</router-link>
-            <router-link to="/register" class="drawer-user-link" @click="drawer = false">注册账号</router-link>
+            <router-link to="/login" class="drawer-user-link" @click="drawer = false"
+              >登录</router-link
+            >
+            <router-link to="/register" class="drawer-user-link" @click="drawer = false"
+              >注册账号</router-link
+            >
           </template>
-          <button v-if="user.isAdmin" class="drawer-user-link" type="button" @click="openConsole">后台管理</button>
+          <button v-if="user.isAdmin" class="drawer-user-link" type="button" @click="openConsole">
+            后台管理
+          </button>
         </div>
 
         <router-link
@@ -134,10 +183,10 @@
           </div>
         </div>
 
-        <button class="drawer-theme" type="button" @click="app.toggleTheme()">
-          <el-icon><Sunny v-if="isDark" /><Moon v-else /></el-icon>
-          {{ isDark ? '切换浅色模式' : '切换深色模式' }}
-        </button>
+        <div class="drawer-theme">
+          <span>{{ isDark ? '深色模式' : '浅色模式' }}</span>
+          <ThemeToggle />
+        </div>
       </div>
     </el-drawer>
   </header>
@@ -152,9 +201,7 @@ import {
   Close,
   Lock,
   Monitor,
-  Moon,
   Right,
-  Sunny,
   SwitchButton,
   User,
   UserFilled
@@ -162,6 +209,7 @@ import {
 import { useAppStore } from '@/stores/app'
 import { useUserStore } from '@/stores/user'
 import SiteLogo from './SiteLogo.vue'
+import ThemeToggle from './ThemeToggle.vue'
 
 const app = useAppStore()
 const user = useUserStore()
@@ -261,7 +309,10 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 html.dark .site-header {
@@ -290,12 +341,15 @@ html.dark .site-header {
 .nav-link {
   position: relative;
   padding: 8px 14px;
-  font-family: "MiniSpeed Nav", "Source Han Sans SC", "Noto Sans SC", "Source Han Sans CN",
-    "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family:
+    'MiniSpeed Nav', 'Source Han Sans SC', 'Noto Sans SC', 'Source Han Sans CN', 'Noto Sans CJK SC',
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-size: 14.5px;
   color: var(--ink-700);
   border-radius: 8px;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
 }
 
 .nav-link:hover {
@@ -503,8 +557,9 @@ html.dark .user-btn {
   text-align: left;
   padding: 10px 8px;
   border-radius: 9px;
-  font-family: "MiniSpeed Nav", "Source Han Sans SC", "Noto Sans SC", "Source Han Sans CN",
-    "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family:
+    'MiniSpeed Nav', 'Source Han Sans SC', 'Noto Sans SC', 'Source Han Sans CN', 'Noto Sans CJK SC',
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-size: 13.5px;
   color: var(--ink-700);
   cursor: pointer;
@@ -518,8 +573,9 @@ html.dark .user-btn {
 .drawer-link {
   padding: 12px 14px;
   border-radius: 10px;
-  font-family: "MiniSpeed Nav", "Source Han Sans SC", "Noto Sans SC", "Source Han Sans CN",
-    "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family:
+    'MiniSpeed Nav', 'Source Han Sans SC', 'Noto Sans SC', 'Source Han Sans CN', 'Noto Sans CJK SC',
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
   color: var(--ink-700);
   font-size: 15px;
 }
@@ -537,15 +593,17 @@ html.dark .user-btn {
 
 .drawer-theme {
   margin-top: 10px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 10px;
   border: 1px solid var(--line);
   background: var(--card);
-  border-radius: 10px;
-  padding: 11px 12px;
-  font-family: "MiniSpeed Nav", "Source Han Sans SC", "Noto Sans SC", "Source Han Sans CN",
-    "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  border-radius: 12px;
+  padding: 9px 13px;
+  font-family:
+    'MiniSpeed Nav', 'Source Han Sans SC', 'Noto Sans SC', 'Source Han Sans CN', 'Noto Sans CJK SC',
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
   color: var(--ink-600);
   font-size: 13px;
 }

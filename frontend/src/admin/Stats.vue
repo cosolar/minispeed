@@ -23,7 +23,9 @@
 
     <div class="summary">
       <div v-for="card in cards" :key="card.label" class="sum-card">
-        <span class="s-icon" :class="card.tone"><el-icon :size="18"><component :is="card.icon" /></el-icon></span>
+        <span class="s-icon" :class="card.tone"
+          ><el-icon :size="18"><component :is="card.icon" /></el-icon
+        ></span>
         <div>
           <span>{{ card.label }}</span>
           <strong>{{ card.value }}</strong>
@@ -60,7 +62,10 @@
           <el-table-column label="文件" min-width="220">
             <template #default="{ row }">
               <div class="png-cell">
-                <FileTypeIcon :kind="row.kind === 'text' ? 'doc' : fileKind(row.filename)" :size="30" />
+                <FileTypeIcon
+                  :kind="row.kind === 'text' ? 'doc' : fileKind(row.filename)"
+                  :size="30"
+                />
                 <div style="min-width: 0">
                   <span class="name">{{ row.kind === 'text' ? '文本分享' : row.filename }}</span>
                   <span class="sub">{{ formatDate(row.created_at) }}</span>
@@ -81,8 +86,19 @@
           </el-table-column>
           <el-table-column label="状态" width="100">
             <template #default="{ row }">
-              <el-tag size="small" effect="light" round :type="row.status === 'active' ? 'success' : 'info'">
-                {{ row.status === 'active' ? '进行中' : row.status === 'exhausted' ? '次数用尽' : '已过期' }}
+              <el-tag
+                size="small"
+                effect="light"
+                round
+                :type="row.status === 'active' ? 'success' : 'info'"
+              >
+                {{
+                  row.status === 'active'
+                    ? '进行中'
+                    : row.status === 'exhausted'
+                      ? '次数用尽'
+                      : '已过期'
+                }}
               </el-tag>
             </template>
           </el-table-column>
@@ -136,8 +152,18 @@ const summary = computed(() => {
 })
 
 const cards = computed(() => [
-  { label: `近 ${days.value} 天上传`, value: formatNumber(summary.value.uploads), icon: Upload, tone: 'mint' },
-  { label: `近 ${days.value} 天下载`, value: formatNumber(summary.value.downloads), icon: Download, tone: 'blue' },
+  {
+    label: `近 ${days.value} 天上传`,
+    value: formatNumber(summary.value.uploads),
+    icon: Upload,
+    tone: 'mint'
+  },
+  {
+    label: `近 ${days.value} 天下载`,
+    value: formatNumber(summary.value.downloads),
+    icon: Download,
+    tone: 'blue'
+  },
   { label: '流转流量', value: formatBytes(summary.value.bytes), icon: TrendCharts, tone: 'violet' },
   { label: '提取失败', value: formatNumber(summary.value.failed), icon: Warning, tone: 'amber' }
 ])
@@ -285,7 +311,10 @@ function renderCharts() {
           label: { show: false },
           labelLine: { show: false },
           data: types.value.length
-            ? types.value.map((item) => ({ name: typeNames[item.name] || item.name, value: item.count }))
+            ? types.value.map((item) => ({
+                name: typeNames[item.name] || item.name,
+                value: item.count
+              }))
             : [{ name: '暂无数据', value: 1 }]
         }
       ]

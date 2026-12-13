@@ -3,7 +3,9 @@
     <div class="page-head">
       <div>
         <h2>{{ textMode ? '文本管理' : '传输记录' }}</h2>
-        <p v-if="textMode">查看全站文本分享，支持检索、强制失效与批量清理，避免违规内容长期留存。</p>
+        <p v-if="textMode">
+          查看全站文本分享，支持检索、强制失效与批量清理，避免违规内容长期留存。
+        </p>
         <p v-else>查看全站分享的提取码、过期时间与下载情况，可延长有效期、重置计数或立即删除。</p>
       </div>
       <div class="head-actions">
@@ -22,7 +24,13 @@
           @keyup.enter="search"
           @clear="search"
         />
-        <el-select v-model="filters.status" placeholder="全部状态" clearable style="width: 130px" @change="search">
+        <el-select
+          v-model="filters.status"
+          placeholder="全部状态"
+          clearable
+          style="width: 130px"
+          @change="search"
+        >
           <el-option label="进行中" value="active" />
           <el-option label="已过期" value="expired" />
           <el-option label="次数用尽" value="exhausted" />
@@ -64,10 +72,18 @@
           <el-table-column label="文件名称" min-width="230">
             <template #default="{ row }">
               <div class="png-cell">
-                <FileTypeIcon :kind="row.kind === 'text' ? 'doc' : fileKind(row.filename)" :size="34" />
+                <FileTypeIcon
+                  :kind="row.kind === 'text' ? 'doc' : fileKind(row.filename)"
+                  :size="34"
+                />
                 <div style="min-width: 0">
-                  <span class="name" :title="row.filename">{{ row.kind === 'text' ? '文本分享' : row.filename }}</span>
-                  <span class="sub">{{ row.kind === 'text' ? '文本' : extensionOf(row.filename).toUpperCase() }} · {{ row.uploader_ip || '未知来源' }}</span>
+                  <span class="name" :title="row.filename">{{
+                    row.kind === 'text' ? '文本分享' : row.filename
+                  }}</span>
+                  <span class="sub"
+                    >{{ row.kind === 'text' ? '文本' : extensionOf(row.filename).toUpperCase() }} ·
+                    {{ row.uploader_ip || '未知来源' }}</span
+                  >
                 </div>
               </div>
             </template>
@@ -94,13 +110,19 @@
           <el-table-column label="过期时间" width="170">
             <template #default="{ row }">
               <span class="expire">{{ row.expire_at ? formatDate(row.expire_at) : '永久' }}</span>
-              <span class="expire-sub">{{ row.expire_at ? remaining(row.expire_at) : '不自动过期' }}</span>
+              <span class="expire-sub">{{
+                row.expire_at ? remaining(row.expire_at) : '不自动过期'
+              }}</span>
             </template>
           </el-table-column>
 
           <el-table-column label="下载" width="86">
             <template #default="{ row }">
-              {{ row.max_downloads ? `${row.download_count}/${row.max_downloads}` : `${row.download_count} 次` }}
+              {{
+                row.max_downloads
+                  ? `${row.download_count}/${row.max_downloads}`
+                  : `${row.download_count} 次`
+              }}
             </template>
           </el-table-column>
 
@@ -148,7 +170,12 @@
     >
       <div v-if="detail" class="detail">
         <header class="detail-top">
-          <button class="detail-close" type="button" aria-label="关闭" @click="detailVisible = false">
+          <button
+            class="detail-close"
+            type="button"
+            aria-label="关闭"
+            @click="detailVisible = false"
+          >
             <el-icon><Close /></el-icon>
           </button>
           <span class="detail-eyebrow">SHARE DETAIL</span>
@@ -158,8 +185,13 @@
               :size="54"
             />
             <div class="hero-text">
-              <strong>{{ detail.share.kind === 'text' ? '文本分享' : detail.share.filename }}</strong>
-              <p>{{ formatBytes(detail.share.size) }} · 创建于 {{ formatDate(detail.share.created_at) }}</p>
+              <strong>{{
+                detail.share.kind === 'text' ? '文本分享' : detail.share.filename
+              }}</strong>
+              <p>
+                {{ formatBytes(detail.share.size) }} · 创建于
+                {{ formatDate(detail.share.created_at) }}
+              </p>
             </div>
             <span class="status-pill" :class="`is-${detail.share.status}`">
               {{ statusText(detail.share.status) }}
@@ -181,7 +213,10 @@
           <div class="stat-grid">
             <div class="stat">
               <span>取件次数</span>
-              <strong>{{ detail.share.download_count }}<em>/ {{ detail.share.max_downloads || '不限' }}</em></strong>
+              <strong
+                >{{ detail.share.download_count
+                }}<em>/ {{ detail.share.max_downloads || '不限' }}</em></strong
+              >
             </div>
             <div class="stat">
               <span>剩余时间</span>
@@ -196,10 +231,26 @@
           <section class="info-card">
             <h4>基本信息</h4>
             <div class="info-grid">
-              <div><span>创建时间</span><strong>{{ formatDate(detail.share.created_at) }}</strong></div>
-              <div><span>过期时间</span><strong>{{ detail.share.expire_at ? formatDate(detail.share.expire_at) : '永久有效' }}</strong></div>
-              <div><span>分享类型</span><strong>{{ detail.share.kind === 'text' ? '文本' : extensionOf(detail.share.filename).toUpperCase() }}</strong></div>
-              <div><span>上传来源</span><strong>{{ detail.share.uploader_ip || '-' }}</strong></div>
+              <div>
+                <span>创建时间</span><strong>{{ formatDate(detail.share.created_at) }}</strong>
+              </div>
+              <div>
+                <span>过期时间</span
+                ><strong>{{
+                  detail.share.expire_at ? formatDate(detail.share.expire_at) : '永久有效'
+                }}</strong>
+              </div>
+              <div>
+                <span>分享类型</span
+                ><strong>{{
+                  detail.share.kind === 'text'
+                    ? '文本'
+                    : extensionOf(detail.share.filename).toUpperCase()
+                }}</strong>
+              </div>
+              <div>
+                <span>上传来源</span><strong>{{ detail.share.uploader_ip || '-' }}</strong>
+              </div>
             </div>
           </section>
 
@@ -220,7 +271,8 @@
                   <strong>{{ actionText(log.action) }}</strong>
                   <span>{{ log.detail || '-' }}</span>
                 </div>
-                <small>{{ log.ip || '-' }}
+                <small
+                  >{{ log.ip || '-' }}
                   <template v-if="log.size"> · {{ formatBytes(log.size) }}</template>
                 </small>
               </el-timeline-item>
@@ -244,7 +296,9 @@
     <!-- 延长 -->
     <el-dialog v-model="extendVisible" title="延长有效期" width="400px" align-center>
       <p class="extend-tip">
-        当前到期时间：<strong>{{ currentRow?.expire_at ? formatDate(currentRow.expire_at) : '永久有效' }}</strong>
+        当前到期时间：<strong>{{
+          currentRow?.expire_at ? formatDate(currentRow.expire_at) : '永久有效'
+        }}</strong>
       </p>
       <el-form label-position="top">
         <el-form-item label="在原到期时间上追加">
@@ -314,11 +368,15 @@ async function batch(action) {
   if (!selectedIds.value.length) return
   const label = action === 'delete' ? '删除' : '失效'
   try {
-    await ElMessageBox.confirm(`确认对 ${selectedIds.value.length} 条记录批量${label}？`, '批量操作', {
-      confirmButtonText: label,
-      cancelButtonText: '取消',
-      type: 'warning'
-    })
+    await ElMessageBox.confirm(
+      `确认对 ${selectedIds.value.length} 条记录批量${label}？`,
+      '批量操作',
+      {
+        confirmButtonText: label,
+        cancelButtonText: '取消',
+        type: 'warning'
+      }
+    )
   } catch {
     return
   }
@@ -334,11 +392,15 @@ async function batch(action) {
 
 async function resetCount(row) {
   try {
-    await ElMessageBox.confirm('重置后取件次数从 0 重新统计，已用尽的状态会恢复为进行中。', '重置取件计数？', {
-      confirmButtonText: '重置',
-      cancelButtonText: '取消',
-      type: 'warning'
-    })
+    await ElMessageBox.confirm(
+      '重置后取件次数从 0 重新统计，已用尽的状态会恢复为进行中。',
+      '重置取件计数？',
+      {
+        confirmButtonText: '重置',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }
+    )
   } catch {
     return
   }
@@ -362,9 +424,11 @@ const extending = ref(false)
 const currentRow = ref(null)
 
 const statusText = (status) =>
-  ({ active: '进行中', expired: '已过期', exhausted: '次数用尽', deleted: '已删除' })[status] || status
+  ({ active: '进行中', expired: '已过期', exhausted: '次数用尽', deleted: '已删除' })[status] ||
+  status
 const statusType = (status) =>
-  ({ active: 'success', expired: 'info', exhausted: 'warning', deleted: 'danger' })[status] || 'info'
+  ({ active: 'success', expired: 'info', exhausted: 'warning', deleted: 'danger' })[status] ||
+  'info'
 const actionText = (action) =>
   ({
     upload: '上传',

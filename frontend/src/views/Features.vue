@@ -58,15 +58,7 @@
 </template>
 
 <script setup>
-import {
-  CircleCheck,
-  Cpu,
-  Files,
-  Key,
-  Lock,
-  Odometer,
-  Refresh
-} from '@element-plus/icons-vue'
+import { CircleCheck, Cpu, Files, Key, Lock, Odometer, Refresh } from '@element-plus/icons-vue'
 import PageHero from '@/components/PageHero.vue'
 
 const features = [
@@ -143,7 +135,9 @@ const rows = [
 .feat {
   position: relative;
   padding: 26px 24px 30px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .feat:hover {

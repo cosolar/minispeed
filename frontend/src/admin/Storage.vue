@@ -7,34 +7,55 @@
       </div>
       <div class="head-actions">
         <el-button :icon="Refresh" @click="load">刷新</el-button>
-        <el-button type="primary" :icon="Delete" :loading="cleaning" @click="runCleanup">立即清理</el-button>
+        <el-button type="primary" :icon="Delete" :loading="cleaning" @click="runCleanup"
+          >立即清理</el-button
+        >
       </div>
     </div>
 
     <div class="metric-grid">
       <div class="metric">
         <div class="metric-top">
-          <span class="m-icon mint"><el-icon><Coin /></el-icon></span>
+          <span class="m-icon mint"
+            ><el-icon><Coin /></el-icon
+          ></span>
           <span>磁盘使用率</span>
         </div>
         <strong>{{ data?.usage.disk_percent ?? 0 }}%</strong>
         <p>{{ formatBytes(data?.usage.disk_used) }} / {{ formatBytes(data?.usage.disk_total) }}</p>
-        <el-progress :percentage="data?.usage.disk_percent || 0" :show-text="false" :stroke-width="6" color="var(--brand-500)" />
+        <el-progress
+          :percentage="data?.usage.disk_percent || 0"
+          :show-text="false"
+          :stroke-width="6"
+          color="var(--brand-500)"
+        />
       </div>
 
       <div class="metric">
         <div class="metric-top">
-          <span class="m-icon blue"><el-icon><Files /></el-icon></span>
+          <span class="m-icon blue"
+            ><el-icon><Files /></el-icon
+          ></span>
           <span>存储配额用量</span>
         </div>
         <strong>{{ quotaLabel }}%</strong>
-        <p>{{ formatBytes(data?.quota.used_bytes) }} / {{ data?.quota.limit_gb ? data.quota.limit_gb + ' GB' : '不限制' }}</p>
-        <el-progress :percentage="Math.min(100, quotaPercent)" :show-text="false" :stroke-width="6" color="#2f8ff5" />
+        <p>
+          {{ formatBytes(data?.quota.used_bytes) }} /
+          {{ data?.quota.limit_gb ? data.quota.limit_gb + ' GB' : '不限制' }}
+        </p>
+        <el-progress
+          :percentage="Math.min(100, quotaPercent)"
+          :show-text="false"
+          :stroke-width="6"
+          color="#2f8ff5"
+        />
       </div>
 
       <div class="metric">
         <div class="metric-top">
-          <span class="m-icon violet"><el-icon><Box /></el-icon></span>
+          <span class="m-icon violet"
+            ><el-icon><Box /></el-icon
+          ></span>
           <span>密文文件</span>
         </div>
         <strong>{{ data?.usage.blob_count || 0 }}</strong>
@@ -44,7 +65,9 @@
 
       <div class="metric">
         <div class="metric-top">
-          <span class="m-icon amber"><el-icon><Warning /></el-icon></span>
+          <span class="m-icon amber"
+            ><el-icon><Warning /></el-icon
+          ></span>
           <span>待处理</span>
         </div>
         <strong>{{ (data?.expired_pending || 0) + (data?.orphans || 0) }}</strong>
@@ -82,7 +105,12 @@
       <section class="panel-card block">
         <div class="block-head">
           <div class="card-title"><span class="bar"></span>清理策略</div>
-          <el-tag :type="data?.cleanup.enabled ? 'success' : 'info'" size="small" effect="light" round>
+          <el-tag
+            :type="data?.cleanup.enabled ? 'success' : 'info'"
+            size="small"
+            effect="light"
+            round
+          >
             {{ data?.cleanup.enabled ? '已启用' : '已停用' }}
           </el-tag>
         </div>
@@ -93,7 +121,9 @@
           </div>
           <div class="policy-row">
             <span>下次执行</span>
-            <strong>{{ data?.cleanup.next_run ? formatDate(data.cleanup.next_run) : '未调度' }}</strong>
+            <strong>{{
+              data?.cleanup.next_run ? formatDate(data.cleanup.next_run) : '未调度'
+            }}</strong>
           </div>
           <div class="policy-row">
             <span>过期内容</span>
@@ -118,7 +148,11 @@
           </el-table-column>
           <el-table-column label="触发" width="80">
             <template #default="{ row }">
-              <el-tag size="small" effect="plain" :type="row.trigger === 'manual' ? 'warning' : 'info'">
+              <el-tag
+                size="small"
+                effect="plain"
+                :type="row.trigger === 'manual' ? 'warning' : 'info'"
+              >
                 {{ row.trigger === 'manual' ? '手动' : '自动' }}
               </el-tag>
             </template>

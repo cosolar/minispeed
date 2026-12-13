@@ -10,7 +10,9 @@
       <div class="steps">
         <div v-for="(step, index) in steps" :key="step.title" class="step surface">
           <span class="no">0{{ index + 1 }}</span>
-          <div class="step-icon"><el-icon :size="22"><component :is="step.icon" /></el-icon></div>
+          <div class="step-icon">
+            <el-icon :size="22"><component :is="step.icon" /></el-icon>
+          </div>
           <h3>{{ step.title }}</h3>
           <p>{{ step.desc }}</p>
         </div>
@@ -43,24 +45,32 @@
         <ul class="list">
           <li>不登录也能上传和取件，只是不会生成个人历史记录，提取码照常可以分享。</li>
           <li>管理员与普通用户使用同一个登录入口，管理员登录后右上角会多出「后台管理」。</li>
-          <li>忘记密码时，在登录页点「忘记密码？」，用邮箱验证码即可重设；密码连续输错 3 次也会自动切换为验证码登录。</li>
+          <li>
+            忘记密码时，在登录页点「忘记密码？」，用邮箱验证码即可重设；密码连续输错 3
+            次也会自动切换为验证码登录。
+          </li>
         </ul>
       </section>
 
       <section class="surface tip">
-        <div class="tip-icon"><el-icon :size="22"><Lock /></el-icon></div>
+        <div class="tip-icon">
+          <el-icon :size="22"><Lock /></el-icon>
+        </div>
         <div>
           <h3>关于安全</h3>
           <p>
-            所有文件在写入磁盘前都会使用 AES-256-GCM 分块加密，数据库只保存被主密钥包裹的随机文件密钥。
-            提取码在数据库中仅以 HMAC 索引与密文形式存在，即使数据库泄露也无法直接还原。
+            所有文件在写入磁盘前都会使用 AES-256-GCM
+            分块加密，数据库只保存被主密钥包裹的随机文件密钥。 提取码在数据库中仅以 HMAC
+            索引与密文形式存在，即使数据库泄露也无法直接还原。
             分享到期或取件次数用尽后，密文文件会被自动销毁。
           </p>
         </div>
       </section>
 
       <div class="more">
-        <router-link to="/faq" class="btn-grad more-btn">查看常见问题 <el-icon><Right /></el-icon></router-link>
+        <router-link to="/faq" class="btn-grad more-btn"
+          >查看常见问题 <el-icon><Right /></el-icon
+        ></router-link>
         <router-link to="/features" class="ghost-btn">了解功能特性</router-link>
       </div>
     </div>

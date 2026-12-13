@@ -21,7 +21,12 @@
           <h3>没有找到答案？</h3>
           <p>可以在 GitHub 仓库提交 Issue，或查看部署文档与接口说明。</p>
         </div>
-        <a class="btn-grad" href="https://github.com/cosolar/minispeed" target="_blank" rel="noopener">
+        <a
+          class="btn-grad"
+          href="https://github.com/cosolar/minispeed"
+          target="_blank"
+          rel="noopener"
+        >
           前往 GitHub <el-icon><Right /></el-icon>
         </a>
       </div>

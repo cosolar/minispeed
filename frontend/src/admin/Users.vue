@@ -7,7 +7,9 @@
       </div>
       <div class="head-actions">
         <el-button :icon="Refresh" @click="load">刷新</el-button>
-        <el-button type="primary" plain :icon="Setting" @click="router.push('/console/settings')">邮件与注册设置</el-button>
+        <el-button type="primary" plain :icon="Setting" @click="router.push('/console/settings')"
+          >邮件与注册设置</el-button
+        >
       </div>
     </div>
 
@@ -41,7 +43,13 @@
           @keyup.enter="search"
           @clear="search"
         />
-        <el-select v-model="status" placeholder="全部状态" clearable style="width: 130px" @change="search">
+        <el-select
+          v-model="status"
+          placeholder="全部状态"
+          clearable
+          style="width: 130px"
+          @change="search"
+        >
           <el-option label="正常" value="active" />
           <el-option label="已禁用" value="disabled" />
         </el-select>
@@ -55,7 +63,9 @@
           <el-table-column label="用户" min-width="240">
             <template #default="{ row }">
               <div class="user-cell">
-                <span class="user-avatar">{{ (row.nickname || row.email).slice(0, 1).toUpperCase() }}</span>
+                <span class="user-avatar">{{
+                  (row.nickname || row.email).slice(0, 1).toUpperCase()
+                }}</span>
                 <div>
                   <strong>{{ row.nickname || '未设置昵称' }}</strong>
                   <span>{{ row.email }}</span>
@@ -82,7 +92,11 @@
           <el-table-column label="存储配额" width="150">
             <template #default="{ row }">
               <span class="count-cell">
-                {{ row.quota_mb ? formatBytes(row.used_bytes) + ' / ' + row.quota_mb + ' MB' : '不限制' }}
+                {{
+                  row.quota_mb
+                    ? formatBytes(row.used_bytes) + ' / ' + row.quota_mb + ' MB'
+                    : '不限制'
+                }}
               </span>
               <small v-if="row.quota_mb" class="bytes">
                 <span class="quota-bar"><i :style="{ width: quotaPercent(row) + '%' }"></i></span>
@@ -148,7 +162,14 @@
       </p>
       <el-form label-position="top">
         <el-form-item label="配额（MB）">
-          <el-input-number v-model="quotaValue" :min="0" :max="1048576" :step="1024" controls-position="right" style="width: 100%" />
+          <el-input-number
+            v-model="quotaValue"
+            :min="0"
+            :max="1048576"
+            :step="1024"
+            controls-position="right"
+            style="width: 100%"
+          />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -158,10 +179,18 @@
     </el-dialog>
 
     <el-dialog v-model="resetVisible" title="重置用户密码" width="420px" align-center>
-      <p class="dialog-tip">为 <strong>{{ currentUser?.email }}</strong> 设置一个新的登录密码。</p>
+      <p class="dialog-tip">
+        为 <strong>{{ currentUser?.email }}</strong> 设置一个新的登录密码。
+      </p>
       <el-form label-position="top">
         <el-form-item label="新密码">
-          <el-input v-model="resetForm.password" type="password" show-password size="large" placeholder="至少 8 位" />
+          <el-input
+            v-model="resetForm.password"
+            type="password"
+            show-password
+            size="large"
+            placeholder="至少 8 位"
+          />
         </el-form-item>
         <el-form-item label="确认新密码">
           <el-input v-model="resetForm.confirm" type="password" show-password size="large" />
