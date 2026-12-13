@@ -78,10 +78,7 @@ class UploadSession:
         return written
 
     def uploaded_indexes(self) -> list[int]:
-        return sorted(
-            int(path.stem.split(".")[0])
-            for path in self.chunk_dir.glob("*.part")
-        )
+        return sorted(int(path.stem.split(".")[0]) for path in self.chunk_dir.glob("*.part"))
 
     def assemble(self) -> Path:
         meta = self.meta

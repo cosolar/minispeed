@@ -8,7 +8,7 @@ import uuid
 from dataclasses import dataclass
 from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from app.core import crypto
@@ -35,15 +35,17 @@ def abs_path(rel: str) -> Path:
     return settings.data_dir / rel
 
 
-def register_blob(
-    db: Session, tmp_file: Path, sha256: str, plain_size: int
-) -> StoreResult:
+def register_blob(db: Session, tmp_file: Path, sha256: str, plain_size: int) -> StoreResult:
     existing = db.scalar(select(Blob).where(Blob.sha256 == sha256))
     if existing is not None:
-        tmp_file.unlink(missing_ok=True)
-        existing.ref_count += 1
-        db.flush()
-        return StoreResult(blob=existing, created=False)
+        # 原子自增，避免并发上传同一文件时引用计数丢失更新
+        bumped = db.execute(
+            update(Blob).where(Blob.id == existing.id).values(ref_count=Blob.ref_count + 1)
+        )
+        if bumped.rowcount:
+            tmp_file.unlink(missing_ok=True)
+            db.refresh(existing)
+            return StoreResult(blob=existing, created=False)
 
     key, file_nonce = crypto.new_file_key()
     target = _blob_path(sha256)
@@ -86,13 +88,18 @@ def release_blob(db: Session, blob: Blob | None) -> int:
     """分享删除时释放引用，引用归零则删除密文文件。"""
     if blob is None:
         return 0
-    blob.ref_count = max(0, blob.ref_count - 1)
-    if blob.ref_count == 0:
-        freed = delete_blob_file(blob)
-        db.delete(blob)
-        db.flush()
-        return freed
+    # 原子自减后再判断是否归零，避免并发释放时重复删除或残留
+    db.execute(update(Blob).where(Blob.id == blob.id).values(ref_count=Blob.ref_count - 1))
     db.flush()
+    remaining = db.scalar(select(Blob.ref_count).where(Blob.id == blob.id))
+    if remaining is None:
+        return 0
+    if remaining <= 0:
+        removed = db.execute(delete(Blob).where(Blob.id == blob.id, Blob.ref_count <= 0))
+        if removed.rowcount:
+            freed = delete_blob_file(blob)
+            db.expunge(blob)
+            return freed
     return 0
 
 
@@ -100,7 +107,11 @@ def storage_usage(db: Session) -> dict:
     from sqlalchemy import func
 
     total_blobs, total_bytes, total_stored = db.execute(
-        select(func.count(Blob.id), func.coalesce(func.sum(Blob.size), 0), func.coalesce(func.sum(Blob.stored_size), 0))
+        select(
+            func.count(Blob.id),
+            func.coalesce(func.sum(Blob.size), 0),
+            func.coalesce(func.sum(Blob.stored_size), 0),
+        )
     ).one()
 
     usage = shutil.disk_usage(settings.data_dir)

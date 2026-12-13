@@ -13,15 +13,21 @@ from fastapi.responses import FileResponse, StreamingResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.api.deps import optional_user
 from app.core.config import settings as app_config
 from app.core.database import SessionLocal, get_db
 from app.core.ratelimit import client_ip, pickup_failure_limiter, upload_limiter
 from app.core.security import create_download_ticket, decode_download_ticket
-from app.api.deps import optional_user
 from app.models import Blob, PickupLog, PortalUser, Share
 from app.schemas import PickupRequest, TextShareRequest, UploadCompleteRequest, UploadInitRequest
-from app.services import audit, share as share_service, storage
-from app.services.settings import check_upload_password, extension_lists, get_settings, public_settings
+from app.services import audit, storage
+from app.services import share as share_service
+from app.services.settings import (
+    check_upload_password,
+    extension_lists,
+    get_settings,
+    public_settings,
+)
 from app.services.uploads import UploadSession
 
 router = APIRouter(prefix="/api/v1", tags=["public"])
@@ -56,12 +62,23 @@ def check_extension(filename: str, cfg: dict) -> None:
     ext = Path(filename).suffix.lower().lstrip(".")
     blocked, allowed = extension_lists(cfg)
     if ext and ext in blocked:
-        raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, f"出于安全考虑，禁止上传 .{ext} 类型文件")
+        raise HTTPException(
+            status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, f"出于安全考虑，禁止上传 .{ext} 类型文件"
+        )
     if allowed and ext not in allowed:
-        raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, f"本站仅允许上传：{', '.join(sorted(allowed))}")
+        raise HTTPException(
+            status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, f"本站仅允许上传：{', '.join(sorted(allowed))}"
+        )
 
 
-_EXECUTABLE_MAGIC = (b"MZ", b"\x7fELF", b"\xca\xfe\xba\xbe", b"\xfe\xed\xfa\xce", b"\xfe\xed\xfa\xcf", b"\xcf\xfa\xed\xfe")
+_EXECUTABLE_MAGIC = (
+    b"MZ",
+    b"\x7fELF",
+    b"\xca\xfe\xba\xbe",
+    b"\xfe\xed\xfa\xce",
+    b"\xfe\xed\xfa\xcf",
+    b"\xcf\xfa\xed\xfe",
+)
 
 
 def assert_safe_content(path: Path) -> None:
@@ -73,7 +90,9 @@ def assert_safe_content(path: Path) -> None:
         return
     if any(head.startswith(signature) for signature in _EXECUTABLE_MAGIC):
         path.unlink(missing_ok=True)
-        raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "检测到可执行文件内容，已拒绝本次上传")
+        raise HTTPException(
+            status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "检测到可执行文件内容，已拒绝本次上传"
+        )
 
 
 def _check_upload_guard(
@@ -102,7 +121,9 @@ def _valid_expire(hours: int | None, cfg: dict) -> int | None:
     if hours is None:
         hours = int(cfg.get("default_expire_hours") or 0)
     if hours > int(cfg["max_expire_hours"]):
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, f"有效期不能超过 {cfg['max_expire_hours']} 小时")
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST, f"有效期不能超过 {cfg['max_expire_hours']} 小时"
+        )
     return hours
 
 
@@ -110,7 +131,9 @@ def _valid_expire(hours: int | None, cfg: dict) -> int | None:
 def site_info(db: Session = Depends(get_db)):
     cfg = get_settings(db)
     active = db.scalar(select(func.count(Share.id)).where(Share.status == "active")) or 0
-    served = db.scalar(select(func.coalesce(func.sum(Share.size), 0)).where(Share.kind == "file")) or 0
+    served = (
+        db.scalar(select(func.coalesce(func.sum(Share.size), 0)).where(Share.kind == "file")) or 0
+    )
     return {
         "version": app_config.version,
         "settings": public_settings(db),
@@ -161,7 +184,9 @@ def upload_init(
 
     # 秒传：客户端给出的摘要命中已有内容，直接生成取件码
     if payload.sha256:
-        blob = db.scalar(select(Blob).where(Blob.sha256 == payload.sha256, Blob.size == payload.size))
+        blob = db.scalar(
+            select(Blob).where(Blob.sha256 == payload.sha256, Blob.size == payload.size)
+        )
         if blob is not None:
             share, code = share_service.create_share(
                 db,
@@ -181,8 +206,14 @@ def upload_init(
             blob.ref_count += 1
             db.commit()
             audit.log_action(
-                db, "upload", target=code, detail=f"秒传 {filename}", ip=ip, user_agent=ua,
-                size=share.size, commit=True,
+                db,
+                "upload",
+                target=code,
+                detail=f"秒传 {filename}",
+                ip=ip,
+                user_agent=ua,
+                size=share.size,
+                commit=True,
             )
             audit.bump_daily(db, "uploads", 1)
             audit.bump_daily(db, "upload_bytes", share.size)
@@ -276,9 +307,13 @@ def upload_complete(
     session.destroy()
 
     audit.log_action(
-        db, "upload", target=code,
+        db,
+        "upload",
+        target=code,
         detail=f"{meta['filename']} ({'新建密文' if result.created else '复用已有密文'})",
-        ip=meta.get("ip"), user_agent=meta.get("user_agent"), size=meta["size"],
+        ip=meta.get("ip"),
+        user_agent=meta.get("user_agent"),
+        size=meta["size"],
     )
     audit.bump_daily(db, "uploads")
     audit.bump_daily(db, "upload_bytes", meta["size"])
@@ -351,8 +386,13 @@ def pickup(
     if share is None:
         pickup_failure_limiter.allow(lock_key, max_attempts or 10**9, lock_seconds)
         audit.log_action(
-            db, "pickup_fail", target=payload.code[:12], detail="提取码不存在", ip=ip,
-            user_agent=ua, success=False,
+            db,
+            "pickup_fail",
+            target=payload.code[:12],
+            detail="提取码不存在",
+            ip=ip,
+            user_agent=ua,
+            success=False,
         )
         audit.bump_daily(db, "failed_pickups")
         db.commit()
@@ -373,14 +413,21 @@ def pickup(
     except share_service.ShareError as exc:
         pickup_failure_limiter.allow(lock_key, max_attempts or 10**9, lock_seconds)
         audit.log_action(
-            db, "pickup_fail", target=share_service.code_of(share), detail=exc.message, ip=ip,
-            user_agent=ua, success=False,
+            db,
+            "pickup_fail",
+            target=share_service.code_of(share),
+            detail=exc.message,
+            ip=ip,
+            user_agent=ua,
+            success=False,
         )
         db.commit()
         raise HTTPException(exc.status_code, exc.message) from exc
 
     pickup_failure_limiter.reset(lock_key)
-    audit.log_action(db, "pickup", target=share_service.code_of(share), detail="取件成功", ip=ip, user_agent=ua)
+    audit.log_action(
+        db, "pickup", target=share_service.code_of(share), detail="取件成功", ip=ip, user_agent=ua
+    )
     audit.bump_daily(db, "visits")
     db.add(
         PickupLog(
@@ -394,15 +441,12 @@ def pickup(
         )
     )
 
-    result = {
-        "share": share_service.public_share_payload(share),
-        "ticket": create_download_ticket(share.id, share.kind),
-        "ticket_ttl": app_config.download_ticket_ttl_seconds,
-    }
-
+    text: str | None = None
     if share.kind == "text":
-        result["text"] = share_service.read_text(share)
-        share.download_count += 1
+        if not share_service.consume_download(db, share):
+            db.rollback()
+            raise HTTPException(status.HTTP_410_GONE, "该分享的取件次数已用尽")
+        text = share_service.read_text(share)
         audit.bump_daily(db, "downloads", 1)
         audit.bump_daily(db, "download_bytes", share.size)
         if share.max_downloads and share.download_count >= share.max_downloads:
@@ -410,6 +454,14 @@ def pickup(
             share.status = "exhausted"
             share.text_enc = None
     db.commit()
+
+    result = {
+        "share": share_service.public_share_payload(share),
+        "ticket": create_download_ticket(share.id, share.kind),
+        "ticket_ttl": app_config.download_ticket_ttl_seconds,
+    }
+    if text is not None:
+        result["text"] = text
     return result
 
 
@@ -429,12 +481,19 @@ def download(ticket: str, inline: bool = False, db: Session = Depends(get_db)):
 
     blob = share.blob
     filename = share.filename or "download.bin"
-    share.download_count += 1
+    if not share_service.consume_download(db, share):
+        db.rollback()
+        raise HTTPException(status.HTTP_410_GONE, "该分享的取件次数已用尽")
     reached_limit = bool(share.max_downloads and share.download_count >= share.max_downloads)
     if reached_limit:
         share.status = "exhausted"
     audit.log_action(
-        db, "download", target=share_service.code_of(share), detail=filename, size=share.size, commit=False
+        db,
+        "download",
+        target=share_service.code_of(share),
+        detail=filename,
+        size=share.size,
+        commit=False,
     )
     audit.bump_daily(db, "downloads", 1)
     audit.bump_daily(db, "download_bytes", share.size)

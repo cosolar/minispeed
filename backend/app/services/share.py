@@ -6,7 +6,7 @@ import hmac
 import secrets
 from datetime import datetime, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import or_, select, update
 from sqlalchemy.orm import Session
 
 from app.core.security import (
@@ -51,9 +51,29 @@ def effective_status(share: Share) -> str:
         return "deleted"
     if share.status == "active" and share.expire_at and share.expire_at <= utcnow():
         return "expired"
-    if share.status == "active" and share.max_downloads and share.download_count >= share.max_downloads:
+    if (
+        share.status == "active"
+        and share.max_downloads
+        and share.download_count >= share.max_downloads
+    ):
         return "exhausted"
     return share.status
+
+
+def consume_download(db: Session, share: Share) -> bool:
+    """原子递增下载次数；返回 False 表示次数已用尽（并发下不会超发）。"""
+    bumped = db.execute(
+        update(Share)
+        .where(
+            Share.id == share.id,
+            or_(Share.max_downloads == 0, Share.download_count < Share.max_downloads),
+        )
+        .values(download_count=Share.download_count + 1)
+    )
+    if bumped.rowcount == 0:
+        return False
+    db.refresh(share)
+    return True
 
 
 def _expire_at(hours: int | None, cfg: dict) -> datetime | None:
