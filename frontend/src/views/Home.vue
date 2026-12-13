@@ -1184,12 +1184,12 @@ html.dark .hero-veil {
 .hero-primary {
   color: #fff;
   background: var(--grad-brand);
-  box-shadow: 0 18px 34px -18px rgba(15, 104, 99, 0.8), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+  box-shadow: 0 18px 34px -18px rgb(var(--brand-deep-rgb) / 0.62), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
 }
 
 .hero-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 24px 40px -18px rgba(15, 104, 99, 0.85), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+  box-shadow: 0 24px 40px -18px rgb(var(--brand-deep-rgb) / 0.7), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
 }
 
 .hero-primary .arrow {
@@ -1240,7 +1240,7 @@ html.dark .upload-secondary:hover {
   pointer-events: none;
   background:
     radial-gradient(46% 62% at 24% 50%, rgb(var(--brand-rgb) / 0.32), transparent 72%),
-    radial-gradient(40% 54% at 78% 46%, rgba(67, 176, 172, 0.3), transparent 70%);
+    radial-gradient(40% 54% at 78% 46%, rgb(var(--brand-rgb) / 0.3), transparent 70%);
   filter: blur(42px);
 }
 
@@ -1345,7 +1345,7 @@ html.dark .transfer-card {
 
 .upload-icon {
   color: var(--brand-600);
-  background: radial-gradient(circle at 30% 25%, rgba(116, 201, 197, 0.55), rgb(var(--brand-rgb) / 0.12));
+  background: radial-gradient(circle at 30% 25%, rgb(var(--brand-rgb) / 0.42), rgb(var(--brand-rgb) / 0.1));
 }
 
 .pickup-icon {
