@@ -244,8 +244,6 @@ cd backend && pytest -q
 
 ## 💬 致谢
 
-产品思路受到 [FileCodeBox](https://github.com/vastsa/FileCodeBox) 的启发；本项目为独立实现，在存储模型、加密方式与后台设计上做了不同的选择。
-
 如果这个项目对你有帮助，欢迎点一个 ⭐ Star。
 
 ## 📄 License
