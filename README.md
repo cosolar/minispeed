@@ -70,7 +70,7 @@ docker compose up -d
 > 📦 `data/` 目录保存数据库、密文文件与自动生成的密钥，请务必纳入备份。
 > 🐧 容器以非 root 用户（uid 10001）运行，Linux 首次挂载 `./data` 如提示权限错误：`sudo chown -R 10001:10001 data`。
 
-需要 MySQL、Nginx 反代、手动部署或升级迁移，请看 **[安装部署](docs/guide/install.md)**。
+需要 MySQL、Nginx 反代、手动部署或升级迁移，请看 **[安装部署](docs/使用指南/01-安装部署.md)**。
 
 ## 🖼️ 界面预览
 
@@ -139,17 +139,17 @@ docker compose up -d
 
 | 使用指南 | 开发指南 |
 | --- | --- |
-| [认识极简快传](docs/guide/README.md) | [开发指南总览](docs/develop/README.md) |
-| [安装部署](docs/guide/install.md) | [架构与核心机制](docs/develop/architecture.md) |
-| [上传与取件](docs/guide/upload.md) | [后端开发](docs/develop/backend.md) |
-| [账号与个人中心](docs/guide/account.md) | [前端开发](docs/develop/frontend.md) |
-| [管理后台](docs/guide/admin.md) | [API 参考](docs/develop/api.md) |
-| [系统设置](docs/guide/settings.md) | [参与贡献](docs/develop/contributing.md) |
-| [常见问题](docs/guide/faq.md) | [文档中心](docs/README.md) |
+| [认识极简快传](docs/使用指南/README.md) | [开发指南总览](docs/开发指南/README.md) |
+| [安装部署](docs/使用指南/01-安装部署.md) | [架构与核心机制](docs/开发指南/01-架构与核心机制.md) |
+| [上传与取件](docs/使用指南/02-上传与取件.md) | [后端开发](docs/开发指南/02-后端开发.md) |
+| [账号与个人中心](docs/使用指南/03-账号与个人中心.md) | [前端开发](docs/开发指南/03-前端开发.md) |
+| [管理后台](docs/使用指南/04-管理后台.md) | [API 参考](docs/开发指南/04-接口参考.md) |
+| [系统设置](docs/使用指南/05-系统设置.md) | [参与贡献](docs/开发指南/05-参与贡献.md) |
+| [常见问题](docs/使用指南/06-常见问题.md) | [文档中心](docs/README.md) |
 
 ## ⚙️ 配置
 
-常用环境变量（完整说明见 [系统设置](docs/guide/settings.md) 与 [.env.example](.env.example)）：
+常用环境变量（完整说明见 [系统设置](docs/使用指南/05-系统设置.md) 与 [.env.example](.env.example)）：
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -181,7 +181,7 @@ docker compose up -d
 - 请务必使用 HTTPS；管理端令牌保存在浏览器 `localStorage`。
 - 备份 `data/` 时请把密钥一起备份，丢失后密文无法恢复。
 
-详见 [架构与核心机制](docs/develop/architecture.md)。
+详见 [架构与核心机制](docs/开发指南/01-架构与核心机制.md)。
 
 ## 🗂️ 目录结构
 
@@ -222,7 +222,7 @@ minispeed/
 
 ## 🤝 参与贡献
 
-欢迎 Issue、文档修正与 PR。提交信息使用英文、一个提交只做一件事、不要擅自递增版本号，详见 [参与贡献](CONTRIBUTING.md) 与 [开发贡献指南](docs/develop/contributing.md)。
+欢迎 Issue、文档修正与 PR。提交信息使用英文、一个提交只做一件事、不要擅自递增版本号，详见 [参与贡献](CONTRIBUTING.md) 与 [开发贡献指南](docs/开发指南/05-参与贡献.md)。
 
 - 版本变更：[CHANGELOG.md](CHANGELOG.md)
 - 安全问题：请按 [SECURITY.md](SECURITY.md) 私密报告，不要公开 Issue

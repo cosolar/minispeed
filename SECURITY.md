@@ -33,4 +33,4 @@
 - 部署时立即修改 `.env` 中的密钥与管理员密码，并单独备份密钥
 - 仅在可信反向代理之后设置 `MINISPEED_TRUST_PROXY=true`
 - 定期备份 `data/`（数据库、`blobs/` 与密钥缺一不可）
-- 关注 [安装部署](docs/guide/install.md) 与 [常见问题](docs/guide/faq.md) 中的安全章节
+- 关注 [安装部署](docs/使用指南/01-安装部署.md) 与 [常见问题](docs/使用指南/06-常见问题.md) 中的安全章节

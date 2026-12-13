@@ -2,9 +2,9 @@
 
 欢迎提交 Issue 与 Pull Request。完整的开发环境、代码结构与自测清单见文档：
 
-- [贡献指南](docs/develop/contributing.md)
-- [开发指南总览](docs/develop/README.md)
-- [架构与核心机制](docs/develop/architecture.md)
+- [贡献指南](docs/开发指南/05-参与贡献.md)
+- [开发指南总览](docs/开发指南/README.md)
+- [架构与核心机制](docs/开发指南/01-架构与核心机制.md)
 
 ## 快速开始
 
