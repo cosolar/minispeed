@@ -2,7 +2,9 @@
 
 本文件记录各界面的重要变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [2027.1.3] - 2026-12-13
+
+补齐账号找回链路，站点名称、主题色与文件夹上传限制可按后台配置生效，并统一了首屏与登录相关的视觉。
 
 ### 新增
 
@@ -88,6 +90,7 @@
 - 下载票据短时效、提取码 HMAC 签名、密文与密钥分离存储
 - 敏感操作写入安全审计
 
+[2027.1.3]: https://github.com/cosolar/minispeed/releases/tag/v2027.1.3
 [2027.1.2]: https://github.com/cosolar/minispeed/releases/tag/v2027.1.2
 [2027.1.2-beta.1]: https://github.com/cosolar/minispeed/releases/tag/v2027.1.2-beta.1
 [2027.1.1]: https://github.com/cosolar/minispeed/releases/tag/v2027.1.1

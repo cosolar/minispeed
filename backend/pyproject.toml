@@ -1,6 +1,6 @@
 [project]
 name = "minispeed"
-version = "2027.1.2"
+version = "2027.1.3"
 description = "极简快传：简单、快速、安全的文件与文本传输工具"
 requires-python = ">=3.12"
 

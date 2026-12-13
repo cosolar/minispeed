@@ -14,7 +14,7 @@
       <div class="hero-brand">
         <SiteLogo :size="46" :subtitle="true" />
         <div class="ver-line">
-          <el-tag effect="dark" type="success" round>v{{ info?.app.version || '2027.1.2' }}</el-tag>
+          <el-tag effect="dark" type="success" round>v{{ info?.app.version || '2027.1.3' }}</el-tag>
           <span>AGPL-3.0</span>
           <span>自托管</span>
         </div>
